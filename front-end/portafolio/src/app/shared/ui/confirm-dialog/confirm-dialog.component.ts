@@ -9,48 +9,51 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-confirm-dialog',
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   template: `
-    <div
-      *ngIf="open"
-      class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4"
-      role="dialog"
-      aria-modal="true"
-      [attr.aria-labelledby]="titleId"
-      [attr.aria-describedby]="messageId"
-      (click)="onBackdrop()">
+    @if (open) {
       <div
-        #dialogPanel
-        class="card max-w-md w-full shadow-card outline-none"
-        tabindex="-1"
-        (click)="$event.stopPropagation()">
-        <div class="flex items-start gap-3 mb-4">
-          <app-icon name="exclamation-triangle" cssClass="w-6 h-6 text-warning flex-shrink-0 mt-0.5"></app-icon>
-          <h3 [id]="titleId" class="text-xl font-bold text-textPrimary">{{ title }}</h3>
-        </div>
-        <p [id]="messageId" class="text-textSecondary mb-2">{{ message }}</p>
-        <p *ngIf="warning" class="text-danger text-sm mb-6">{{ warning }}</p>
-        <ng-content></ng-content>
-        <div class="flex flex-col-reverse sm:flex-row gap-3 justify-end mt-6">
-          <button #cancelBtn type="button" class="btn-outline w-full sm:w-auto" (click)="cancelled.emit()">
-            {{ cancelLabel }}
-          </button>
-          <button
-            #confirmBtn
-            type="button"
-            class="w-full sm:w-auto px-6 py-2 rounded font-semibold bg-danger text-white hover:bg-red-600 transition-all duration-300 min-h-[44px] inline-flex items-center justify-center"
-            (click)="confirmed.emit()">
-            {{ confirmLabel }}
-          </button>
+        class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-labelledby]="titleId"
+        [attr.aria-describedby]="messageId"
+        (click)="onBackdrop()">
+        <div
+          #dialogPanel
+          class="card max-w-md w-full shadow-card outline-none"
+          tabindex="-1"
+          (click)="$event.stopPropagation()">
+          <div class="flex items-start gap-3 mb-4">
+            <app-icon name="exclamation-triangle" cssClass="w-6 h-6 text-warning flex-shrink-0 mt-0.5"></app-icon>
+            <h3 [id]="titleId" class="text-xl font-bold text-textPrimary">{{ title }}</h3>
+          </div>
+          <p [id]="messageId" class="text-textSecondary mb-2">{{ message }}</p>
+          @if (warning) {
+            <p class="text-danger text-sm mb-6">{{ warning }}</p>
+          }
+          <ng-content></ng-content>
+          <div class="flex flex-col-reverse sm:flex-row gap-3 justify-end mt-6">
+            <button #cancelBtn type="button" class="btn-outline w-full sm:w-auto" (click)="cancelled.emit()">
+              {{ cancelLabel }}
+            </button>
+            <button
+              #confirmBtn
+              type="button"
+              class="w-full sm:w-auto px-6 py-2 rounded font-semibold bg-danger text-white hover:bg-red-600 transition-all duration-300 min-h-[44px] inline-flex items-center justify-center"
+              (click)="confirmed.emit()">
+              {{ confirmLabel }}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  `
+    }
+    `
 })
 export class ConfirmDialogComponent implements OnChanges {
   @Input() open = false;

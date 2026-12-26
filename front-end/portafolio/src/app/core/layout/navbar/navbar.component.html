@@ -6,96 +6,137 @@
           class="w-10 h-10 rounded-full overflow-hidden border border-slate-800 group-hover:border-primary transition-all duration-300 flex items-center justify-center bg-slate-800 shrink-0">
           <img [src]="avatarSrc" alt="Elvis Dev" class="w-full h-full object-cover"
             (error)="onAvatarError()">
-        </div>
-        <span class="text-xl font-bold text-textPrimary group-hover:text-primary transition-colors truncate">
-          Elvis<span class="text-primary">Dev</span>
-        </span>
-      </a>
-
-      <div class="hidden items-center"
-        [ngClass]="authService.isAdmin ? 'xl:flex gap-3 2xl:gap-6' : 'lg:flex gap-3 xl:gap-8'">
-        <a routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{exact: true}"
-          class="nav-link">Inicio</a>
-        <a routerLink="/" fragment="about" class="nav-link">Sobre Mí</a>
-        <a *ngIf="sections.showExperienceNav()" routerLink="/" fragment="experience" class="nav-link">Experiencia</a>
-        <a *ngIf="sections.showProjectsNav()" routerLink="/" fragment="projects" class="nav-link">Proyectos</a>
-        <a *ngIf="sections.showCtfNav()" routerLink="/ctf" routerLinkActive="text-primary" class="nav-link">CTF Lab</a>
-        <a *ngIf="sections.showWriteupsNav()" routerLink="/writeups" routerLinkActive="text-primary" class="nav-link">Writeups</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/dashboard" routerLinkActive="text-primary"
-          class="nav-link text-primary font-semibold border border-primary/30 px-2 py-1 rounded hover:bg-primary/10 transition-all">Admin</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/contact" routerLinkActive="text-primary"
-          class="nav-link">Bandeja</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/profile" routerLinkActive="text-primary"
-          class="nav-link">Perfil</a>
-        <a routerLink="/" fragment="contact" class="nav-link">Contacto</a>
-        <ng-container *ngIf="showAuthLinks">
-          <ng-container *ngIf="authService.isAuthenticated; else loginLink">
-            <button type="button" (click)="logout()"
-              class="nav-link text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-1 min-h-[44px]">
-              <app-icon name="arrow-right-on-rectangle" cssClass="h-4 w-4"></app-icon>
-              Salir
-            </button>
-          </ng-container>
-          <ng-template #loginLink>
-            <a routerLink="/auth/login" class="nav-link text-primary font-semibold">Entrar</a>
-          </ng-template>
-        </ng-container>
-      </div>
-
-      <div *ngIf="!authService.isAdmin" class="hidden lg:block shrink-0">
-        <a routerLink="/" fragment="contact" class="btn-primary text-sm">
-          Contáctame
+          </div>
+          <span class="text-xl font-bold text-textPrimary group-hover:text-primary transition-colors truncate">
+            Elvis<span class="text-primary">Dev</span>
+          </span>
         </a>
-      </div>
 
-      <button
-        type="button"
-        (click)="toggleMenu()"
-        [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
-        class="text-textPrimary hover:text-primary transition-colors p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
-        [attr.aria-expanded]="isMenuOpen"
-        aria-controls="mobile-menu"
-        [attr.aria-label]="isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'">
-        <app-icon *ngIf="!isMenuOpen" name="bars-3" cssClass="h-6 w-6"></app-icon>
-        <app-icon *ngIf="isMenuOpen" name="x-mark" cssClass="h-6 w-6"></app-icon>
-      </button>
-    </div>
-
-    <div *ngIf="isMenuOpen" id="mobile-menu"
-      [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
-      class="mobile-menu mt-4 pb-4 border-t border-slate-800 pt-4">
-      <div class="flex flex-col">
-        <a routerLink="/" (click)="closeMenu()" class="nav-link-mobile">Inicio</a>
-        <a routerLink="/" fragment="about" (click)="closeMenu()" class="nav-link-mobile">Sobre Mí</a>
-        <a *ngIf="sections.showExperienceNav()" routerLink="/" fragment="experience" (click)="closeMenu()" class="nav-link-mobile">Experiencia</a>
-        <a *ngIf="sections.showProjectsNav()" routerLink="/" fragment="projects" (click)="closeMenu()" class="nav-link-mobile">Proyectos</a>
-        <a *ngIf="sections.showCtfNav()" routerLink="/ctf" (click)="closeMenu()" class="nav-link-mobile">CTF Lab</a>
-        <a *ngIf="sections.showWriteupsNav()" routerLink="/writeups" (click)="closeMenu()" class="nav-link-mobile">Writeups</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/dashboard" (click)="closeMenu()"
-          class="nav-link-mobile text-primary font-bold">Admin</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/contact" (click)="closeMenu()"
-          class="nav-link-mobile">Bandeja de contacto</a>
-        <a *ngIf="authService.isAdmin" routerLink="/admin/profile" (click)="closeMenu()"
-          class="nav-link-mobile">Perfil</a>
-        <a routerLink="/" fragment="contact" (click)="closeMenu()" class="nav-link-mobile">Contacto</a>
-
-        <div *ngIf="showAuthLinks" class="pt-2 mt-2 border-t border-slate-800">
-          <button *ngIf="authService.isAuthenticated" type="button" (click)="logout()"
-            class="nav-link-mobile text-red-400 flex items-center justify-center gap-2 w-full">
-            <app-icon name="arrow-right-on-rectangle" cssClass="h-5 w-5"></app-icon>
-            Cerrar Sesión
-          </button>
-          <a *ngIf="!authService.isAuthenticated" routerLink="/auth/login" (click)="closeMenu()"
-            class="nav-link-mobile text-primary text-center">Iniciar Sesión</a>
+        <div class="hidden items-center"
+          [ngClass]="authService.isAdmin ? 'xl:flex gap-3 2xl:gap-6' : 'lg:flex gap-3 xl:gap-8'">
+          <a routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{exact: true}"
+          class="nav-link">Inicio</a>
+          <a routerLink="/" fragment="about" class="nav-link">Sobre Mí</a>
+          @if (sections.showExperienceNav()) {
+            <a routerLink="/" fragment="experience" class="nav-link">Experiencia</a>
+          }
+          @if (sections.showProjectsNav()) {
+            <a routerLink="/" fragment="projects" class="nav-link">Proyectos</a>
+          }
+          @if (sections.showCtfNav()) {
+            <a routerLink="/ctf" routerLinkActive="text-primary" class="nav-link">CTF Lab</a>
+          }
+          @if (sections.showWriteupsNav()) {
+            <a routerLink="/writeups" routerLinkActive="text-primary" class="nav-link">Writeups</a>
+          }
+          @if (authService.isAdmin) {
+            <a routerLink="/admin/dashboard" routerLinkActive="text-primary"
+            class="nav-link text-primary font-semibold border border-primary/30 px-2 py-1 rounded hover:bg-primary/10 transition-all">Admin</a>
+          }
+          @if (authService.isAdmin) {
+            <a routerLink="/admin/contact" routerLinkActive="text-primary"
+            class="nav-link">Bandeja</a>
+          }
+          @if (authService.isAdmin) {
+            <a routerLink="/admin/profile" routerLinkActive="text-primary"
+            class="nav-link">Perfil</a>
+          }
+          <a routerLink="/" fragment="contact" class="nav-link">Contacto</a>
+          @if (showAuthLinks) {
+            @if (authService.isAuthenticated) {
+              <button type="button" (click)="logout()"
+                class="nav-link text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-1 min-h-[44px]">
+                <app-icon name="arrow-right-on-rectangle" cssClass="h-4 w-4"></app-icon>
+                Salir
+              </button>
+            } @else {
+              <a routerLink="/auth/login" class="nav-link text-primary font-semibold">Entrar</a>
+            }
+          }
         </div>
 
-        <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary text-center mt-3">Contáctame</a>
+        @if (!authService.isAdmin) {
+          <div class="hidden lg:block shrink-0">
+            <a routerLink="/" fragment="contact" class="btn-primary text-sm">
+              Contáctame
+            </a>
+          </div>
+        }
+
+        <button
+          type="button"
+          (click)="toggleMenu()"
+          [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+          class="text-textPrimary hover:text-primary transition-colors p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
+          [attr.aria-expanded]="isMenuOpen"
+          aria-controls="mobile-menu"
+          [attr.aria-label]="isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'">
+          @if (!isMenuOpen) {
+            <app-icon name="bars-3" cssClass="h-6 w-6"></app-icon>
+          }
+          @if (isMenuOpen) {
+            <app-icon name="x-mark" cssClass="h-6 w-6"></app-icon>
+          }
+        </button>
       </div>
+
+      @if (isMenuOpen) {
+        <div id="mobile-menu"
+          [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+          class="mobile-menu mt-4 pb-4 border-t border-slate-800 pt-4">
+          <div class="flex flex-col">
+            <a routerLink="/" (click)="closeMenu()" class="nav-link-mobile">Inicio</a>
+            <a routerLink="/" fragment="about" (click)="closeMenu()" class="nav-link-mobile">Sobre Mí</a>
+            @if (sections.showExperienceNav()) {
+              <a routerLink="/" fragment="experience" (click)="closeMenu()" class="nav-link-mobile">Experiencia</a>
+            }
+            @if (sections.showProjectsNav()) {
+              <a routerLink="/" fragment="projects" (click)="closeMenu()" class="nav-link-mobile">Proyectos</a>
+            }
+            @if (sections.showCtfNav()) {
+              <a routerLink="/ctf" (click)="closeMenu()" class="nav-link-mobile">CTF Lab</a>
+            }
+            @if (sections.showWriteupsNav()) {
+              <a routerLink="/writeups" (click)="closeMenu()" class="nav-link-mobile">Writeups</a>
+            }
+            @if (authService.isAdmin) {
+              <a routerLink="/admin/dashboard" (click)="closeMenu()"
+              class="nav-link-mobile text-primary font-bold">Admin</a>
+            }
+            @if (authService.isAdmin) {
+              <a routerLink="/admin/contact" (click)="closeMenu()"
+              class="nav-link-mobile">Bandeja de contacto</a>
+            }
+            @if (authService.isAdmin) {
+              <a routerLink="/admin/profile" (click)="closeMenu()"
+              class="nav-link-mobile">Perfil</a>
+            }
+            <a routerLink="/" fragment="contact" (click)="closeMenu()" class="nav-link-mobile">Contacto</a>
+            @if (showAuthLinks) {
+              <div class="pt-2 mt-2 border-t border-slate-800">
+                @if (authService.isAuthenticated) {
+                  <button type="button" (click)="logout()"
+                    class="nav-link-mobile text-red-400 flex items-center justify-center gap-2 w-full">
+                    <app-icon name="arrow-right-on-rectangle" cssClass="h-5 w-5"></app-icon>
+                    Cerrar Sesión
+                  </button>
+                }
+                @if (!authService.isAuthenticated) {
+                  <a routerLink="/auth/login" (click)="closeMenu()"
+                  class="nav-link-mobile text-primary text-center">Iniciar Sesión</a>
+                }
+              </div>
+            }
+            <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary text-center mt-3">Contáctame</a>
+          </div>
+        </div>
+      }
     </div>
-  </div>
-</nav>
+  </nav>
 
-<div *ngIf="isMenuOpen" [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
-  class="fixed inset-0 top-16 sm:top-[4.5rem] bg-black/50 z-40" (click)="closeMenu()" aria-hidden="true"></div>
+  @if (isMenuOpen) {
+    <div [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+    class="fixed inset-0 top-16 sm:top-[4.5rem] bg-black/50 z-40" (click)="closeMenu()" aria-hidden="true"></div>
+  }
 
-<div class="h-16 sm:h-[4.5rem]"></div>
+  <div class="h-16 sm:h-[4.5rem]"></div>

@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -13,7 +13,7 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-ctf-list',
-  imports: [CommonModule, FormsModule, RouterLink, CtfCardComponent, SkeletonLoaderComponent, IconComponent],
+  imports: [FormsModule, RouterLink, CtfCardComponent, SkeletonLoaderComponent, IconComponent],
   templateUrl: './ctf-list.component.html',
   styleUrls: ['./ctf-list.component.scss']
 })

@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
 
@@ -9,7 +9,7 @@ import { AuthService } from '@core/services/auth.service';
  */
 @Component({
     selector: 'app-register',
-    imports: [CommonModule, RouterLink],
+    imports: [RouterLink],
     templateUrl: './register.component.html',
     styleUrls: ['./register.component.scss']
 })

@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
     AbstractControl,
     FormArray,
@@ -31,14 +31,13 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
 @Component({
     selector: 'app-profile-editor',
     imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        RouterLink,
-        IconComponent,
-        ConfirmDialogComponent,
-        DynamicListComponent,
-        LoadingSpinnerComponent
-    ],
+    ReactiveFormsModule,
+    RouterLink,
+    IconComponent,
+    ConfirmDialogComponent,
+    DynamicListComponent,
+    LoadingSpinnerComponent
+],
     templateUrl: './profile-editor.component.html',
     styleUrls: ['./profile-editor.component.scss']
 })

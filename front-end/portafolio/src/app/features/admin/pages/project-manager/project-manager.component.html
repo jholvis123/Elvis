@@ -29,153 +29,167 @@
             (input)="onSearch()"
             placeholder="Buscar por título..."
             class="input w-full"
-          />
+            />
+          </div>
+          <label for="project-status" class="sr-only">Filtrar por estado</label>
+          <select
+            id="project-status"
+            [(ngModel)]="filterStatus"
+            (change)="loadProjects()"
+            class="input w-full sm:w-auto"
+            >
+            <option value="">Todos los estados</option>
+            <option value="draft">Borrador</option>
+            <option value="published">Publicado</option>
+            <option value="archived">Archivado</option>
+          </select>
         </div>
-        <label for="project-status" class="sr-only">Filtrar por estado</label>
-        <select
-          id="project-status"
-          [(ngModel)]="filterStatus"
-          (change)="loadProjects()"
-          class="input w-full sm:w-auto"
-        >
-          <option value="">Todos los estados</option>
-          <option value="draft">Borrador</option>
-          <option value="published">Publicado</option>
-          <option value="archived">Archivado</option>
-        </select>
       </div>
-    </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-      <div class="card text-center">
-        <p class="text-2xl sm:text-3xl font-bold text-textPrimary">{{ totalProjects }}</p>
-        <p class="text-textSecondary text-sm">Total Proyectos</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="card text-center">
+          <p class="text-2xl sm:text-3xl font-bold text-textPrimary">{{ totalProjects }}</p>
+          <p class="text-textSecondary text-sm">Total Proyectos</p>
+        </div>
+        <div class="card text-center border-success/30">
+          <p class="text-2xl sm:text-3xl font-bold text-success">{{ publishedCount }}</p>
+          <p class="text-textSecondary text-sm">Publicados</p>
+        </div>
+        <div class="card text-center border-warning/30">
+          <p class="text-2xl sm:text-3xl font-bold text-warning">{{ draftCount }}</p>
+          <p class="text-textSecondary text-sm">Borradores</p>
+        </div>
+        <div class="card text-center border-primary/30">
+          <p class="text-2xl sm:text-3xl font-bold text-primary">{{ featuredCount }}</p>
+          <p class="text-textSecondary text-sm">Destacados</p>
+        </div>
       </div>
-      <div class="card text-center border-success/30">
-        <p class="text-2xl sm:text-3xl font-bold text-success">{{ publishedCount }}</p>
-        <p class="text-textSecondary text-sm">Publicados</p>
-      </div>
-      <div class="card text-center border-warning/30">
-        <p class="text-2xl sm:text-3xl font-bold text-warning">{{ draftCount }}</p>
-        <p class="text-textSecondary text-sm">Borradores</p>
-      </div>
-      <div class="card text-center border-primary/30">
-        <p class="text-2xl sm:text-3xl font-bold text-primary">{{ featuredCount }}</p>
-        <p class="text-textSecondary text-sm">Destacados</p>
-      </div>
-    </div>
 
-    <app-loading-spinner *ngIf="loading" label="Cargando proyectos"></app-loading-spinner>
+      @if (loading) {
+        <app-loading-spinner label="Cargando proyectos"></app-loading-spinner>
+      }
 
-    <div *ngIf="!loading" class="card overflow-hidden p-0">
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <caption class="sr-only">Proyectos del portafolio con estado, tecnologías y acciones</caption>
-          <thead class="bg-surface">
-            <tr>
-              <th scope="col" class="text-left px-6 py-4 text-textPrimary font-semibold">Título</th>
-              <th scope="col" class="text-left px-4 py-4 text-textPrimary font-semibold">Tecnologías</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Estado</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Destacado</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let project of filteredProjects" class="border-t border-slate-800 hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 admin-table__primary">
-                <div class="min-w-0">
-                  <p class="text-textPrimary font-medium break-words">{{ project.title }}</p>
-                  <p class="text-textSecondary text-sm line-clamp-1">{{ project.short_description }}</p>
-                </div>
-              </td>
-              <td class="px-4 py-4" data-label="Tecnologías">
-                <div class="flex flex-wrap gap-1 justify-end sm:justify-start">
-                  <span *ngFor="let tech of project.technologies.slice(0, 3)" class="px-2 py-1 bg-primary/20 text-primary rounded text-xs">
-                    {{ tech }}
-                  </span>
-                  <span *ngIf="project.technologies.length > 3" class="text-textSecondary text-xs">
-                    +{{ project.technologies.length - 3 }}
-                  </span>
-                </div>
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Estado">
-                <span [class]="getStatusClass(project.status)" class="px-2 py-1 rounded text-xs font-medium">
-                  {{ getStatusLabel(project.status) }}
-                </span>
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Destacado">
-                <button
-                  type="button"
-                  (click)="toggleFeatured(project)"
-                  class="admin-action"
-                  [class]="project.featured ? 'text-warning' : 'text-textSecondary'"
-                  [attr.aria-pressed]="project.featured"
-                  [attr.aria-label]="project.featured ? 'Quitar de destacados' : 'Destacar'"
-                  [title]="project.featured ? 'Quitar de destacados' : 'Destacar'"
-                >
-                  <app-icon name="star" cssClass="w-5 h-5"></app-icon>
-                </button>
-              </td>
-              <td class="px-4 py-4 admin-table__actions" data-label="Acciones">
-                <div class="flex flex-wrap justify-start sm:justify-center gap-1">
-                  <a [routerLink]="['/projects', project.id]" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Ver ' + project.title" title="Ver">
-                    <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
-                  </a>
-                  <a [routerLink]="['/projects', project.id, 'edit']" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Editar ' + project.title" title="Editar">
-                    <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
-                  </a>
-                  <button
-                    *ngIf="project.status === 'draft'"
-                    type="button"
-                    (click)="publishProject(project)"
-                    class="admin-action text-success hover:text-emerald-300"
-                    [attr.aria-label]="'Publicar ' + project.title"
-                    title="Publicar"
-                  >
-                    <app-icon name="rocket-launch" cssClass="w-4 h-4"></app-icon>
-                  </button>
-                  <button
-                    *ngIf="project.status === 'published'"
-                    type="button"
-                    (click)="archiveProject(project)"
-                    class="admin-action text-warning hover:text-amber-300"
-                    [attr.aria-label]="'Archivar ' + project.title"
-                    title="Archivar"
-                  >
-                    <app-icon name="archive-box" cssClass="w-4 h-4"></app-icon>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="confirmDelete(project)"
-                    class="admin-action text-danger hover:text-red-300"
-                    [attr.aria-label]="'Eliminar ' + project.title"
-                    title="Eliminar"
-                  >
-                    <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr *ngIf="filteredProjects.length === 0">
-              <td colspan="5" class="px-6 py-12 text-center text-textSecondary">
-                <div class="flex flex-col items-center gap-4">
-                  <app-icon name="folder" cssClass="w-10 h-10"></app-icon>
-                  <p>No hay proyectos creados aún</p>
-                  <a routerLink="/projects/new" class="btn-primary">Crear primer proyecto</a>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      @if (!loading) {
+        <div class="card overflow-hidden p-0">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">Proyectos del portafolio con estado, tecnologías y acciones</caption>
+              <thead class="bg-surface">
+                <tr>
+                  <th scope="col" class="text-left px-6 py-4 text-textPrimary font-semibold">Título</th>
+                  <th scope="col" class="text-left px-4 py-4 text-textPrimary font-semibold">Tecnologías</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Estado</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Destacado</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (project of filteredProjects; track project) {
+                  <tr class="border-t border-slate-800 hover:bg-slate-800/40 transition">
+                    <td class="px-6 py-4 admin-table__primary">
+                      <div class="min-w-0">
+                        <p class="text-textPrimary font-medium break-words">{{ project.title }}</p>
+                        <p class="text-textSecondary text-sm line-clamp-1">{{ project.short_description }}</p>
+                      </div>
+                    </td>
+                    <td class="px-4 py-4" data-label="Tecnologías">
+                      <div class="flex flex-wrap gap-1 justify-end sm:justify-start">
+                        @for (tech of project.technologies.slice(0, 3); track tech) {
+                          <span class="px-2 py-1 bg-primary/20 text-primary rounded text-xs">
+                            {{ tech }}
+                          </span>
+                        }
+                        @if (project.technologies.length > 3) {
+                          <span class="text-textSecondary text-xs">
+                            +{{ project.technologies.length - 3 }}
+                          </span>
+                        }
+                      </div>
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Estado">
+                      <span [class]="getStatusClass(project.status)" class="px-2 py-1 rounded text-xs font-medium">
+                        {{ getStatusLabel(project.status) }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Destacado">
+                      <button
+                        type="button"
+                        (click)="toggleFeatured(project)"
+                        class="admin-action"
+                        [class]="project.featured ? 'text-warning' : 'text-textSecondary'"
+                        [attr.aria-pressed]="project.featured"
+                        [attr.aria-label]="project.featured ? 'Quitar de destacados' : 'Destacar'"
+                        [title]="project.featured ? 'Quitar de destacados' : 'Destacar'"
+                        >
+                        <app-icon name="star" cssClass="w-5 h-5"></app-icon>
+                      </button>
+                    </td>
+                    <td class="px-4 py-4 admin-table__actions" data-label="Acciones">
+                      <div class="flex flex-wrap justify-start sm:justify-center gap-1">
+                        <a [routerLink]="['/projects', project.id]" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Ver ' + project.title" title="Ver">
+                          <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
+                        </a>
+                        <a [routerLink]="['/projects', project.id, 'edit']" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Editar ' + project.title" title="Editar">
+                          <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
+                        </a>
+                        @if (project.status === 'draft') {
+                          <button
+                            type="button"
+                            (click)="publishProject(project)"
+                            class="admin-action text-success hover:text-emerald-300"
+                            [attr.aria-label]="'Publicar ' + project.title"
+                            title="Publicar"
+                            >
+                            <app-icon name="rocket-launch" cssClass="w-4 h-4"></app-icon>
+                          </button>
+                        }
+                        @if (project.status === 'published') {
+                          <button
+                            type="button"
+                            (click)="archiveProject(project)"
+                            class="admin-action text-warning hover:text-amber-300"
+                            [attr.aria-label]="'Archivar ' + project.title"
+                            title="Archivar"
+                            >
+                            <app-icon name="archive-box" cssClass="w-4 h-4"></app-icon>
+                          </button>
+                        }
+                        <button
+                          type="button"
+                          (click)="confirmDelete(project)"
+                          class="admin-action text-danger hover:text-red-300"
+                          [attr.aria-label]="'Eliminar ' + project.title"
+                          title="Eliminar"
+                          >
+                          <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (filteredProjects.length === 0) {
+                  <tr>
+                    <td colspan="5" class="px-6 py-12 text-center text-textSecondary">
+                      <div class="flex flex-col items-center gap-4">
+                        <app-icon name="folder" cssClass="w-10 h-10"></app-icon>
+                        <p>No hay proyectos creados aún</p>
+                        <a routerLink="/projects/new" class="btn-primary">Crear primer proyecto</a>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
     </div>
   </div>
-</div>
 
-<app-confirm-dialog
-  [open]="showDeleteModal"
-  title="Eliminar proyecto"
-  [message]="'¿Eliminar el proyecto ' + (projectToDelete?.title || '') + '?'"
-  (confirmed)="executeDelete()"
-  (cancelled)="cancelDelete()">
-</app-confirm-dialog>
+  <app-confirm-dialog
+    [open]="showDeleteModal"
+    title="Eliminar proyecto"
+    [message]="'¿Eliminar el proyecto ' + (projectToDelete?.title || '') + '?'"
+    (confirmed)="executeDelete()"
+    (cancelled)="cancelDelete()">
+  </app-confirm-dialog>

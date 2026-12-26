@@ -28,120 +28,129 @@
       </select>
     </div>
 
-    <app-loading-spinner *ngIf="loading" label="Cargando mensajes"></app-loading-spinner>
+    @if (loading) {
+      <app-loading-spinner label="Cargando mensajes"></app-loading-spinner>
+    }
 
-    <div *ngIf="!loading && errorMessage" class="card text-center py-10 space-y-3">
-      <app-icon name="exclamation-triangle" cssClass="w-10 h-10 text-warning mx-auto"></app-icon>
-      <p class="text-textSecondary">{{ errorMessage }}</p>
-    </div>
-
-    <div *ngIf="!loading && !errorMessage" class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-      <div class="lg:col-span-3 card overflow-hidden p-0 order-2 lg:order-1">
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <caption class="sr-only">Mensajes de contacto con remitente, tipo, estado y acciones</caption>
-            <thead class="bg-surface">
-              <tr>
-                <th scope="col" class="text-left px-4 py-3 text-textPrimary text-sm font-semibold">Remitente</th>
-                <th scope="col" class="text-left px-4 py-3 text-textPrimary text-sm font-semibold">Tipo</th>
-                <th scope="col" class="text-center px-4 py-3 text-textPrimary text-sm font-semibold">Estado</th>
-                <th scope="col" class="text-center px-4 py-3 text-textPrimary text-sm font-semibold">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                *ngFor="let message of messages"
-                class="border-t border-slate-800 hover:bg-slate-800/40 transition cursor-pointer"
-                [class.bg-slate-800]="selected?.id === message.id"
-                (click)="openMessage(message)">
-                <td class="px-4 py-3 admin-table__primary">
-                  <p class="text-textPrimary font-medium break-words">{{ message.name }}</p>
-                  <p class="text-textSecondary text-sm break-all">{{ message.email }}</p>
-                </td>
-                <td class="px-4 py-3 text-textSecondary text-sm" data-label="Tipo">{{ projectTypeLabel(message.project_type) }}</td>
-                <td class="px-4 py-3 text-center" data-label="Estado">
-                  <span class="px-2 py-1 rounded text-xs font-medium" [ngClass]="statusClass(message.status)">
-                    {{ statusLabel(message.status) }}
-                  </span>
-                </td>
-                <td class="px-4 py-3 admin-table__actions" data-label="Acciones">
-                  <div class="flex flex-wrap justify-start sm:justify-center gap-1" (click)="$event.stopPropagation()">
-                    <button
-                      type="button"
-                      class="admin-action text-primary hover:text-primaryHover"
-                      title="Marcar leído"
-                      [attr.aria-label]="'Marcar leído el mensaje de ' + message.name"
-                      (click)="markRead(message)">
-                      <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
-                    </button>
-                    <button
-                      type="button"
-                      class="admin-action text-success hover:text-emerald-300"
-                      title="Marcar respondido"
-                      [attr.aria-label]="'Marcar respondido el mensaje de ' + message.name"
-                      (click)="markReplied(message)">
-                      <app-icon name="check" cssClass="w-4 h-4"></app-icon>
-                    </button>
-                    <button
-                      type="button"
-                      class="admin-action text-danger hover:text-red-300"
-                      title="Eliminar"
-                      [attr.aria-label]="'Eliminar el mensaje de ' + message.name"
-                      (click)="confirmDelete(message)">
-                      <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr *ngIf="messages.length === 0">
-                <td colspan="4" class="px-6 py-12 text-center text-textSecondary">
-                  <div class="flex flex-col items-center gap-3">
-                    <app-icon name="inbox" cssClass="w-10 h-10 text-textSecondary"></app-icon>
-                    <p>No hay mensajes en la bandeja</p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="p-4 border-t border-slate-800 overflow-x-auto" *ngIf="total > limit">
-          <app-pagination
-            [currentPage]="page"
-            [totalPages]="totalPages"
-            [onPageChange]="goToPage">
-          </app-pagination>
-        </div>
+    @if (!loading && errorMessage) {
+      <div class="card text-center py-10 space-y-3">
+        <app-icon name="exclamation-triangle" cssClass="w-10 h-10 text-warning mx-auto"></app-icon>
+        <p class="text-textSecondary">{{ errorMessage }}</p>
       </div>
+    }
 
-      <aside class="lg:col-span-2 card space-y-4 order-1 lg:order-2">
-        <ng-container *ngIf="selected; else emptyDetail">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <h2 class="text-lg font-semibold text-textPrimary break-words">{{ selected.name }}</h2>
-              <p class="text-sm text-textSecondary break-all">{{ selected.email }}</p>
+    @if (!loading && !errorMessage) {
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 card overflow-hidden p-0 order-2 lg:order-1">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">Mensajes de contacto con remitente, tipo, estado y acciones</caption>
+              <thead class="bg-surface">
+                <tr>
+                  <th scope="col" class="text-left px-4 py-3 text-textPrimary text-sm font-semibold">Remitente</th>
+                  <th scope="col" class="text-left px-4 py-3 text-textPrimary text-sm font-semibold">Tipo</th>
+                  <th scope="col" class="text-center px-4 py-3 text-textPrimary text-sm font-semibold">Estado</th>
+                  <th scope="col" class="text-center px-4 py-3 text-textPrimary text-sm font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (message of messages; track message) {
+                  <tr
+                    class="border-t border-slate-800 hover:bg-slate-800/40 transition cursor-pointer"
+                    [class.bg-slate-800]="selected?.id === message.id"
+                    (click)="openMessage(message)">
+                    <td class="px-4 py-3 admin-table__primary">
+                      <p class="text-textPrimary font-medium break-words">{{ message.name }}</p>
+                      <p class="text-textSecondary text-sm break-all">{{ message.email }}</p>
+                    </td>
+                    <td class="px-4 py-3 text-textSecondary text-sm" data-label="Tipo">{{ projectTypeLabel(message.project_type) }}</td>
+                    <td class="px-4 py-3 text-center" data-label="Estado">
+                      <span class="px-2 py-1 rounded text-xs font-medium" [ngClass]="statusClass(message.status)">
+                        {{ statusLabel(message.status) }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 admin-table__actions" data-label="Acciones">
+                      <div class="flex flex-wrap justify-start sm:justify-center gap-1" (click)="$event.stopPropagation()">
+                        <button
+                          type="button"
+                          class="admin-action text-primary hover:text-primaryHover"
+                          title="Marcar leído"
+                          [attr.aria-label]="'Marcar leído el mensaje de ' + message.name"
+                          (click)="markRead(message)">
+                          <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
+                        </button>
+                        <button
+                          type="button"
+                          class="admin-action text-success hover:text-emerald-300"
+                          title="Marcar respondido"
+                          [attr.aria-label]="'Marcar respondido el mensaje de ' + message.name"
+                          (click)="markReplied(message)">
+                          <app-icon name="check" cssClass="w-4 h-4"></app-icon>
+                        </button>
+                        <button
+                          type="button"
+                          class="admin-action text-danger hover:text-red-300"
+                          title="Eliminar"
+                          [attr.aria-label]="'Eliminar el mensaje de ' + message.name"
+                          (click)="confirmDelete(message)">
+                          <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (messages.length === 0) {
+                  <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-textSecondary">
+                      <div class="flex flex-col items-center gap-3">
+                        <app-icon name="inbox" cssClass="w-10 h-10 text-textSecondary"></app-icon>
+                        <p>No hay mensajes en la bandeja</p>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (total > limit) {
+            <div class="p-4 border-t border-slate-800 overflow-x-auto">
+              <app-pagination
+                [currentPage]="page"
+                [totalPages]="totalPages"
+                [onPageChange]="goToPage">
+              </app-pagination>
             </div>
-            <span class="px-2 py-1 rounded text-xs font-medium shrink-0" [ngClass]="statusClass(selected.status)">
-              {{ statusLabel(selected.status) }}
-            </span>
-          </div>
-          <p class="text-sm text-textSecondary">
-            {{ projectTypeLabel(selected.project_type) }} · {{ selected.created_at | date:'medium' }}
-          </p>
-          <p class="text-textPrimary whitespace-pre-wrap break-words">{{ selected.message }}</p>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-2 pt-2">
-            <button type="button" class="btn-outline text-sm" (click)="markRead(selected)">Marcar leído</button>
-            <button type="button" class="btn-primary text-sm" (click)="markReplied(selected)">Marcar respondido</button>
-            <button type="button" class="text-sm text-danger hover:underline min-h-[44px]" (click)="confirmDelete(selected)">Eliminar</button>
-          </div>
-        </ng-container>
-        <ng-template #emptyDetail>
-          <div class="text-center py-10 text-textSecondary space-y-3">
-            <app-icon name="chat-bubble" cssClass="w-10 h-10 mx-auto"></app-icon>
-            <p>Selecciona un mensaje para ver el detalle</p>
-          </div>
-        </ng-template>
-      </aside>
-    </div>
+          }
+        </div>
+        <aside class="lg:col-span-2 card space-y-4 order-1 lg:order-2">
+          @if (selected) {
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="text-lg font-semibold text-textPrimary break-words">{{ selected.name }}</h2>
+                <p class="text-sm text-textSecondary break-all">{{ selected.email }}</p>
+              </div>
+              <span class="px-2 py-1 rounded text-xs font-medium shrink-0" [ngClass]="statusClass(selected.status)">
+                {{ statusLabel(selected.status) }}
+              </span>
+            </div>
+            <p class="text-sm text-textSecondary">
+              {{ projectTypeLabel(selected.project_type) }} · {{ selected.created_at | date:'medium' }}
+            </p>
+            <p class="text-textPrimary whitespace-pre-wrap break-words">{{ selected.message }}</p>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2 pt-2">
+              <button type="button" class="btn-outline text-sm" (click)="markRead(selected)">Marcar leído</button>
+              <button type="button" class="btn-primary text-sm" (click)="markReplied(selected)">Marcar respondido</button>
+              <button type="button" class="text-sm text-danger hover:underline min-h-[44px]" (click)="confirmDelete(selected)">Eliminar</button>
+            </div>
+          } @else {
+            <div class="text-center py-10 text-textSecondary space-y-3">
+              <app-icon name="chat-bubble" cssClass="w-10 h-10 mx-auto"></app-icon>
+              <p>Selecciona un mensaje para ver el detalle</p>
+            </div>
+          }
+        </aside>
+      </div>
+    }
   </div>
 </div>
 

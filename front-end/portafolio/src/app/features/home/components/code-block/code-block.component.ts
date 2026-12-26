@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-code-block',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './code-block.component.html',
   styleUrls: ['./code-block.component.scss']
 })

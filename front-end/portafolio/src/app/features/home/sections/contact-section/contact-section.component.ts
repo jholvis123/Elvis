@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 import { ContactInfo } from '@core/models';
 import { ContactLinkComponent } from '../../components/contact-link/contact-link.component';
@@ -7,7 +7,7 @@ import { ContactFormComponent } from '../../components/contact-form/contact-form
 
 @Component({
   selector: 'app-contact-section',
-  imports: [CommonModule, ContactLinkComponent, ContactFormComponent],
+  imports: [ContactLinkComponent, ContactFormComponent],
   templateUrl: './contact-section.component.html',
   styleUrls: ['./contact-section.component.scss']
 })

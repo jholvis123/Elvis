@@ -29,177 +29,186 @@
             (input)="onSearch()"
             placeholder="Buscar por título..."
             class="input w-full"
-          />
+            />
+          </div>
+          <label for="ctf-status" class="sr-only">Filtrar por estado</label>
+          <select
+            id="ctf-status"
+            [(ngModel)]="filterStatus"
+            (change)="loadChallenges()"
+            class="input w-full sm:w-auto"
+            >
+            <option value="">Todos los estados</option>
+            <option value="draft">Borrador</option>
+            <option value="published">Publicado</option>
+            <option value="archived">Archivado</option>
+          </select>
+          <label for="ctf-category" class="sr-only">Filtrar por categoría</label>
+          <select
+            id="ctf-category"
+            [(ngModel)]="filterCategory"
+            (change)="loadChallenges()"
+            class="input w-full sm:w-auto"
+            >
+            <option value="">Todas las categorías</option>
+            <option value="web">Web</option>
+            <option value="crypto">Crypto</option>
+            <option value="forensics">Forensics</option>
+            <option value="pwn">Pwn</option>
+            <option value="reverse">Reverse</option>
+            <option value="misc">Misc</option>
+            <option value="osint">OSINT</option>
+            <option value="stego">Stego</option>
+          </select>
         </div>
-        <label for="ctf-status" class="sr-only">Filtrar por estado</label>
-        <select
-          id="ctf-status"
-          [(ngModel)]="filterStatus"
-          (change)="loadChallenges()"
-          class="input w-full sm:w-auto"
-        >
-          <option value="">Todos los estados</option>
-          <option value="draft">Borrador</option>
-          <option value="published">Publicado</option>
-          <option value="archived">Archivado</option>
-        </select>
-        <label for="ctf-category" class="sr-only">Filtrar por categoría</label>
-        <select
-          id="ctf-category"
-          [(ngModel)]="filterCategory"
-          (change)="loadChallenges()"
-          class="input w-full sm:w-auto"
-        >
-          <option value="">Todas las categorías</option>
-          <option value="web">Web</option>
-          <option value="crypto">Crypto</option>
-          <option value="forensics">Forensics</option>
-          <option value="pwn">Pwn</option>
-          <option value="reverse">Reverse</option>
-          <option value="misc">Misc</option>
-          <option value="osint">OSINT</option>
-          <option value="stego">Stego</option>
-        </select>
       </div>
-    </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-      <div class="card text-center">
-        <p class="text-2xl sm:text-3xl font-bold text-textPrimary">{{ totalChallenges }}</p>
-        <p class="text-textSecondary text-sm">Total CTFs</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="card text-center">
+          <p class="text-2xl sm:text-3xl font-bold text-textPrimary">{{ totalChallenges }}</p>
+          <p class="text-textSecondary text-sm">Total CTFs</p>
+        </div>
+        <div class="card text-center border-success/30">
+          <p class="text-2xl sm:text-3xl font-bold text-success">{{ publishedCount }}</p>
+          <p class="text-textSecondary text-sm">Publicados</p>
+        </div>
+        <div class="card text-center border-warning/30">
+          <p class="text-2xl sm:text-3xl font-bold text-warning">{{ draftCount }}</p>
+          <p class="text-textSecondary text-sm">Borradores</p>
+        </div>
+        <div class="card text-center border-primary/30">
+          <p class="text-2xl sm:text-3xl font-bold text-primary">{{ activeCount }}</p>
+          <p class="text-textSecondary text-sm">Activos</p>
+        </div>
       </div>
-      <div class="card text-center border-success/30">
-        <p class="text-2xl sm:text-3xl font-bold text-success">{{ publishedCount }}</p>
-        <p class="text-textSecondary text-sm">Publicados</p>
-      </div>
-      <div class="card text-center border-warning/30">
-        <p class="text-2xl sm:text-3xl font-bold text-warning">{{ draftCount }}</p>
-        <p class="text-textSecondary text-sm">Borradores</p>
-      </div>
-      <div class="card text-center border-primary/30">
-        <p class="text-2xl sm:text-3xl font-bold text-primary">{{ activeCount }}</p>
-        <p class="text-textSecondary text-sm">Activos</p>
-      </div>
-    </div>
 
-    <app-loading-spinner *ngIf="loading" label="Cargando CTFs"></app-loading-spinner>
+      @if (loading) {
+        <app-loading-spinner label="Cargando CTFs"></app-loading-spinner>
+      }
 
-    <div *ngIf="!loading" class="card overflow-hidden p-0">
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <caption class="sr-only">Challenges CTF con categoría, dificultad, puntos, estado y acciones</caption>
-          <thead class="bg-surface">
-            <tr>
-              <th scope="col" class="text-left px-6 py-4 text-textPrimary font-semibold">Título</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Categoría</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Dificultad</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Puntos</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Estado</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Activo</th>
-              <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let ctf of challenges" class="border-t border-slate-800 hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 admin-table__primary">
-                <div class="min-w-0">
-                  <p class="text-textPrimary font-medium break-words">{{ ctf.title }}</p>
-                  <p class="text-textSecondary text-sm line-clamp-1">{{ ctf.platform }} • {{ ctf.solvedCount }} resoluciones</p>
-                </div>
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Categoría">
-                <span [class]="getCategoryClass(ctf.category)" class="px-2 py-1 rounded text-xs font-medium">
-                  {{ ctf.category | uppercase }}
-                </span>
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Dificultad">
-                <span [class]="getDifficultyClass(ctf.level)" class="px-2 py-1 rounded text-xs font-medium">
-                  {{ getDifficultyLabel(ctf.level) }}
-                </span>
-              </td>
-              <td class="px-4 py-4 text-center text-textPrimary font-medium" data-label="Puntos">
-                {{ ctf.points }}
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Estado">
-                <span [class]="getStatusClass(ctf.status)" class="px-2 py-1 rounded text-xs font-medium">
-                  {{ getStatusLabel(ctf.status) }}
-                </span>
-              </td>
-              <td class="px-4 py-4 text-center" data-label="Activo">
-                <button
-                  type="button"
-                  (click)="toggleActive(ctf)"
-                  class="admin-action"
-                  [class]="ctf.isActive ? 'text-success' : 'text-textSecondary'"
-                  [attr.aria-pressed]="ctf.isActive"
-                  [attr.aria-label]="ctf.isActive ? 'Desactivar' : 'Activar'"
-                  [title]="ctf.isActive ? 'Desactivar' : 'Activar'"
-                >
-                  <app-icon [name]="ctf.isActive ? 'check-circle' : 'x-circle'" cssClass="w-5 h-5"></app-icon>
-                </button>
-              </td>
-              <td class="px-4 py-4 admin-table__actions" data-label="Acciones">
-                <div class="flex flex-wrap justify-start sm:justify-center gap-1">
-                  <a [routerLink]="['/ctf', ctf.id]" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Ver ' + ctf.title" title="Ver">
-                    <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
-                  </a>
-                  <a [routerLink]="['/ctf', ctf.id, 'edit']" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Editar ' + ctf.title" title="Editar">
-                    <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
-                  </a>
-                  <button
-                    *ngIf="ctf.status === 'draft'"
-                    type="button"
-                    (click)="publishChallenge(ctf)"
-                    class="admin-action text-success hover:text-emerald-300"
-                    [attr.aria-label]="'Publicar ' + ctf.title"
-                    title="Publicar"
-                  >
-                    <app-icon name="rocket-launch" cssClass="w-4 h-4"></app-icon>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="confirmDelete(ctf)"
-                    class="admin-action text-danger hover:text-red-300"
-                    [attr.aria-label]="'Eliminar ' + ctf.title"
-                    title="Eliminar"
-                  >
-                    <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr *ngIf="challenges.length === 0">
-              <td colspan="7" class="px-6 py-12 text-center text-textSecondary">
-                <div class="flex flex-col items-center gap-4">
-                  <app-icon name="flag" cssClass="w-10 h-10"></app-icon>
-                  <p>No hay CTFs creados aún</p>
-                  <a routerLink="/ctf/admin/new" class="btn-primary">Crear primer CTF</a>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      @if (!loading) {
+        <div class="card overflow-hidden p-0">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">Challenges CTF con categoría, dificultad, puntos, estado y acciones</caption>
+              <thead class="bg-surface">
+                <tr>
+                  <th scope="col" class="text-left px-6 py-4 text-textPrimary font-semibold">Título</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Categoría</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Dificultad</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Puntos</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Estado</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Activo</th>
+                  <th scope="col" class="text-center px-4 py-4 text-textPrimary font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ctf of challenges; track ctf) {
+                  <tr class="border-t border-slate-800 hover:bg-slate-800/40 transition">
+                    <td class="px-6 py-4 admin-table__primary">
+                      <div class="min-w-0">
+                        <p class="text-textPrimary font-medium break-words">{{ ctf.title }}</p>
+                        <p class="text-textSecondary text-sm line-clamp-1">{{ ctf.platform }} • {{ ctf.solvedCount }} resoluciones</p>
+                      </div>
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Categoría">
+                      <span [class]="getCategoryClass(ctf.category)" class="px-2 py-1 rounded text-xs font-medium">
+                        {{ ctf.category | uppercase }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Dificultad">
+                      <span [class]="getDifficultyClass(ctf.level)" class="px-2 py-1 rounded text-xs font-medium">
+                        {{ getDifficultyLabel(ctf.level) }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-4 text-center text-textPrimary font-medium" data-label="Puntos">
+                      {{ ctf.points }}
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Estado">
+                      <span [class]="getStatusClass(ctf.status)" class="px-2 py-1 rounded text-xs font-medium">
+                        {{ getStatusLabel(ctf.status) }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-4 text-center" data-label="Activo">
+                      <button
+                        type="button"
+                        (click)="toggleActive(ctf)"
+                        class="admin-action"
+                        [class]="ctf.isActive ? 'text-success' : 'text-textSecondary'"
+                        [attr.aria-pressed]="ctf.isActive"
+                        [attr.aria-label]="ctf.isActive ? 'Desactivar' : 'Activar'"
+                        [title]="ctf.isActive ? 'Desactivar' : 'Activar'"
+                        >
+                        <app-icon [name]="ctf.isActive ? 'check-circle' : 'x-circle'" cssClass="w-5 h-5"></app-icon>
+                      </button>
+                    </td>
+                    <td class="px-4 py-4 admin-table__actions" data-label="Acciones">
+                      <div class="flex flex-wrap justify-start sm:justify-center gap-1">
+                        <a [routerLink]="['/ctf', ctf.id]" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Ver ' + ctf.title" title="Ver">
+                          <app-icon name="eye" cssClass="w-4 h-4"></app-icon>
+                        </a>
+                        <a [routerLink]="['/ctf', ctf.id, 'edit']" class="admin-action text-primary hover:text-primaryHover" [attr.aria-label]="'Editar ' + ctf.title" title="Editar">
+                          <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
+                        </a>
+                        @if (ctf.status === 'draft') {
+                          <button
+                            type="button"
+                            (click)="publishChallenge(ctf)"
+                            class="admin-action text-success hover:text-emerald-300"
+                            [attr.aria-label]="'Publicar ' + ctf.title"
+                            title="Publicar"
+                            >
+                            <app-icon name="rocket-launch" cssClass="w-4 h-4"></app-icon>
+                          </button>
+                        }
+                        <button
+                          type="button"
+                          (click)="confirmDelete(ctf)"
+                          class="admin-action text-danger hover:text-red-300"
+                          [attr.aria-label]="'Eliminar ' + ctf.title"
+                          title="Eliminar"
+                          >
+                          <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (challenges.length === 0) {
+                  <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-textSecondary">
+                      <div class="flex flex-col items-center gap-4">
+                        <app-icon name="flag" cssClass="w-10 h-10"></app-icon>
+                        <p>No hay CTFs creados aún</p>
+                        <a routerLink="/ctf/admin/new" class="btn-primary">Crear primer CTF</a>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
     </div>
   </div>
-</div>
 
-<app-confirm-dialog
-  [open]="showDeleteModal"
-  title="Eliminar CTF"
-  [message]="'¿Eliminar el CTF ' + (ctfToDelete?.title || '') + '?'"
-  [warning]="(ctfToDelete?.solvedCount || 0) > 0 ? ('Este CTF tiene ' + ctfToDelete?.solvedCount + ' resoluciones registradas.') : 'Esta acción no se puede deshacer.'"
-  (confirmed)="executeDelete()"
-  (cancelled)="cancelDelete()">
-  <div class="flex items-start gap-2 mt-4">
-    <input
-      type="checkbox"
-      id="forceDelete"
-      [(ngModel)]="forceDelete"
-      class="rounded mt-1 min-h-[20px] min-w-[20px]"
-    />
-    <label for="forceDelete" class="text-textSecondary text-sm">
-      Eliminar también writeups asociados (forzar)
-    </label>
-  </div>
-</app-confirm-dialog>
+  <app-confirm-dialog
+    [open]="showDeleteModal"
+    title="Eliminar CTF"
+    [message]="'¿Eliminar el CTF ' + (ctfToDelete?.title || '') + '?'"
+    [warning]="(ctfToDelete?.solvedCount || 0) > 0 ? ('Este CTF tiene ' + ctfToDelete?.solvedCount + ' resoluciones registradas.') : 'Esta acción no se puede deshacer.'"
+    (confirmed)="executeDelete()"
+    (cancelled)="cancelDelete()">
+    <div class="flex items-start gap-2 mt-4">
+      <input
+        type="checkbox"
+        id="forceDelete"
+        [(ngModel)]="forceDelete"
+        class="rounded mt-1 min-h-[20px] min-w-[20px]"
+        />
+        <label for="forceDelete" class="text-textSecondary text-sm">
+          Eliminar también writeups asociados (forzar)
+        </label>
+      </div>
+    </app-confirm-dialog>

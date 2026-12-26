@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProjectsService, ProjectForm } from '../../services/projects.service';
@@ -9,7 +9,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-project-form',
-    imports: [CommonModule, ReactiveFormsModule, RouterLink, IconComponent],
+    imports: [ReactiveFormsModule, RouterLink, IconComponent],
     templateUrl: './project-form.component.html',
     styleUrls: ['./project-form.component.scss']
 })

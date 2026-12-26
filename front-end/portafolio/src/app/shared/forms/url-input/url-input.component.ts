@@ -11,7 +11,7 @@ import {
   forwardRef,
   OnDestroy
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { 
   ControlValueAccessor, 
   NG_VALUE_ACCESSOR, 
@@ -25,7 +25,7 @@ import { Subject, debounceTime, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-url-input',
-  imports: [CommonModule, ReactiveFormsModule, IconComponent],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './url-input.component.html',
   styleUrls: ['./url-input.component.scss'],
   providers: [

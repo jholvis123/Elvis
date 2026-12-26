@@ -9,13 +9,14 @@
     </div>
 
     <div class="auth-card">
-      <div
-        *ngIf="errorMessage"
-        class="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/40"
-        role="alert"
-        aria-live="assertive">
-        <p class="text-red-300 text-sm">{{ errorMessage }}</p>
-      </div>
+      @if (errorMessage) {
+        <div
+          class="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/40"
+          role="alert"
+          aria-live="assertive">
+          <p class="text-red-300 text-sm">{{ errorMessage }}</p>
+        </div>
+      }
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
         <div class="mb-5">
@@ -32,54 +33,70 @@
             [attr.aria-invalid]="email?.invalid && email?.touched"
             [attr.aria-describedby]="email?.invalid && email?.touched ? 'email-error' : null"
             [class.border-red-500]="email?.invalid && email?.touched"
-          />
-          <div *ngIf="email?.invalid && email?.touched" id="email-error" class="mt-1 text-red-400 text-sm" role="alert">
-            <span *ngIf="email?.errors?.['required']">El email es requerido</span>
-            <span *ngIf="email?.errors?.['email']">Email inválido</span>
+            />
+            @if (email?.invalid && email?.touched) {
+              <div id="email-error" class="mt-1 text-red-400 text-sm" role="alert">
+                @if (email?.errors?.['required']) {
+                  <span>El email es requerido</span>
+                }
+                @if (email?.errors?.['email']) {
+                  <span>Email inválido</span>
+                }
+              </div>
+            }
           </div>
+
+          <div class="mb-6">
+            <label for="password" class="block text-sm font-medium text-textPrimary mb-2">
+              Contraseña
+            </label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              class="input min-h-[44px]"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [attr.aria-invalid]="password?.invalid && password?.touched"
+              [attr.aria-describedby]="password?.invalid && password?.touched ? 'password-error' : null"
+              [class.border-red-500]="password?.invalid && password?.touched"
+              />
+              @if (password?.invalid && password?.touched) {
+                <div id="password-error" class="mt-1 text-red-400 text-sm" role="alert">
+                  @if (password?.errors?.['required']) {
+                    <span>La contraseña es requerida</span>
+                  }
+                  @if (password?.errors?.['minlength']) {
+                    <span>Mínimo 6 caracteres</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              class="btn-primary w-full"
+              [disabled]="loading"
+              [attr.aria-busy]="loading">
+              @if (!loading) {
+                <span>Iniciar sesión</span>
+              }
+              @if (loading) {
+                <span class="inline-flex items-center gap-2">
+                  <span
+                    class="inline-block h-5 w-5 rounded-full border-2 border-black/30 border-t-black motion-safe-spin"
+                  aria-hidden="true"></span>
+                  Iniciando sesión…
+                </span>
+              }
+            </button>
+          </form>
         </div>
 
-        <div class="mb-6">
-          <label for="password" class="block text-sm font-medium text-textPrimary mb-2">
-            Contraseña
-          </label>
-          <input
-            type="password"
-            id="password"
-            formControlName="password"
-            class="input min-h-[44px]"
-            placeholder="••••••••"
-            autocomplete="current-password"
-            [attr.aria-invalid]="password?.invalid && password?.touched"
-            [attr.aria-describedby]="password?.invalid && password?.touched ? 'password-error' : null"
-            [class.border-red-500]="password?.invalid && password?.touched"
-          />
-          <div *ngIf="password?.invalid && password?.touched" id="password-error" class="mt-1 text-red-400 text-sm" role="alert">
-            <span *ngIf="password?.errors?.['required']">La contraseña es requerida</span>
-            <span *ngIf="password?.errors?.['minlength']">Mínimo 6 caracteres</span>
-          </div>
+        <div class="mt-6 text-center">
+          <a routerLink="/" class="muted-text hover:text-primary text-sm inline-flex items-center min-h-[44px] px-2 transition-colors">
+            Volver al inicio
+          </a>
         </div>
-
-        <button
-          type="submit"
-          class="btn-primary w-full"
-          [disabled]="loading"
-          [attr.aria-busy]="loading">
-          <span *ngIf="!loading">Iniciar sesión</span>
-          <span *ngIf="loading" class="inline-flex items-center gap-2">
-            <span
-              class="inline-block h-5 w-5 rounded-full border-2 border-black/30 border-t-black motion-safe-spin"
-              aria-hidden="true"></span>
-            Iniciando sesión…
-          </span>
-        </button>
-      </form>
+      </div>
     </div>
-
-    <div class="mt-6 text-center">
-      <a routerLink="/" class="muted-text hover:text-primary text-sm inline-flex items-center min-h-[44px] px-2 transition-colors">
-        Volver al inicio
-      </a>
-    </div>
-  </div>
-</div>

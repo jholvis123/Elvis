@@ -1,53 +1,56 @@
 <!-- Home Page - Orquestador de secciones -->
 <p class="sr-only" role="status" aria-live="polite">{{ homeLoadingStatus }}</p>
 <div class="home-sections">
-<!-- Hero Section -->
-<app-hero-section
-  [technologies]="technologies"
-  [roles]="roles"
-  [avatarUrl]="avatarUrl"
-  [showProjectsCta]="sections.showProjectsNav()">
-</app-hero-section>
+  <!-- Hero Section -->
+  <app-hero-section
+    [technologies]="technologies"
+    [roles]="roles"
+    [avatarUrl]="avatarUrl"
+    [showProjectsCta]="sections.showProjectsNav()">
+  </app-hero-section>
 
-<!-- About Section -->
-<app-about-section
-  [aboutPoints]="aboutPoints"
-  [highlights]="highlights">
-</app-about-section>
+  <!-- About Section -->
+  <app-about-section
+    [aboutPoints]="aboutPoints"
+    [highlights]="highlights">
+  </app-about-section>
 
-<!-- Experience / Capabilities — hidden when API returns empty (skeletons while loading) -->
-<app-experience-section
-  *ngIf="sections.showExperienceSection()"
-  [items]="experienceItems"
-  [capabilities]="capabilities"
-  [loading]="loadingExperience"
-  [loadingCapabilities]="loadingCapabilities"
-  [apiUnavailable]="apiUnavailable"
-  [experienceError]="experienceError"
-  [capabilitiesError]="capabilitiesError">
-</app-experience-section>
+  <!-- Experience / Capabilities — hidden when API returns empty (skeletons while loading) -->
+  @if (sections.showExperienceSection()) {
+    <app-experience-section
+      [items]="experienceItems"
+      [capabilities]="capabilities"
+      [loading]="loadingExperience"
+      [loadingCapabilities]="loadingCapabilities"
+      [apiUnavailable]="apiUnavailable"
+      [experienceError]="experienceError"
+      [capabilitiesError]="capabilitiesError">
+    </app-experience-section>
+  }
 
-<!-- Projects Section -->
-<app-projects-section
-  *ngIf="sections.showProjectsSection()"
-  [projects]="projects"
-  [loading]="loadingProjects"
-  [apiUnavailable]="apiUnavailable">
-</app-projects-section>
+  <!-- Projects Section -->
+  @if (sections.showProjectsSection()) {
+    <app-projects-section
+      [projects]="projects"
+      [loading]="loadingProjects"
+      [apiUnavailable]="apiUnavailable">
+    </app-projects-section>
+  }
 
-<!-- Lab: solo si hay retos o writeups publicados -->
-<app-lab-section
-  *ngIf="showLabSection"
-  [showCtf]="sections.showCtfNav()"
-  [showWriteups]="sections.showWriteupsNav()">
-</app-lab-section>
+  <!-- Lab: solo si hay retos o writeups publicados -->
+  @if (showLabSection) {
+    <app-lab-section
+      [showCtf]="sections.showCtfNav()"
+      [showWriteups]="sections.showWriteupsNav()">
+    </app-lab-section>
+  }
 
-<!-- Contact Section -->
-<app-contact-section
-  [contactInfo]="contactInfo"
-  [projectTypes]="projectTypes"
-  [apiUnavailable]="apiUnavailable">
-</app-contact-section>
+  <!-- Contact Section -->
+  <app-contact-section
+    [contactInfo]="contactInfo"
+    [projectTypes]="projectTypes"
+    [apiUnavailable]="apiUnavailable">
+  </app-contact-section>
 
 </div>
 

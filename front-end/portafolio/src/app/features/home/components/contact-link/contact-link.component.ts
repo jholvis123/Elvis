@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ContactInfo } from '@core/models';
 import { IconComponent, IconName } from '@shared/icons/icon.component';
 
@@ -12,7 +12,7 @@ const CONTACT_ICON_MAP: Record<ContactInfo['type'], IconName> = {
 
 @Component({
   selector: 'app-contact-link',
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './contact-link.component.html',
   styleUrls: ['./contact-link.component.scss']
 })

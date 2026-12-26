@@ -28,21 +28,31 @@
         <span class="text-slate-400">2</span>
         <span class="text-textSecondary">rol:</span>
         <span class="text-emerald-300">{{ displayedRole }}</span>
-        <span class="text-cyan-300" *ngIf="displayedRole.length > 0 && !isTypingProperty('displayedRole')">,</span>
-        <span class="cursor" *ngIf="isTypingProperty('displayedRole')"></span>
+        @if (displayedRole.length > 0 && !isTypingProperty('displayedRole')) {
+          <span class="text-cyan-300">,</span>
+        }
+        @if (isTypingProperty('displayedRole')) {
+          <span class="cursor"></span>
+        }
       </div>
       <div class="flex gap-2 pl-6 min-h-[1.25rem]">
         <span class="text-slate-400">3</span>
         <span class="text-textSecondary">stack:</span>
         <span class="text-emerald-300">{{ displayedStack }}</span>
-        <span class="text-cyan-300" *ngIf="displayedStack.length > 0 && !isTypingProperty('displayedStack')">,</span>
-        <span class="cursor" *ngIf="isTypingProperty('displayedStack')"></span>
+        @if (displayedStack.length > 0 && !isTypingProperty('displayedStack')) {
+          <span class="text-cyan-300">,</span>
+        }
+        @if (isTypingProperty('displayedStack')) {
+          <span class="cursor"></span>
+        }
       </div>
       <div class="flex gap-2 pl-6 min-h-[1.25rem]">
         <span class="text-slate-400">4</span>
         <span class="text-textSecondary">estado:</span>
         <span class="text-emerald-300">{{ displayedStatus }}</span>
-        <span class="cursor" *ngIf="isTypingProperty('displayedStatus')"></span>
+        @if (isTypingProperty('displayedStatus')) {
+          <span class="cursor"></span>
+        }
       </div>
       <div class="flex gap-2">
         <span class="text-slate-400">5</span>
@@ -53,10 +63,14 @@
     <!-- Quote -->
     <div class="mt-6 p-4 rounded-xl border border-slate-800 bg-card/70 min-h-[80px]">
       <p class="text-textSecondary text-sm italic">
-        "{{ displayedQuote }}"<span class="cursor" *ngIf="isTypingProperty('displayedQuote')"></span>
-      </p>
+        "{{ displayedQuote }}"@if (isTypingProperty('displayedQuote')) {
+        <span class="cursor"></span>
+      }
+    </p>
+    @if (displayedQuote.length > 0 && !isTypingProperty('displayedQuote')) {
       <p class="text-primary text-sm font-semibold mt-2 animate-fade-in"
-        *ngIf="displayedQuote.length > 0 && !isTypingProperty('displayedQuote')">— Elvis</p>
-    </div>
+      >— Elvis</p>
+    }
   </div>
+</div>
 </div>

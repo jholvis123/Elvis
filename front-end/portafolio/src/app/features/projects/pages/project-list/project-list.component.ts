@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { ProjectsService, Project } from '../../services/projects.service';
 import { SkeletonLoaderComponent } from '@shared/ui/skeleton-loader/skeleton-loader.component';
@@ -9,12 +9,11 @@ import { IconComponent } from '@shared/icons/icon.component';
 @Component({
     selector: 'app-project-list',
     imports: [
-        CommonModule,
-        RouterLink,
-        SkeletonLoaderComponent,
-        ErrorMessageComponent,
-        IconComponent
-    ],
+    RouterLink,
+    SkeletonLoaderComponent,
+    ErrorMessageComponent,
+    IconComponent
+],
     templateUrl: './project-list.component.html',
     styleUrls: ['./project-list.component.scss']
 })

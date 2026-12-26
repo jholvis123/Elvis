@@ -7,107 +7,138 @@
 
     <div class="grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-8 items-start">
       <div class="min-w-0">
-        <div *ngIf="loading" class="space-y-6" aria-busy="true">
-          <div *ngFor="let i of [1, 2, 3]" class="timeline-skeleton animate-pulse" aria-hidden="true">
-            <div class="h-3 bg-slate-700 rounded w-1/4 mb-3"></div>
-            <div class="h-5 bg-slate-700 rounded w-2/3 mb-2"></div>
-            <div class="h-4 bg-slate-700 rounded w-full mb-2"></div>
-            <div class="h-4 bg-slate-700 rounded w-5/6"></div>
-          </div>
-        </div>
-
-        <div *ngIf="!loading && apiUnavailable" class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
-          <app-icon name="exclamation-triangle" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
-          <h3 class="text-lg font-semibold text-textPrimary mb-2">API no disponible</h3>
-          <p class="text-textSecondary text-sm px-4">
-            No se puede cargar la experiencia porque la API no está configurada o no responde.
-          </p>
-        </div>
-
-        <div *ngIf="!loading && !apiUnavailable && experienceError" class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
-          <app-icon name="x-circle" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
-          <h3 class="text-lg font-semibold text-textPrimary mb-2">No se pudo cargar la experiencia</h3>
-          <p class="text-textSecondary text-sm px-4">
-            Ocurrió un error al obtener los datos. Inténtalo de nuevo más tarde.
-          </p>
-        </div>
-
-        <div *ngIf="!loading && !apiUnavailable && !experienceError && items.length === 0" class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
-          <app-icon name="folder" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
-          <h3 class="text-lg font-semibold text-textPrimary mb-2">Sin experiencia publicada</h3>
-          <p class="text-textSecondary text-sm px-4">
-            Todavía no hay experiencia registrada en el portfolio.
-          </p>
-        </div>
-
-        <ol
-          *ngIf="!loading && !apiUnavailable && !experienceError && items.length > 0"
-          class="space-y-2.5"
-          role="list"
-          aria-label="Trayectoria">
-          <li *ngFor="let item of items; let first = first; trackBy: trackByExperience" class="reveal">
-            <details class="experience-card" [open]="first">
-              <summary>
-                <div class="flex-1 min-w-0">
-                  <h3 class="font-semibold text-textPrimary leading-snug break-words">{{ item.title }}</h3>
-                  <p class="text-[0.8125rem] text-textSecondary mt-0.5">
-                    <span *ngIf="formatDateRange(item) as dates">{{ dates }}</span>
-                    <span *ngIf="formatDateRange(item) && kindLabel(item.kind)" aria-hidden="true"> · </span>
-                    <span *ngIf="kindLabel(item.kind) as kind">{{ kind }}</span>
-                  </p>
-                </div>
-                <app-icon name="chevron-down" cssClass="experience-card__chevron w-5 h-5 text-primary" ariaLabel=""></app-icon>
-              </summary>
-
-              <div class="px-4 pb-3.5">
-                <p *ngIf="item.organization" class="text-sm text-textSecondary">{{ item.organization }}</p>
-                <p *ngIf="item.location" class="text-xs text-textSecondary mb-2 inline-flex items-center gap-1">
-                  <app-icon name="flag" cssClass="w-3.5 h-3.5" ariaLabel=""></app-icon>
-                  {{ item.location }}
-                </p>
-                <p *ngIf="item.summary" class="leading-relaxed break-words">{{ item.summary }}</p>
-
-                <ul *ngIf="item.highlights?.length" class="mt-2.5 space-y-1.5" role="list">
-                  <li *ngFor="let point of item.highlights" class="flex gap-2 text-[0.9375rem] text-textSecondary">
-                    <app-icon name="check" cssClass="w-4 h-4 text-primary mt-1 shrink-0" ariaLabel=""></app-icon>
-                    <span class="min-w-0 break-words">{{ point }}</span>
-                  </li>
-                </ul>
-
-                <div class="flex items-center gap-2 mt-2.5">
-                  <div *ngIf="item.technologies?.length" class="flex flex-wrap gap-1.5 min-w-0" role="list" aria-label="Tecnologías">
-                    <app-tech-badge
-                      *ngFor="let tech of item.technologies"
-                      [name]="tech"
-                      variant="outline"
-                      size="sm">
-                    </app-tech-badge>
-                  </div>
-                  <div class="flex shrink-0 ml-auto">
-                    <a
-                      *ngIf="item.links?.github"
-                      [href]="item.links.github"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-textSecondary hover:text-primary transition-colors"
-                      [attr.aria-label]="'Ver en GitHub: ' + item.title">
-                      <app-icon name="github" cssClass="w-5 h-5" ariaLabel=""></app-icon>
-                    </a>
-                    <a
-                      *ngIf="item.links?.demo"
-                      [href]="item.links.demo"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-textSecondary hover:text-primary transition-colors"
-                      [attr.aria-label]="'Ver demo: ' + item.title">
-                      <app-icon name="arrow-top-right-on-square" cssClass="w-5 h-5" ariaLabel=""></app-icon>
-                    </a>
-                  </div>
-                </div>
+        @if (loading) {
+          <div class="space-y-6" aria-busy="true">
+            @for (i of [1, 2, 3]; track i) {
+              <div class="timeline-skeleton animate-pulse" aria-hidden="true">
+                <div class="h-3 bg-slate-700 rounded w-1/4 mb-3"></div>
+                <div class="h-5 bg-slate-700 rounded w-2/3 mb-2"></div>
+                <div class="h-4 bg-slate-700 rounded w-full mb-2"></div>
+                <div class="h-4 bg-slate-700 rounded w-5/6"></div>
               </div>
-            </details>
-          </li>
-        </ol>
+            }
+          </div>
+        }
+
+        @if (!loading && apiUnavailable) {
+          <div class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
+            <app-icon name="exclamation-triangle" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
+            <h3 class="text-lg font-semibold text-textPrimary mb-2">API no disponible</h3>
+            <p class="text-textSecondary text-sm px-4">
+              No se puede cargar la experiencia porque la API no está configurada o no responde.
+            </p>
+          </div>
+        }
+
+        @if (!loading && !apiUnavailable && experienceError) {
+          <div class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
+            <app-icon name="x-circle" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
+            <h3 class="text-lg font-semibold text-textPrimary mb-2">No se pudo cargar la experiencia</h3>
+            <p class="text-textSecondary text-sm px-4">
+              Ocurrió un error al obtener los datos. Inténtalo de nuevo más tarde.
+            </p>
+          </div>
+        }
+
+        @if (!loading && !apiUnavailable && !experienceError && items.length === 0) {
+          <div class="text-center py-10 border border-slate-800 rounded-2xl bg-surface/40 reveal">
+            <app-icon name="folder" cssClass="w-10 h-10 text-primary mx-auto mb-3"></app-icon>
+            <h3 class="text-lg font-semibold text-textPrimary mb-2">Sin experiencia publicada</h3>
+            <p class="text-textSecondary text-sm px-4">
+              Todavía no hay experiencia registrada en el portfolio.
+            </p>
+          </div>
+        }
+
+        @if (!loading && !apiUnavailable && !experienceError && items.length > 0) {
+          <ol
+            class="space-y-2.5"
+            role="list"
+            aria-label="Trayectoria">
+            @for (item of items; track trackByExperience($index, item); let first = $first) {
+              <li class="reveal">
+                <details class="experience-card" [open]="first">
+                  <summary>
+                    <div class="flex-1 min-w-0">
+                      <h3 class="font-semibold text-textPrimary leading-snug break-words">{{ item.title }}</h3>
+                      <p class="text-[0.8125rem] text-textSecondary mt-0.5">
+                        @if (formatDateRange(item); as dates) {
+                          <span>{{ dates }}</span>
+                        }
+                        @if (formatDateRange(item) && kindLabel(item.kind)) {
+                          <span aria-hidden="true"> · </span>
+                        }
+                        @if (kindLabel(item.kind); as kind) {
+                          <span>{{ kind }}</span>
+                        }
+                      </p>
+                    </div>
+                    <app-icon name="chevron-down" cssClass="experience-card__chevron w-5 h-5 text-primary" ariaLabel=""></app-icon>
+                  </summary>
+                  <div class="px-4 pb-3.5">
+                    @if (item.organization) {
+                      <p class="text-sm text-textSecondary">{{ item.organization }}</p>
+                    }
+                    @if (item.location) {
+                      <p class="text-xs text-textSecondary mb-2 inline-flex items-center gap-1">
+                        <app-icon name="flag" cssClass="w-3.5 h-3.5" ariaLabel=""></app-icon>
+                        {{ item.location }}
+                      </p>
+                    }
+                    @if (item.summary) {
+                      <p class="leading-relaxed break-words">{{ item.summary }}</p>
+                    }
+                    @if (item.highlights?.length) {
+                      <ul class="mt-2.5 space-y-1.5" role="list">
+                        @for (point of item.highlights; track point) {
+                          <li class="flex gap-2 text-[0.9375rem] text-textSecondary">
+                            <app-icon name="check" cssClass="w-4 h-4 text-primary mt-1 shrink-0" ariaLabel=""></app-icon>
+                            <span class="min-w-0 break-words">{{ point }}</span>
+                          </li>
+                        }
+                      </ul>
+                    }
+                    <div class="flex items-center gap-2 mt-2.5">
+                      @if (item.technologies?.length) {
+                        <div class="flex flex-wrap gap-1.5 min-w-0" role="list" aria-label="Tecnologías">
+                          @for (tech of item.technologies; track tech) {
+                            <app-tech-badge
+                              [name]="tech"
+                              variant="outline"
+                              size="sm">
+                            </app-tech-badge>
+                          }
+                        </div>
+                      }
+                      <div class="flex shrink-0 ml-auto">
+                        @if (item.links?.github) {
+                          <a
+                            [href]="item.links.github"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-textSecondary hover:text-primary transition-colors"
+                            [attr.aria-label]="'Ver en GitHub: ' + item.title">
+                            <app-icon name="github" cssClass="w-5 h-5" ariaLabel=""></app-icon>
+                          </a>
+                        }
+                        @if (item.links?.demo) {
+                          <a
+                            [href]="item.links.demo"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-textSecondary hover:text-primary transition-colors"
+                            [attr.aria-label]="'Ver demo: ' + item.title">
+                            <app-icon name="arrow-top-right-on-square" cssClass="w-5 h-5" ariaLabel=""></app-icon>
+                          </a>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </li>
+            }
+          </ol>
+        }
       </div>
 
       <!-- Capabilities: en celular y tablet ya están las tecnologías de la cabecera -->
@@ -117,42 +148,62 @@
           Capacidades
         </h3>
 
-        <div *ngIf="loadingCapabilities" class="flex flex-wrap gap-2" aria-busy="true">
-          <span *ngFor="let i of [1, 2, 3, 4, 5, 6]" class="h-8 w-20 rounded-full bg-slate-700 animate-pulse" aria-hidden="true"></span>
-        </div>
-
-        <div *ngIf="!loadingCapabilities && apiUnavailable" class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
-          No se pueden cargar las capacidades: la API no está disponible.
-        </div>
-
-        <div *ngIf="!loadingCapabilities && !apiUnavailable && capabilitiesError" class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
-          No se pudieron cargar las capacidades. Inténtalo más tarde.
-        </div>
-
-        <div *ngIf="!loadingCapabilities && !apiUnavailable && !capabilitiesError && capabilities.length === 0" class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
-          Todavía no hay capacidades publicadas.
-        </div>
-
-        <div *ngIf="!loadingCapabilities && !apiUnavailable && !capabilitiesError && capabilities.length > 0" class="space-y-5">
-          <div *ngIf="roleChips.length">
-            <p class="text-xs uppercase tracking-wider text-textSecondary mb-2">Roles</p>
-            <ul class="flex flex-wrap gap-2" role="list" aria-label="Roles">
-              <li *ngFor="let chip of roleChips; trackBy: trackByCapability">
-                <span class="capability-chip capability-chip--role">{{ chip.label }}</span>
-              </li>
-            </ul>
+        @if (loadingCapabilities) {
+          <div class="flex flex-wrap gap-2" aria-busy="true">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+              <span class="h-8 w-20 rounded-full bg-slate-700 animate-pulse" aria-hidden="true"></span>
+            }
           </div>
-          <div *ngIf="skillChips.length">
-            <p class="text-xs uppercase tracking-wider text-textSecondary mb-2">Skills</p>
-            <ul class="flex flex-wrap gap-2" role="list" aria-label="Skills">
-              <li *ngFor="let chip of skillChips; trackBy: trackByCapability">
-                <span class="capability-chip capability-chip--skill" [attr.title]="chip.category || null">
-                  {{ chip.label }}
-                </span>
-              </li>
-            </ul>
+        }
+
+        @if (!loadingCapabilities && apiUnavailable) {
+          <div class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
+            No se pueden cargar las capacidades: la API no está disponible.
           </div>
-        </div>
+        }
+
+        @if (!loadingCapabilities && !apiUnavailable && capabilitiesError) {
+          <div class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
+            No se pudieron cargar las capacidades. Inténtalo más tarde.
+          </div>
+        }
+
+        @if (!loadingCapabilities && !apiUnavailable && !capabilitiesError && capabilities.length === 0) {
+          <div class="text-sm text-textSecondary border border-slate-800 rounded-xl p-4 bg-card/50">
+            Todavía no hay capacidades publicadas.
+          </div>
+        }
+
+        @if (!loadingCapabilities && !apiUnavailable && !capabilitiesError && capabilities.length > 0) {
+          <div class="space-y-5">
+            @if (roleChips.length) {
+              <div>
+                <p class="text-xs uppercase tracking-wider text-textSecondary mb-2">Roles</p>
+                <ul class="flex flex-wrap gap-2" role="list" aria-label="Roles">
+                  @for (chip of roleChips; track trackByCapability($index, chip)) {
+                    <li>
+                      <span class="capability-chip capability-chip--role">{{ chip.label }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (skillChips.length) {
+              <div>
+                <p class="text-xs uppercase tracking-wider text-textSecondary mb-2">Skills</p>
+                <ul class="flex flex-wrap gap-2" role="list" aria-label="Skills">
+                  @for (chip of skillChips; track trackByCapability($index, chip)) {
+                    <li>
+                      <span class="capability-chip capability-chip--skill" [attr.title]="chip.category || null">
+                        {{ chip.label }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        }
       </aside>
     </div>
   </div>

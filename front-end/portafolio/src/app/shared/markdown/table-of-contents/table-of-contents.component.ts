@@ -33,96 +33,108 @@ const TOC_STORAGE_KEY = 'writeup-toc-open';
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <!-- Desktop TOC Sidebar -->
-        <aside 
-            class="toc-sidebar"
-            [class.collapsed]="!isOpen()"
-            [class.mobile-visible]="mobileOpen()"
-        >
-            <!-- Header -->
-            <div class="toc-header">
-                <div class="toc-title">
-                    <app-icon name="list-bullet" cssClass="w-4 h-4 toc-icon"></app-icon>
-                    <span class="toc-label">Contenido</span>
-                </div>
-                <button 
-                    class="toc-toggle desktop-toggle"
-                    (click)="toggleDesktop()"
-                    [attr.aria-label]="isOpen() ? 'Cerrar índice' : 'Abrir índice'"
-                >
-                    <span class="toggle-icon" aria-hidden="true">{{ isOpen() ? '‹' : '›' }}</span>
-                </button>
-                <button 
-                    class="toc-toggle mobile-close"
-                    (click)="closeMobile()"
-                    aria-label="Cerrar índice"
-                >
-                    <app-icon name="x-mark" cssClass="w-4 h-4"></app-icon>
-                </button>
+        <aside
+          class="toc-sidebar"
+          [class.collapsed]="!isOpen()"
+          [class.mobile-visible]="mobileOpen()"
+          >
+          <!-- Header -->
+          <div class="toc-header">
+            <div class="toc-title">
+              <app-icon name="list-bullet" cssClass="w-4 h-4 toc-icon"></app-icon>
+              <span class="toc-label">Contenido</span>
             </div>
-            
-            <!-- Navigation -->
-            <nav class="toc-nav" *ngIf="isOpen() || mobileOpen()">
-                <div class="toc-items">
-                    <a 
-                        *ngFor="let item of items; let i = index"
-                        class="toc-item"
-                        [class.active]="activeId() === item.id"
-                        [class.level-1]="item.level === 1"
-                        [class.level-2]="item.level === 2"
-                        [class.level-3]="item.level === 3"
-                        [class.level-4]="item.level === 4"
-                        [class.level-5]="item.level === 5"
-                        [class.level-6]="item.level === 6"
-                        [href]="'#' + item.id"
-                        (click)="onItemClick($event, item)"
+            <button
+              class="toc-toggle desktop-toggle"
+              (click)="toggleDesktop()"
+              [attr.aria-label]="isOpen() ? 'Cerrar índice' : 'Abrir índice'"
+              >
+              <span class="toggle-icon" aria-hidden="true">{{ isOpen() ? '‹' : '›' }}</span>
+            </button>
+            <button
+              class="toc-toggle mobile-close"
+              (click)="closeMobile()"
+              aria-label="Cerrar índice"
+              >
+              <app-icon name="x-mark" cssClass="w-4 h-4"></app-icon>
+            </button>
+          </div>
+        
+          <!-- Navigation -->
+          @if (isOpen() || mobileOpen()) {
+            <nav class="toc-nav">
+              <div class="toc-items">
+                @for (item of items; track item; let i = $index) {
+                  <a
+                    class="toc-item"
+                    [class.active]="activeId() === item.id"
+                    [class.level-1]="item.level === 1"
+                    [class.level-2]="item.level === 2"
+                    [class.level-3]="item.level === 3"
+                    [class.level-4]="item.level === 4"
+                    [class.level-5]="item.level === 5"
+                    [class.level-6]="item.level === 6"
+                    [href]="'#' + item.id"
+                    (click)="onItemClick($event, item)"
                     >
-                        <span class="item-indicator"></span>
-                        <span class="item-text">{{ item.text }}</span>
-                    </a>
-                </div>
-                
-                <!-- Stats Section -->
-                <div class="toc-stats" *ngIf="stats">
+                    <span class="item-indicator"></span>
+                    <span class="item-text">{{ item.text }}</span>
+                  </a>
+                }
+              </div>
+              <!-- Stats Section -->
+              @if (stats) {
+                <div class="toc-stats">
+                  <div class="stat-item">
+                    <app-icon name="book-open" cssClass="w-4 h-4"></app-icon>
+                    <span class="stat-value">{{ stats.readTime }} min lectura</span>
+                  </div>
+                  <div class="stat-item">
+                    <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
+                    <span class="stat-value">{{ stats.wordCount | number }} palabras</span>
+                  </div>
+                  @if (stats.languagesUsed.length > 0) {
                     <div class="stat-item">
-                        <app-icon name="book-open" cssClass="w-4 h-4"></app-icon>
-                        <span class="stat-value">{{ stats.readTime }} min lectura</span>
+                      <app-icon name="code-bracket" cssClass="w-4 h-4"></app-icon>
+                      <span class="stat-value">{{ stats.languagesUsed.length }} lenguajes</span>
                     </div>
-                    <div class="stat-item">
-                        <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
-                        <span class="stat-value">{{ stats.wordCount | number }} palabras</span>
-                    </div>
-                    <div class="stat-item" *ngIf="stats.languagesUsed.length > 0">
-                        <app-icon name="code-bracket" cssClass="w-4 h-4"></app-icon>
-                        <span class="stat-value">{{ stats.languagesUsed.length }} lenguajes</span>
-                    </div>
+                  }
                 </div>
+              }
             </nav>
-            
-            <!-- Collapsed indicator -->
-            <div class="collapsed-indicator" *ngIf="!isOpen() && !mobileOpen()">
-                <app-icon name="list-bullet" cssClass="w-5 h-5"></app-icon>
-                <span class="indicator-count">{{ items.length }}</span>
+          }
+        
+          <!-- Collapsed indicator -->
+          @if (!isOpen() && !mobileOpen()) {
+            <div class="collapsed-indicator">
+              <app-icon name="list-bullet" cssClass="w-5 h-5"></app-icon>
+              <span class="indicator-count">{{ items.length }}</span>
             </div>
+          }
         </aside>
         
         <!-- Mobile Overlay -->
-        <div 
+        @if (mobileOpen()) {
+          <div
             class="toc-overlay"
-            *ngIf="mobileOpen()"
             (click)="closeMobile()"
-        ></div>
+          ></div>
+        }
         
         <!-- Mobile FAB Toggle -->
-        <button 
+        @if (items.length > 0) {
+          <button
             class="toc-fab"
             (click)="openMobile()"
-            *ngIf="items.length > 0"
             aria-label="Abrir índice de contenido"
-        >
+            >
             <app-icon name="list-bullet" cssClass="w-6 h-6"></app-icon>
-            <span class="fab-badge" *ngIf="items.length > 0">{{ items.length }}</span>
-        </button>
-    `,
+            @if (items.length > 0) {
+              <span class="fab-badge">{{ items.length }}</span>
+            }
+          </button>
+        }
+        `,
     styles: [`
         :host {
             display: contents;

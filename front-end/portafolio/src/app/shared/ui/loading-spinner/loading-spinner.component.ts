@@ -17,11 +17,13 @@ export type LoadingSpinnerSize = 'md' | 'lg';
         [ngClass]="size === 'lg'
           ? 'h-16 w-16 border-t-4 border-b-4'
           : 'h-12 w-12 border-t-2 border-b-2'"
-        aria-hidden="true"></div>
+      aria-hidden="true"></div>
       <span class="sr-only">{{ label }}</span>
-      <p *ngIf="showLabel" class="text-textSecondary text-sm m-0">{{ label }}</p>
+      @if (showLabel) {
+        <p class="text-textSecondary text-sm m-0">{{ label }}</p>
+      }
     </div>
-  `,
+    `,
     styles: [`
     .motion-safe-spin {
       animation: spin 1s linear infinite;

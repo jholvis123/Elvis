@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { WriteupsService, Writeup } from '@features/writeups/services/writeups.service';
 import { NotificationService } from '@core/services/notification.service';
@@ -12,7 +12,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-writeup-manager',
-    imports: [CommonModule, RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
+    imports: [RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './writeup-manager.component.html',
     styleUrls: ['./writeup-manager.component.scss']
 })

@@ -13,7 +13,7 @@ import {
   inject,
   forwardRef 
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AttachmentService } from '@core/services/attachment.service';
 import { CTFCategory, CTFAttachment, ValidationResult } from '@core/models/ctf.model';
@@ -22,7 +22,7 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-file-upload',
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],
   providers: [

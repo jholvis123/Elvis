@@ -1,6 +1,6 @@
 
 import { Component, inject, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
   FormBuilder,
   FormGroup,
@@ -32,14 +32,14 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 @Component({
   selector: 'app-ctf-upload',
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     RouterLink,
     FileUploadComponent,
     UrlInputComponent,
     CategorySelectorComponent,
-    DynamicListComponent, IconComponent
-  ],
+    DynamicListComponent,
+    IconComponent
+],
   templateUrl: './ctf-upload.component.html',
   styleUrls: ['./ctf-upload.component.scss']
 })

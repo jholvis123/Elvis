@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, HostListener, ElementRef, inject, DestroyRef, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { PortfolioService, ContactService, ApiAvailabilityService, SectionVisibilityService } from '@core/services';
@@ -19,7 +19,6 @@ import {
 @Component({
   selector: 'app-home',
   imports: [
-    CommonModule,
     ScrollToTopComponent,
     HeroSectionComponent,
     AboutSectionComponent,
@@ -28,7 +27,7 @@ import {
     LabSectionComponent,
     SectionTabsComponent,
     ContactSectionComponent
-  ],
+],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })

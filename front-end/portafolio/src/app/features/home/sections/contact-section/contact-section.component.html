@@ -5,17 +5,21 @@
       <h2 id="contact" class="section-heading">Construyamos algo seguro</h2>
       <p class="muted-text">Cuéntame sobre tu reto y te responderé con una propuesta concreta.</p>
 
-      <div *ngIf="contactInfo.length; else noContactLinks" class="grid sm:grid-cols-2 gap-4 text-sm text-textSecondary">
-        <app-contact-link
-          *ngFor="let contact of contactInfo"
-          [contact]="contact">
-        </app-contact-link>
-      </div>
-      <ng-template #noContactLinks>
-        <p *ngIf="apiUnavailable" class="text-sm text-textSecondary border border-slate-800 rounded-lg p-4 bg-surface/50">
-          Datos de contacto no disponibles: API no configurada o sin conexión.
-        </p>
-      </ng-template>
+      @if (contactInfo.length) {
+        <div class="grid sm:grid-cols-2 gap-4 text-sm text-textSecondary">
+          @for (contact of contactInfo; track contact) {
+            <app-contact-link
+              [contact]="contact">
+            </app-contact-link>
+          }
+        </div>
+      } @else {
+        @if (apiUnavailable) {
+          <p class="text-sm text-textSecondary border border-slate-800 rounded-lg p-4 bg-surface/50">
+            Datos de contacto no disponibles: API no configurada o sin conexión.
+          </p>
+        }
+      }
     </div>
 
     <app-contact-form

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { ProjectSummary } from '@core/models';
 import { ProjectCardComponent } from '../../components/project-card/project-card.component';
@@ -7,7 +7,7 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-projects-section',
-  imports: [CommonModule, RouterLink, ProjectCardComponent, IconComponent],
+  imports: [RouterLink, ProjectCardComponent, IconComponent],
   templateUrl: './projects-section.component.html',
   styleUrls: ['./projects-section.component.scss']
 })

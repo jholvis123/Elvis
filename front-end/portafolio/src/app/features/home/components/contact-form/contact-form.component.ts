@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { ContactService, ApiAvailabilityService } from '@core/services';
@@ -7,7 +7,7 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [CommonModule, ReactiveFormsModule, IconComponent],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './contact-form.component.html',
   styleUrls: ['./contact-form.component.scss']
 })

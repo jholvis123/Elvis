@@ -1,9 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-tech-badge',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './tech-badge.component.html',
   styleUrls: ['./tech-badge.component.scss']
 })

@@ -10,7 +10,7 @@ import {
   EventEmitter,
   forwardRef
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
   ControlValueAccessor,
   NG_VALUE_ACCESSOR,
@@ -20,7 +20,7 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-dynamic-list',
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [FormsModule, IconComponent],
   templateUrl: './dynamic-list.component.html',
   styleUrls: ['./dynamic-list.component.scss'],
   providers: [

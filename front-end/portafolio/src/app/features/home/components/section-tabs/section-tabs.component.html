@@ -1,12 +1,14 @@
 <nav class="section-tabs" aria-label="Secciones de la portada">
-  <a *ngFor="let tab of tabs; trackBy: trackById"
-    routerLink="/"
-    [fragment]="tab.id"
-    class="section-tabs__item"
-    [class.section-tabs__item--active]="tab.id === activeId"
-    [attr.aria-current]="tab.id === activeId ? 'true' : null"
-    (click)="onTabClick(tab.id)">
-    <app-icon [name]="tab.icon" cssClass="w-5 h-5" ariaLabel=""></app-icon>
-    <span>{{ tab.label }}</span>
-  </a>
+  @for (tab of tabs; track trackById($index, tab)) {
+    <a
+      routerLink="/"
+      [fragment]="tab.id"
+      class="section-tabs__item"
+      [class.section-tabs__item--active]="tab.id === activeId"
+      [attr.aria-current]="tab.id === activeId ? 'true' : null"
+      (click)="onTabClick(tab.id)">
+      <app-icon [name]="tab.icon" cssClass="w-5 h-5" ariaLabel=""></app-icon>
+      <span>{{ tab.label }}</span>
+    </a>
+  }
 </nav>

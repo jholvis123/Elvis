@@ -10,20 +10,27 @@
         Combino ingeniería de software con prácticas de ciberseguridad ofensiva y defensiva para entregar soluciones robustas.
         Me enfoco en arquitectura limpia, automatización y observabilidad para que cada entrega sea confiable.
       </p>
-      <ul *ngIf="aboutPoints.length" class="space-y-3 mt-4" role="list">
-        <li *ngFor="let point of aboutPoints" class="flex gap-3 text-textPrimary">
-          <app-icon name="check-circle" cssClass="w-5 h-5 text-primary mt-0.5 shrink-0" ariaLabel=""></app-icon>
-          <span class="min-w-0">{{ point }}</span>
-        </li>
-      </ul>
-      <div *ngIf="highlights.length" class="grid grid-cols-3 gap-2 sm:gap-4 mt-6" role="list" aria-label="Evidencia destacada">
-        <app-stat-card
-          *ngFor="let item of highlights; let i = index"
-          [value]="item.value"
-          [label]="item.label"
-          [delay]="i * 100">
-        </app-stat-card>
-      </div>
+      @if (aboutPoints.length) {
+        <ul class="space-y-3 mt-4" role="list">
+          @for (point of aboutPoints; track point) {
+            <li class="flex gap-3 text-textPrimary">
+              <app-icon name="check-circle" cssClass="w-5 h-5 text-primary mt-0.5 shrink-0" ariaLabel=""></app-icon>
+              <span class="min-w-0">{{ point }}</span>
+            </li>
+          }
+        </ul>
+      }
+      @if (highlights.length) {
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-6" role="list" aria-label="Evidencia destacada">
+          @for (item of highlights; track item; let i = $index) {
+            <app-stat-card
+              [value]="item.value"
+              [label]="item.label"
+              [delay]="i * 100">
+            </app-stat-card>
+          }
+        </div>
+      }
     </div>
   </div>
 </section>

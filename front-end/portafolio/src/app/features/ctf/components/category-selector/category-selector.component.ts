@@ -10,7 +10,7 @@ import {
   EventEmitter,
   forwardRef
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   CTFCategory,
@@ -29,7 +29,7 @@ interface CategoryOption {
 
 @Component({
   selector: 'app-category-selector',
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './category-selector.component.html',
   styleUrls: ['./category-selector.component.scss'],
   providers: [

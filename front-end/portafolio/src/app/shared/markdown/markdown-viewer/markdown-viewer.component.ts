@@ -14,7 +14,7 @@ import {
     inject,
     signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { DomSanitizer } from '@angular/platform-browser';
 import { MarkdownService } from 'ngx-markdown';
 import { IconComponent } from '@shared/icons/icon.component';
@@ -43,7 +43,7 @@ const CALLOUT_ICONS: Record<string, IconName> = {
 
 @Component({
     selector: 'app-markdown-viewer',
-    imports: [CommonModule, IconComponent],
+    imports: [IconComponent],
     templateUrl: './markdown-viewer.component.html',
     styleUrls: ['./markdown-viewer.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,

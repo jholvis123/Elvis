@@ -3,13 +3,15 @@
   <!-- Label -->
   <label class="file-upload__label">
     {{ label }}
-    <span *ngIf="category" class="text-xs text-textSecondary ml-2">
-      ({{ allowedExtensions }})
-    </span>
+    @if (category) {
+      <span class="text-xs text-textSecondary ml-2">
+        ({{ allowedExtensions }})
+      </span>
+    }
   </label>
-  
+
   <!-- Drop Zone -->
-  <div 
+  <div
     class="file-upload__dropzone"
     [class.file-upload__dropzone--dragging]="isDragging"
     [class.file-upload__dropzone--disabled]="disabled || !canAddMore"
@@ -17,8 +19,8 @@
     (dragleave)="onDragLeave($event)"
     (drop)="onDrop($event)"
     (click)="openFileDialog()">
-    
-    <input 
+
+    <input
       #fileInput
       type="file"
       [accept]="effectiveAccept"
@@ -26,109 +28,128 @@
       [disabled]="disabled || !canAddMore"
       (change)="onFileSelected($event)"
       class="sr-only">
-    
-    <div class="file-upload__dropzone-content">
-      <div class="file-upload__icon">
-        <app-icon name="cloud-arrow-up" cssClass="w-10 h-10"></app-icon>
-      </div>
-      
-      <p class="file-upload__text">
-        <span *ngIf="!isDragging">
-          <span class="text-primary font-medium">Haz clic para seleccionar</span>
-          o arrastra archivos aquí
-        </span>
-        <span *ngIf="isDragging" class="text-primary">
-          Suelta los archivos aquí
-        </span>
-      </p>
-      
-      <p class="file-upload__hint">
-        Máx. {{ maxSizeFormatted }} por archivo · {{ effectiveMaxFiles }} archivos máximo
-      </p>
-    </div>
-  </div>
-  
-  <!-- Hint -->
-  <p *ngIf="hint" class="file-upload__helper">{{ hint }}</p>
-  
-  <!-- Errors -->
-  <div *ngIf="errors.length > 0" class="file-upload__errors">
-    <p *ngFor="let error of errors" class="file-upload__error">
-      <app-icon name="exclamation-triangle" cssClass="w-4 h-4"></app-icon>
-      {{ error }}
-    </p>
-  </div>
-  
-  <!-- File List -->
-  <div *ngIf="files.length > 0" class="file-upload__list">
-    <div class="file-upload__list-header">
-      <span>{{ files.length }} archivo(s) seleccionado(s)</span>
-      <span class="text-textSecondary">{{ totalSizeFormatted }}</span>
-    </div>
-    
-    <ul class="file-upload__files">
-      <li *ngFor="let file of files; let i = index" class="file-upload__file">
-        <div class="file-upload__file-info">
-          <app-icon class="file-upload__file-icon" [name]="getFileIcon(file)" cssClass="w-5 h-5"></app-icon>
-          <div class="file-upload__file-details">
-            <span class="file-upload__file-name" [title]="file.name">{{ file.name }}</span>
-            <span class="file-upload__file-size">{{ formatSize(file.size) }}</span>
-          </div>
+
+      <div class="file-upload__dropzone-content">
+        <div class="file-upload__icon">
+          <app-icon name="cloud-arrow-up" cssClass="w-10 h-10"></app-icon>
         </div>
-        
-        <button 
-          type="button"
-          class="file-upload__file-remove"
-          [disabled]="disabled || isUploading"
-          (click)="removeFile(i); $event.stopPropagation()"
-          title="Eliminar archivo">
-          <app-icon name="x-mark" cssClass="w-5 h-5"></app-icon>
-        </button>
-      </li>
-    </ul>
-    
-    <!-- Actions -->
-    <div class="file-upload__actions">
-      <button 
-        type="button"
-        class="file-upload__btn file-upload__btn--secondary"
-        [disabled]="disabled || isUploading"
-        (click)="clearAll()">
-        Limpiar todo
-      </button>
-      
-      <button 
-        *ngIf="category"
-        type="button"
-        class="file-upload__btn file-upload__btn--primary"
-        [disabled]="disabled || isUploading || files.length === 0"
-        (click)="uploadAll()">
-        <span *ngIf="!isUploading">Subir archivos</span>
-        <span *ngIf="isUploading" class="flex items-center gap-2">
-          <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-          </svg>
-          Subiendo...
-        </span>
-      </button>
+
+        <p class="file-upload__text">
+          @if (!isDragging) {
+            <span>
+              <span class="text-primary font-medium">Haz clic para seleccionar</span>
+              o arrastra archivos aquí
+            </span>
+          }
+          @if (isDragging) {
+            <span class="text-primary">
+              Suelta los archivos aquí
+            </span>
+          }
+        </p>
+
+        <p class="file-upload__hint">
+          Máx. {{ maxSizeFormatted }} por archivo · {{ effectiveMaxFiles }} archivos máximo
+        </p>
+      </div>
     </div>
+
+    <!-- Hint -->
+    @if (hint) {
+      <p class="file-upload__helper">{{ hint }}</p>
+    }
+
+    <!-- Errors -->
+    @if (errors.length > 0) {
+      <div class="file-upload__errors">
+        @for (error of errors; track error) {
+          <p class="file-upload__error">
+            <app-icon name="exclamation-triangle" cssClass="w-4 h-4"></app-icon>
+            {{ error }}
+          </p>
+        }
+      </div>
+    }
+
+    <!-- File List -->
+    @if (files.length > 0) {
+      <div class="file-upload__list">
+        <div class="file-upload__list-header">
+          <span>{{ files.length }} archivo(s) seleccionado(s)</span>
+          <span class="text-textSecondary">{{ totalSizeFormatted }}</span>
+        </div>
+        <ul class="file-upload__files">
+          @for (file of files; track file; let i = $index) {
+            <li class="file-upload__file">
+              <div class="file-upload__file-info">
+                <app-icon class="file-upload__file-icon" [name]="getFileIcon(file)" cssClass="w-5 h-5"></app-icon>
+                <div class="file-upload__file-details">
+                  <span class="file-upload__file-name" [title]="file.name">{{ file.name }}</span>
+                  <span class="file-upload__file-size">{{ formatSize(file.size) }}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="file-upload__file-remove"
+                [disabled]="disabled || isUploading"
+                (click)="removeFile(i); $event.stopPropagation()"
+                title="Eliminar archivo">
+                <app-icon name="x-mark" cssClass="w-5 h-5"></app-icon>
+              </button>
+            </li>
+          }
+        </ul>
+        <!-- Actions -->
+        <div class="file-upload__actions">
+          <button
+            type="button"
+            class="file-upload__btn file-upload__btn--secondary"
+            [disabled]="disabled || isUploading"
+            (click)="clearAll()">
+            Limpiar todo
+          </button>
+          @if (category) {
+            <button
+              type="button"
+              class="file-upload__btn file-upload__btn--primary"
+              [disabled]="disabled || isUploading || files.length === 0"
+              (click)="uploadAll()">
+              @if (!isUploading) {
+                <span>Subir archivos</span>
+              }
+              @if (isUploading) {
+                <span class="flex items-center gap-2">
+                  <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  Subiendo...
+                </span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Uploaded Files (success) -->
+    @if (uploadedAttachments.length > 0) {
+      <div class="file-upload__uploaded">
+        <p class="file-upload__uploaded-title">
+          <app-icon name="check-circle" cssClass="w-5 h-5 text-emerald-400"></app-icon>
+          {{ uploadedAttachments.length }} archivo(s) subido(s)
+        </p>
+        <ul class="file-upload__files mt-2">
+          @for (att of uploadedAttachments; track att) {
+            <li class="file-upload__file">
+              <span class="file-upload__file-name">{{ att.name }}</span>
+              <a [href]="downloadUrl(att)" target="_blank" rel="noopener noreferrer" class="text-primary text-sm inline-flex items-center gap-1">
+                <app-icon name="arrow-down-tray" cssClass="w-4 h-4"></app-icon>
+                Descargar
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
   </div>
-  
-  <!-- Uploaded Files (success) -->
-  <div *ngIf="uploadedAttachments.length > 0" class="file-upload__uploaded">
-    <p class="file-upload__uploaded-title">
-      <app-icon name="check-circle" cssClass="w-5 h-5 text-emerald-400"></app-icon>
-      {{ uploadedAttachments.length }} archivo(s) subido(s)
-    </p>
-    <ul class="file-upload__files mt-2">
-      <li *ngFor="let att of uploadedAttachments" class="file-upload__file">
-        <span class="file-upload__file-name">{{ att.name }}</span>
-        <a [href]="downloadUrl(att)" target="_blank" rel="noopener noreferrer" class="text-primary text-sm inline-flex items-center gap-1">
-          <app-icon name="arrow-down-tray" cssClass="w-4 h-4"></app-icon>
-          Descargar
-        </a>
-      </li>
-    </ul>
-  </div>
-</div>

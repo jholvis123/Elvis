@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { CtfService } from '@core/services/ctf.service';
 import { CTFChallenge } from '@core/models/ctf.model';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -14,7 +14,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-writeup-form',
-    imports: [CommonModule, ReactiveFormsModule, RouterLink, MarkdownEditorComponent, IconComponent],
+    imports: [ReactiveFormsModule, RouterLink, MarkdownEditorComponent, IconComponent],
     templateUrl: './writeup-form.component.html',
     styleUrls: ['./writeup-form.component.scss']
 })

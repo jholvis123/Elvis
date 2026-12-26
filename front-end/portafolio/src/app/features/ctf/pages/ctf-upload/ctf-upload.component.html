@@ -22,9 +22,11 @@
         <app-category-selector formControlName="category" label="Categoría del reto" [required]="true"
           [showAttachmentInfo]="true">
         </app-category-selector>
-        <p *ngIf="hasError('category')" class="form-error mt-2">
-          {{ getErrorMessage('category') }}
-        </p>
+        @if (hasError('category')) {
+          <p class="form-error mt-2">
+            {{ getErrorMessage('category') }}
+          </p>
+        }
       </section>
 
       <!-- Basic Info -->
@@ -38,185 +40,211 @@
           <label for="title" class="form-label">Título del reto *</label>
           <input type="text" id="title" formControlName="title" placeholder="Ej: SQL Injection 101" class="input"
             [class.border-red-500]="hasError('title')">
-          <p *ngIf="hasError('title')" class="form-error">
-            {{ getErrorMessage('title') }}
-          </p>
-        </div>
-
-        <!-- Description -->
-        <div>
-          <label for="description" class="form-label">Descripción *</label>
-          <textarea id="description" formControlName="description" rows="4"
-            placeholder="Describe el reto, el contexto y qué debe lograr el participante..." class="input"
-            [class.border-red-500]="hasError('description')"></textarea>
-          <p *ngIf="hasError('description')" class="form-error">
-            {{ getErrorMessage('description') }}
-          </p>
-        </div>
-
-        <!-- Platform -->
-        <div>
-          <label for="platform" class="form-label">Plataforma *</label>
-          <input type="text" id="platform" formControlName="platform" placeholder="Ej: Web, Docker, Linux, Windows"
-            class="input" [class.border-red-500]="hasError('platform')">
-          <p *ngIf="hasError('platform')" class="form-error">
-            {{ getErrorMessage('platform') }}
-          </p>
-        </div>
-
-        <!-- Difficulty & Points -->
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label for="difficulty" class="form-label">Dificultad *</label>
-            <select id="difficulty" formControlName="difficulty" (change)="onDifficultyChange()" class="input"
-              [class.border-red-500]="hasError('difficulty')">
-              <option value="">Selecciona dificultad</option>
-              <option *ngFor="let diff of difficulties" [value]="diff.value">
-                {{ diff.label }} ({{ diff.points }} pts)
-              </option>
-            </select>
-            <p *ngIf="hasError('difficulty')" class="form-error">
-              {{ getErrorMessage('difficulty') }}
-            </p>
-          </div>
-
-          <div>
-            <label for="points" class="form-label">Puntos *</label>
-            <input type="number" id="points" formControlName="points" min="10" max="10000" class="input"
-              [class.border-red-500]="hasError('points')">
-            <p class="text-xs text-textSecondary mt-1">Se ajusta automáticamente según la dificultad</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Attachments Section (Dynamic based on category) -->
-      <section *ngIf="selectedCategory" class="card space-y-4">
-        <h2 class="text-lg font-semibold text-textPrimary border-b border-slate-800 pb-2">
-          Recursos del reto
-          <span class="text-sm font-normal text-textSecondary ml-2">
-            ({{ categoryConfig?.label }})
-          </span>
-        </h2>
-
-        <!-- File Upload (if required) -->
-        <div *ngIf="requiresFiles">
-          <app-file-upload [category]="selectedCategory" [label]="'Archivos adjuntos'"
-            [hint]="'Arrastra los archivos necesarios para el reto'" (filesUploaded)="onFilesUploaded($event)">
-          </app-file-upload>
-        </div>
-
-        <!-- URL Input (if required) -->
-        <div *ngIf="requiresUrl">
-          <app-url-input [label]="'URL del reto'" [placeholder]="'https://challenge.ctf.local/'"
-            [hint]="'URL del servidor o recurso vulnerable'" [required]="!requiresFiles"
-            (urlChange)="onUrlChange($event)">
-          </app-url-input>
-        </div>
-
-        <!-- Docker Info (if supported) -->
-        <div *ngIf="supportsDocker" class="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-          <div class="flex items-start gap-3">
-            <app-icon name="cube" cssClass="w-7 h-7 text-primary shrink-0" ariaLabel="Docker"></app-icon>
-            <div>
-              <p class="text-sm text-textPrimary font-medium">Soporte Docker</p>
-              <p class="text-xs text-textSecondary mt-1">
-                Esta categoría soporta contenedores Docker. Puedes especificar una imagen
-                en la descripción o agregar instrucciones de despliegue.
+            @if (hasError('title')) {
+              <p class="form-error">
+                {{ getErrorMessage('title') }}
               </p>
+            }
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="description" class="form-label">Descripción *</label>
+            <textarea id="description" formControlName="description" rows="4"
+              placeholder="Describe el reto, el contexto y qué debe lograr el participante..." class="input"
+            [class.border-red-500]="hasError('description')"></textarea>
+            @if (hasError('description')) {
+              <p class="form-error">
+                {{ getErrorMessage('description') }}
+              </p>
+            }
+          </div>
+
+          <!-- Platform -->
+          <div>
+            <label for="platform" class="form-label">Plataforma *</label>
+            <input type="text" id="platform" formControlName="platform" placeholder="Ej: Web, Docker, Linux, Windows"
+              class="input" [class.border-red-500]="hasError('platform')">
+              @if (hasError('platform')) {
+                <p class="form-error">
+                  {{ getErrorMessage('platform') }}
+                </p>
+              }
+            </div>
+
+            <!-- Difficulty & Points -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label for="difficulty" class="form-label">Dificultad *</label>
+                <select id="difficulty" formControlName="difficulty" (change)="onDifficultyChange()" class="input"
+                  [class.border-red-500]="hasError('difficulty')">
+                  <option value="">Selecciona dificultad</option>
+                  @for (diff of difficulties; track diff) {
+                    <option [value]="diff.value">
+                      {{ diff.label }} ({{ diff.points }} pts)
+                    </option>
+                  }
+                </select>
+                @if (hasError('difficulty')) {
+                  <p class="form-error">
+                    {{ getErrorMessage('difficulty') }}
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label for="points" class="form-label">Puntos *</label>
+                <input type="number" id="points" formControlName="points" min="10" max="10000" class="input"
+                  [class.border-red-500]="hasError('points')">
+                  <p class="text-xs text-textSecondary mt-1">Se ajusta automáticamente según la dificultad</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Attachments Section (Dynamic based on category) -->
+            @if (selectedCategory) {
+              <section class="card space-y-4">
+                <h2 class="text-lg font-semibold text-textPrimary border-b border-slate-800 pb-2">
+                  Recursos del reto
+                  <span class="text-sm font-normal text-textSecondary ml-2">
+                    ({{ categoryConfig?.label }})
+                  </span>
+                </h2>
+                <!-- File Upload (if required) -->
+                @if (requiresFiles) {
+                  <div>
+                    <app-file-upload [category]="selectedCategory" [label]="'Archivos adjuntos'"
+                      [hint]="'Arrastra los archivos necesarios para el reto'" (filesUploaded)="onFilesUploaded($event)">
+                    </app-file-upload>
+                  </div>
+                }
+                <!-- URL Input (if required) -->
+                @if (requiresUrl) {
+                  <div>
+                    <app-url-input [label]="'URL del reto'" [placeholder]="'https://challenge.ctf.local/'"
+                      [hint]="'URL del servidor o recurso vulnerable'" [required]="!requiresFiles"
+                      (urlChange)="onUrlChange($event)">
+                    </app-url-input>
+                  </div>
+                }
+                <!-- Docker Info (if supported) -->
+                @if (supportsDocker) {
+                  <div class="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
+                    <div class="flex items-start gap-3">
+                      <app-icon name="cube" cssClass="w-7 h-7 text-primary shrink-0" ariaLabel="Docker"></app-icon>
+                      <div>
+                        <p class="text-sm text-textPrimary font-medium">Soporte Docker</p>
+                        <p class="text-xs text-textSecondary mt-1">
+                          Esta categoría soporta contenedores Docker. Puedes especificar una imagen
+                          en la descripción o agregar instrucciones de despliegue.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                }
+                <!-- No attachments needed message -->
+                @if (!requiresFiles && !requiresUrl) {
+                  <div class="text-center py-6 text-textSecondary">
+                    <p>Esta categoría no requiere adjuntos obligatorios</p>
+                  </div>
+                }
+              </section>
+            }
+
+            <!-- Placeholder when no category selected -->
+            @if (!selectedCategory) {
+              <section class="card">
+                <div class="text-center py-8">
+                  <app-icon name="folder" cssClass="w-12 h-12 text-textSecondary mx-auto mb-4 block" ariaLabel="Carpeta"></app-icon>
+                  <p class="text-textSecondary">Selecciona una categoría para ver las opciones de adjuntos</p>
+                </div>
+              </section>
+            }
+
+            <!-- Flag -->
+            <section class="card space-y-4">
+              <h2 class="text-lg font-semibold text-textPrimary border-b border-slate-800 pb-2">
+                Flag (respuesta)
+              </h2>
+
+              <div>
+                <label for="flag" class="form-label">Flag *</label>
+                <input type="text" id="flag" formControlName="flag" placeholder="flag{tu_flag_secreta}"
+                  class="input font-mono" [class.border-red-500]="hasError('flag')">
+                  @if (hasError('flag')) {
+                    <p class="form-error">
+                      {{ getErrorMessage('flag') }}
+                    </p>
+                  }
+                  <p class="text-xs text-textSecondary mt-2">
+                    Preview: <code class="text-primary bg-slate-800 px-2 py-0.5 rounded">{{ flagPreview }}</code>
+                  </p>
+                </div>
+              </section>
+
+              <!-- Skills (Using DynamicList) -->
+              <section class="card">
+                <app-dynamic-list [label]="'Skills requeridas'" [placeholder]="'Ej: SQL Injection, XSS, Python...'"
+                  [emptyMessage]="'Agrega las habilidades necesarias para resolver el reto'" [addButtonText]="'Agregar'"
+                  [maxItems]="10" [minLength]="2" [variant]="'tags'" (itemsChange)="onSkillsChange($event)">
+                </app-dynamic-list>
+              </section>
+
+              <!-- Hints (Using DynamicList) -->
+              <section class="card">
+                <app-dynamic-list [label]="'Pistas (opcional)'"
+                  [placeholder]="'Escribe una pista útil para los participantes...'" [emptyMessage]="'No hay pistas (opcional)'"
+                  [addButtonText]="'Agregar pista'" [maxItems]="5" [minLength]="10" [variant]="'default'" [showIndex]="true"
+                  (itemsChange)="onHintsChange($event)">
+                </app-dynamic-list>
+              </section>
+
+              <!-- Status -->
+              <section class="card">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" formControlName="isActive"
+                    class="w-5 h-5 rounded border-slate-700 bg-slate-800 text-primary focus:ring-primary">
+                    <div>
+                      <span class="text-textPrimary font-medium">Reto activo</span>
+                      <p class="text-xs text-textSecondary">Si está activo, será visible para los participantes</p>
+                    </div>
+                  </label>
+                </section>
+
+                <!-- Error Message -->
+                @if (submitError) {
+                  <div
+                    class="p-4 rounded-lg bg-red-500/10 text-red-400 border border-red-500/30 flex items-center gap-3">
+                    <app-icon name="exclamation-triangle" cssClass="w-5 h-5 flex-shrink-0"></app-icon>
+                    {{ submitError }}
+                  </div>
+                }
+
+                <!-- Submit -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                  <p class="text-xs text-textSecondary">
+                    * Campos requeridos
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <a routerLink="/ctf" class="btn-outline">Cancelar</a>
+                    <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+                      @if (!isSubmitting) {
+                        <span>Crear reto</span>
+                      }
+                      @if (isSubmitting) {
+                        <span class="flex items-center gap-2">
+                          <svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor"
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                          </svg>
+                          Creando...
+                        </span>
+                      }
+                    </button>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
-        </div>
-
-        <!-- No attachments needed message -->
-        <div *ngIf="!requiresFiles && !requiresUrl" class="text-center py-6 text-textSecondary">
-          <p>Esta categoría no requiere adjuntos obligatorios</p>
-        </div>
-      </section>
-
-      <!-- Placeholder when no category selected -->
-      <section *ngIf="!selectedCategory" class="card">
-        <div class="text-center py-8">
-          <app-icon name="folder" cssClass="w-12 h-12 text-textSecondary mx-auto mb-4 block" ariaLabel="Carpeta"></app-icon>
-          <p class="text-textSecondary">Selecciona una categoría para ver las opciones de adjuntos</p>
-        </div>
-      </section>
-
-      <!-- Flag -->
-      <section class="card space-y-4">
-        <h2 class="text-lg font-semibold text-textPrimary border-b border-slate-800 pb-2">
-          Flag (respuesta)
-        </h2>
-
-        <div>
-          <label for="flag" class="form-label">Flag *</label>
-          <input type="text" id="flag" formControlName="flag" placeholder="flag{tu_flag_secreta}"
-            class="input font-mono" [class.border-red-500]="hasError('flag')">
-          <p *ngIf="hasError('flag')" class="form-error">
-            {{ getErrorMessage('flag') }}
-          </p>
-          <p class="text-xs text-textSecondary mt-2">
-            Preview: <code class="text-primary bg-slate-800 px-2 py-0.5 rounded">{{ flagPreview }}</code>
-          </p>
-        </div>
-      </section>
-
-      <!-- Skills (Using DynamicList) -->
-      <section class="card">
-        <app-dynamic-list [label]="'Skills requeridas'" [placeholder]="'Ej: SQL Injection, XSS, Python...'"
-          [emptyMessage]="'Agrega las habilidades necesarias para resolver el reto'" [addButtonText]="'Agregar'"
-          [maxItems]="10" [minLength]="2" [variant]="'tags'" (itemsChange)="onSkillsChange($event)">
-        </app-dynamic-list>
-      </section>
-
-      <!-- Hints (Using DynamicList) -->
-      <section class="card">
-        <app-dynamic-list [label]="'Pistas (opcional)'"
-          [placeholder]="'Escribe una pista útil para los participantes...'" [emptyMessage]="'No hay pistas (opcional)'"
-          [addButtonText]="'Agregar pista'" [maxItems]="5" [minLength]="10" [variant]="'default'" [showIndex]="true"
-          (itemsChange)="onHintsChange($event)">
-        </app-dynamic-list>
-      </section>
-
-      <!-- Status -->
-      <section class="card">
-        <label class="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" formControlName="isActive"
-            class="w-5 h-5 rounded border-slate-700 bg-slate-800 text-primary focus:ring-primary">
-          <div>
-            <span class="text-textPrimary font-medium">Reto activo</span>
-            <p class="text-xs text-textSecondary">Si está activo, será visible para los participantes</p>
-          </div>
-        </label>
-      </section>
-
-      <!-- Error Message -->
-      <div *ngIf="submitError"
-        class="p-4 rounded-lg bg-red-500/10 text-red-400 border border-red-500/30 flex items-center gap-3">
-        <app-icon name="exclamation-triangle" cssClass="w-5 h-5 flex-shrink-0"></app-icon>
-        {{ submitError }}
-      </div>
-
-      <!-- Submit -->
-      <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-        <p class="text-xs text-textSecondary">
-          * Campos requeridos
-        </p>
-        <div class="flex items-center gap-4">
-          <a routerLink="/ctf" class="btn-outline">Cancelar</a>
-          <button type="submit" class="btn-primary" [disabled]="isSubmitting">
-            <span *ngIf="!isSubmitting">Crear reto</span>
-            <span *ngIf="isSubmitting" class="flex items-center gap-2">
-              <svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                </path>
-              </svg>
-              Creando...
-            </span>
-          </button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>

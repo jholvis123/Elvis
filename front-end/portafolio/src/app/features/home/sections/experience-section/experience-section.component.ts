@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ExperienceItem, CapabilityChip, ExperienceKind } from '@core/models';
 import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-experience-section',
-  imports: [CommonModule, TechBadgeComponent, IconComponent],
+  imports: [TechBadgeComponent, IconComponent],
   templateUrl: './experience-section.component.html',
   styleUrls: ['./experience-section.component.scss']
 })

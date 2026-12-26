@@ -1,107 +1,120 @@
-<ng-container *ngIf="!loading && writeup">
-<div class="writeup-detail-page">
+@if (!loading && writeup) {
+  <div class="writeup-detail-page">
     <!-- Reading Progress Bar -->
     <div class="reading-progress-bar" [style.width.%]="readingProgress()"></div>
-
     <!-- Table of Contents (Lateral Navigation) -->
     <app-table-of-contents
-        [items]="tocItems()"
-        [stats]="tocStats()"
-        [activeId]="activeHeadingId"
-        (itemClick)="onTocItemClick($event)"
-        (stateChange)="onTocStateChange($event)"
+      [items]="tocItems()"
+      [stats]="tocStats()"
+      [activeId]="activeHeadingId"
+      (itemClick)="onTocItemClick($event)"
+      (stateChange)="onTocStateChange($event)"
     ></app-table-of-contents>
-
     <!-- Main Content Area -->
     <main class="writeup-main-content" [class.toc-open]="tocOpen()">
-        <!-- Header -->
-        <header class="writeup-header">
-            <div class="header-top">
-                <a routerLink="/writeups" class="back-link">
-                    <app-icon name="chevron-left" cssClass="w-4 h-4"></app-icon>
-                    <span>Writeups</span>
-                </a>
-                
-                <div class="admin-actions" *ngIf="authService.isAdmin">
-                    <a [routerLink]="['/writeups', writeup.id, 'edit']" class="btn-icon" title="Editar">
-                        <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
-                    </a>
-                    <button *ngIf="writeup.status === 'draft'" (click)="publishWriteup()" class="btn-icon success" title="Publicar">
-                        <app-icon name="check" cssClass="w-4 h-4"></app-icon>
-                    </button>
-                    <button (click)="confirmDelete()" class="btn-icon danger" title="Eliminar">
-                        <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
-                    </button>
-                </div>
+      <!-- Header -->
+      <header class="writeup-header">
+        <div class="header-top">
+          <a routerLink="/writeups" class="back-link">
+            <app-icon name="chevron-left" cssClass="w-4 h-4"></app-icon>
+            <span>Writeups</span>
+          </a>
+          @if (authService.isAdmin) {
+            <div class="admin-actions">
+              <a [routerLink]="['/writeups', writeup.id, 'edit']" class="btn-icon" title="Editar">
+                <app-icon name="pencil-square" cssClass="w-4 h-4"></app-icon>
+              </a>
+              @if (writeup.status === 'draft') {
+                <button (click)="publishWriteup()" class="btn-icon success" title="Publicar">
+                  <app-icon name="check" cssClass="w-4 h-4"></app-icon>
+                </button>
+              }
+              <button (click)="confirmDelete()" class="btn-icon danger" title="Eliminar">
+                <app-icon name="trash" cssClass="w-4 h-4"></app-icon>
+              </button>
             </div>
-            
-            <div class="header-content">
-                <div class="header-meta">
-                    <span *ngIf="writeup.status === 'draft'" class="badge badge-warning">Borrador</span>
-                    <a *ngIf="writeup.ctf_id" [routerLink]="['/ctf', writeup.ctf_id]" class="badge badge-ctf">
-                        Ver CTF
-                    </a>
-                </div>
-                
-                <h1 class="writeup-title">{{ writeup.title }}</h1>
-                
-                <p *ngIf="writeup.summary" class="writeup-summary">{{ writeup.summary }}</p>
-                
-                <div class="writeup-stats">
-                    <span class="stat">
-                        <app-icon name="book-open" cssClass="w-4 h-4 text-primary"></app-icon>
-                        <span>{{ writeup.read_time }} min</span>
-                    </span>
-                    <span class="stat">
-                        <app-icon name="pencil-square" cssClass="w-4 h-4 text-primary"></app-icon>
-                        <span>{{ writeup.word_count || 0 }} palabras</span>
-                    </span>
-                    <span class="stat">
-                        <app-icon name="eye" cssClass="w-4 h-4 text-primary"></app-icon>
-                        <span>{{ writeup.views }} vistas</span>
-                    </span>
-                    <span class="stat">
-                        <app-icon name="calendar" cssClass="w-4 h-4 text-primary"></app-icon>
-                        <span>{{ writeup.created_at | date:'dd MMM yyyy' }}</span>
-                    </span>
-                </div>
-            </div>
-            
-            <!-- Tools & Techniques Tags -->
-            <div class="writeup-tags" *ngIf="writeup.tools_used.length > 0 || writeup.techniques.length > 0">
-                <span class="tag tag-tool inline-flex items-center gap-1" *ngFor="let tool of writeup.tools_used"><app-icon name="wrench-screwdriver" cssClass="w-3.5 h-3.5"></app-icon> {{ tool }}</span>
-                <span class="tag tag-technique inline-flex items-center gap-1" *ngFor="let tech of writeup.techniques"><app-icon name="light-bulb" cssClass="w-3.5 h-3.5"></app-icon> {{ tech }}</span>
-            </div>
-            
-            <!-- Languages Used -->
-            <div class="writeup-languages" *ngIf="writeup.languages_used && writeup.languages_used.length > 0">
-                <span class="languages-label">Código:</span>
-                <span class="language-badge" *ngFor="let lang of writeup.languages_used">{{ lang }}</span>
-            </div>
-        </header>
-        
-        <!-- Content with Markdown Viewer -->
-        <app-markdown-viewer
-            [html]="writeup.content_html"
-            [content]="writeup.content"
-        ></app-markdown-viewer>
+          }
+        </div>
+        <div class="header-content">
+          <div class="header-meta">
+            @if (writeup.status === 'draft') {
+              <span class="badge badge-warning">Borrador</span>
+            }
+            @if (writeup.ctf_id) {
+              <a [routerLink]="['/ctf', writeup.ctf_id]" class="badge badge-ctf">
+                Ver CTF
+              </a>
+            }
+          </div>
+          <h1 class="writeup-title">{{ writeup.title }}</h1>
+          @if (writeup.summary) {
+            <p class="writeup-summary">{{ writeup.summary }}</p>
+          }
+          <div class="writeup-stats">
+            <span class="stat">
+              <app-icon name="book-open" cssClass="w-4 h-4 text-primary"></app-icon>
+              <span>{{ writeup.read_time }} min</span>
+            </span>
+            <span class="stat">
+              <app-icon name="pencil-square" cssClass="w-4 h-4 text-primary"></app-icon>
+              <span>{{ writeup.word_count || 0 }} palabras</span>
+            </span>
+            <span class="stat">
+              <app-icon name="eye" cssClass="w-4 h-4 text-primary"></app-icon>
+              <span>{{ writeup.views }} vistas</span>
+            </span>
+            <span class="stat">
+              <app-icon name="calendar" cssClass="w-4 h-4 text-primary"></app-icon>
+              <span>{{ writeup.created_at | date:'dd MMM yyyy' }}</span>
+            </span>
+          </div>
+        </div>
+        <!-- Tools & Techniques Tags -->
+        @if (writeup.tools_used.length > 0 || writeup.techniques.length > 0) {
+          <div class="writeup-tags">
+            @for (tool of writeup.tools_used; track tool) {
+              <span class="tag tag-tool inline-flex items-center gap-1"><app-icon name="wrench-screwdriver" cssClass="w-3.5 h-3.5"></app-icon> {{ tool }}</span>
+            }
+            @for (tech of writeup.techniques; track tech) {
+              <span class="tag tag-technique inline-flex items-center gap-1"><app-icon name="light-bulb" cssClass="w-3.5 h-3.5"></app-icon> {{ tech }}</span>
+            }
+          </div>
+        }
+        <!-- Languages Used -->
+        @if (writeup.languages_used && writeup.languages_used.length > 0) {
+          <div class="writeup-languages">
+            <span class="languages-label">Código:</span>
+            @for (lang of writeup.languages_used; track lang) {
+              <span class="language-badge">{{ lang }}</span>
+            }
+          </div>
+        }
+      </header>
+      <!-- Content with Markdown Viewer -->
+      <app-markdown-viewer
+        [html]="writeup.content_html"
+        [content]="writeup.content"
+      ></app-markdown-viewer>
     </main>
-</div>
-</ng-container>
+  </div>
+}
 
 <!-- Loading -->
-<app-loading-spinner
-    *ngIf="loading"
+@if (loading) {
+  <app-loading-spinner
     label="Cargando writeup…"
     [showLabel]="true">
-</app-loading-spinner>
+  </app-loading-spinner>
+}
 
 <!-- Error -->
-<div class="error-container" *ngIf="error && !loading">
+@if (error && !loading) {
+  <div class="error-container">
     <app-icon name="exclamation-triangle" cssClass="w-8 h-8 text-warning error-icon" ariaLabel="Error"></app-icon>
     <p class="error-message">{{ error }}</p>
     <a routerLink="/writeups" class="error-link">Volver a writeups</a>
-</div>
+  </div>
+}
 
 <app-confirm-dialog
   [open]="showDeleteModal"

@@ -2,9 +2,13 @@
   <h3 class="text-lg font-semibold text-textPrimary break-words">{{ project.title }}</h3>
   <p class="text-textSecondary break-words">{{ project.short_description }}</p>
 
-  <div *ngIf="tags.length" class="flex flex-wrap gap-1.5" role="list" aria-label="Tecnologías usadas">
-    <app-tech-badge *ngFor="let tag of tags" [name]="tag" variant="outline" size="sm"></app-tech-badge>
-  </div>
+  @if (tags.length) {
+    <div class="flex flex-wrap gap-1.5" role="list" aria-label="Tecnologías usadas">
+      @for (tag of tags; track tag) {
+        <app-tech-badge [name]="tag" variant="outline" size="sm"></app-tech-badge>
+      }
+    </div>
+  }
 
   <a
     [routerLink]="['/projects', project.id]"

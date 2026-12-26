@@ -1,5 +1,5 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProjectsService } from '@features/projects/services/projects.service';
@@ -12,7 +12,7 @@ import { ApiError } from '@core/services/api.service';
 
 @Component({
     selector: 'app-dashboard',
-    imports: [CommonModule, RouterLink, IconComponent, LoadingSpinnerComponent],
+    imports: [RouterLink, IconComponent, LoadingSpinnerComponent],
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss']
 })

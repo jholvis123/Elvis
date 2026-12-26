@@ -1,5 +1,5 @@
 import { Component, HostListener, inject, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ToastContainerComponent } from './shared/ui/toast-container/toast-container.component';
@@ -11,7 +11,7 @@ const ANCHOR_GAP_PX = 16;
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, ToastContainerComponent],
+  imports: [RouterOutlet, ToastContainerComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

@@ -20,7 +20,9 @@
 
         <p class="text-lg sm:text-xl text-primary min-h-8 flex items-center mt-4" aria-live="polite">
           <span class="typing-text">{{ currentRole }}</span>
-          <span class="typing-cursor" *ngIf="!prefersReducedMotion" aria-hidden="true">|</span>
+          @if (!prefersReducedMotion) {
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          }
         </p>
         <p class="text-base sm:text-lg text-textSecondary max-w-xl mt-1">
           Ingeniero de Sistemas con conocimientos en ciberseguridad. Construyo productos digitales seguros,
@@ -29,23 +31,28 @@
 
         <div class="grid gap-3 my-5 sm:flex" [ngClass]="showProjectsCta ? 'grid-cols-2' : 'grid-cols-1'"
           role="group" aria-label="Acciones principales">
-          <a *ngIf="showProjectsCta" routerLink="/" fragment="projects" class="btn-primary !px-4 sm:!px-6 gap-2">
-            <app-icon name="folder" cssClass="w-5 h-5"></app-icon>
-            Proyectos
-          </a>
+          @if (showProjectsCta) {
+            <a routerLink="/" fragment="projects" class="btn-primary !px-4 sm:!px-6 gap-2">
+              <app-icon name="folder" cssClass="w-5 h-5"></app-icon>
+              Proyectos
+            </a>
+          }
           <a routerLink="/" fragment="contact" class="btn-outline !px-4 sm:!px-6 gap-2">
             <app-icon name="envelope" cssClass="w-5 h-5"></app-icon>
             Contacto
           </a>
         </div>
 
-        <div *ngIf="technologies.length" class="hero-tech" role="list" aria-label="Tecnologías">
-          <app-tech-badge
-            *ngFor="let tech of technologies"
-            [name]="tech"
-            variant="outline">
-          </app-tech-badge>
-        </div>
+        @if (technologies.length) {
+          <div class="hero-tech" role="list" aria-label="Tecnologías">
+            @for (tech of technologies; track tech) {
+              <app-tech-badge
+                [name]="tech"
+                variant="outline">
+              </app-tech-badge>
+            }
+          </div>
+        }
       </div>
 
       <div class="hidden lg:block min-w-0" role="group" aria-label="Panel de perfil tipado">

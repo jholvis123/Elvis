@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProjectsService, Project } from '../../services/projects.service';
 import { AuthService } from '@core/services/auth.service';
@@ -9,7 +9,7 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
 
 @Component({
     selector: 'app-project-detail',
-    imports: [CommonModule, RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
+    imports: [RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './project-detail.component.html',
     styleUrls: ['./project-detail.component.scss']
 })

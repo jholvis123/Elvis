@@ -9,26 +9,27 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
     imports: [CommonModule, IconComponent],
     template: `
     <div class="fixed top-4 right-4 z-50 space-y-2">
-      <div
-        *ngFor="let notification of notifications"
-        class="toast-notification animate-slide-in-right"
-        [ngClass]="getToastClass(notification.type)"
-      >
-        <div class="flex items-start gap-3">
-          <app-icon [name]="getIcon(notification.type)" cssClass="w-6 h-6 flex-shrink-0"></app-icon>
-          <p class="flex-1 text-sm font-medium">{{ notification.message }}</p>
-          <button
-            type="button"
-            (click)="removeNotification(notification.id)"
-            class="text-white/70 hover:text-white transition"
-            aria-label="Cerrar notificación"
+      @for (notification of notifications; track notification) {
+        <div
+          class="toast-notification animate-slide-in-right"
+          [ngClass]="getToastClass(notification.type)"
           >
-            <app-icon name="x-mark" cssClass="w-4 h-4"></app-icon>
-          </button>
+          <div class="flex items-start gap-3">
+            <app-icon [name]="getIcon(notification.type)" cssClass="w-6 h-6 flex-shrink-0"></app-icon>
+            <p class="flex-1 text-sm font-medium">{{ notification.message }}</p>
+            <button
+              type="button"
+              (click)="removeNotification(notification.id)"
+              class="text-white/70 hover:text-white transition"
+              aria-label="Cerrar notificación"
+              >
+              <app-icon name="x-mark" cssClass="w-4 h-4"></app-icon>
+            </button>
+          </div>
         </div>
-      </div>
+      }
     </div>
-  `,
+    `,
     styles: [`
     .toast-notification {
       min-width: 300px;

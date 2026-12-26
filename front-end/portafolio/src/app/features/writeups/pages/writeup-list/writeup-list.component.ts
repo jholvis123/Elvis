@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { WriteupsService, Writeup } from '../../services/writeups.service';
 import { SkeletonLoaderComponent } from '@shared/ui/skeleton-loader/skeleton-loader.component';
@@ -10,12 +10,11 @@ import { ApiAvailabilityService } from '@core/services/api-availability.service'
 @Component({
     selector: 'app-writeup-list',
     imports: [
-        CommonModule,
-        RouterLink,
-        SkeletonLoaderComponent,
-        ErrorMessageComponent,
-        IconComponent
-    ],
+    RouterLink,
+    SkeletonLoaderComponent,
+    ErrorMessageComponent,
+    IconComponent
+],
     templateUrl: './writeup-list.component.html',
     styleUrls: ['./writeup-list.component.scss']
 })

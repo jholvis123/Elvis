@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, HostListener, Input, OnDestroy, OnInit, inject, DOCUMENT } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
@@ -17,7 +17,7 @@ const BODY_CLASS = 'has-section-tabs';
 /** Barra inferior de la portada en celular y tablet. */
 @Component({
   selector: 'app-section-tabs',
-  imports: [CommonModule, RouterLink, IconComponent],
+  imports: [RouterLink, IconComponent],
   templateUrl: './section-tabs.component.html',
   styleUrls: ['./section-tabs.component.scss']
 })

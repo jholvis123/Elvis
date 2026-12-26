@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 import { Highlight } from '@core/models';
 import { IconComponent } from '@shared/icons/icon.component';
@@ -7,7 +7,7 @@ import { StatCardComponent } from '../../components/stat-card/stat-card.componen
 
 @Component({
   selector: 'app-about-section',
-  imports: [CommonModule, IconComponent, StatCardComponent],
+  imports: [IconComponent, StatCardComponent],
   templateUrl: './about-section.component.html',
   styleUrls: ['./about-section.component.scss']
 })

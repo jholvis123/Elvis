@@ -1,9 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: 'app-pagination',
-    imports: [CommonModule],
+    imports: [],
     template: `
     <nav class="flex flex-wrap justify-center gap-2" aria-label="Paginación">
       <button
@@ -11,33 +11,34 @@ import { CommonModule } from '@angular/common';
         (click)="onPageChange(currentPage - 1)"
         [disabled]="currentPage === 1"
         class="px-4 py-2 min-h-[44px] bg-gray-700 text-textPrimary rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-600 transition"
-      >
+        >
         Anterior
       </button>
-      
-      <button
-        type="button"
-        *ngFor="let page of visiblePages"
-        (click)="onPageChange(page)"
-        [class.bg-primary]="page === currentPage"
-        [class.text-black]="page === currentPage"
-        [class.bg-gray-700]="page !== currentPage"
-        [attr.aria-current]="page === currentPage ? 'page' : null"
-        class="px-4 py-2 min-h-[44px] min-w-[44px] text-textPrimary rounded-lg hover:bg-primaryHover transition"
-      >
-        {{ page }}
-      </button>
-
+    
+      @for (page of visiblePages; track page) {
+        <button
+          type="button"
+          (click)="onPageChange(page)"
+          [class.bg-primary]="page === currentPage"
+          [class.text-black]="page === currentPage"
+          [class.bg-gray-700]="page !== currentPage"
+          [attr.aria-current]="page === currentPage ? 'page' : null"
+          class="px-4 py-2 min-h-[44px] min-w-[44px] text-textPrimary rounded-lg hover:bg-primaryHover transition"
+          >
+          {{ page }}
+        </button>
+      }
+    
       <button
         type="button"
         (click)="onPageChange(currentPage + 1)"
         [disabled]="currentPage === totalPages"
         class="px-4 py-2 min-h-[44px] bg-gray-700 text-textPrimary rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-600 transition"
-      >
+        >
         Siguiente
       </button>
     </nav>
-  `,
+    `,
     styles: []
 })
 export class PaginationComponent {
