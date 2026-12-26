@@ -1,5 +1,5 @@
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { ApiAvailabilityService } from './api-availability.service';
 import { ApiService } from './api.service';
@@ -8,6 +8,7 @@ import {
   SectionVisibilityService,
 } from './section-visibility.service';
 import { environment } from '@env/environment';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('SectionVisibilityService', () => {
   let service: SectionVisibilityService;
@@ -38,12 +39,13 @@ describe('SectionVisibilityService', () => {
     apiAvailability.isApiConfigured.and.returnValue(true);
 
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
       providers: [
         SectionVisibilityService,
         ApiService,
         { provide: ApiAvailabilityService, useValue: apiAvailability },
-      ],
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ]
     });
 
     service = TestBed.inject(SectionVisibilityService);

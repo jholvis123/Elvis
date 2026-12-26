@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ProjectsService } from './projects.service';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('ProjectsService', () => {
     let service: ProjectsService;
@@ -8,8 +9,7 @@ describe('ProjectsService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule],
-            providers: [ProjectsService]
+            providers: [ProjectsService, provideHttpClient(), provideHttpClientTesting()]
         });
         service = TestBed.inject(ProjectsService);
         httpMock = TestBed.inject(HttpTestingController);
