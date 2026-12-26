@@ -2,12 +2,12 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ProjectsService } from '../../../projects/services/projects.service';
-import { WriteupsService } from '../../../writeups/services/writeups.service';
-import { CtfService } from '../../../../core/services/ctf.service';
-import { AdminService, AdminStats } from '../../../../core/services/admin.service';
+import { ProjectsService } from '@features/projects/services/projects.service';
+import { WriteupsService } from '@features/writeups/services/writeups.service';
+import { CtfService } from '@core/services/ctf.service';
+import { AdminService, AdminStats } from '@core/services/admin.service';
 import { IconComponent } from '@shared/icons/icon.component';
-import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
 import { ApiError } from '@core/services/api.service';
 
 @Component({

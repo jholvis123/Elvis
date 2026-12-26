@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClientTestingModule, HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { authInterceptor } from '../interceptors/auth.interceptor';
 import { AuthService, LoginCredentials, RegisterData, AuthStatus, User } from './auth.service';
 import { ApiService } from './api.service';
 import { ApiAvailabilityService } from './api-availability.service';
@@ -327,13 +329,14 @@ describe('AuthService', () => {
     });
 
     describe('Admin Check', () => {
-        it('should return true for admin user', () => {
+        it('should return true for admin user', async () => {
             setup(false);
             const adminUser = { ...mockUser, is_admin: true };
             localStorage.setItem('current_user', JSON.stringify(adminUser));
 
             const api = TestBed.inject(ApiService);
             service = new AuthService(api, apiAvailability);
+            await Promise.resolve();
 
             const req = httpMock.expectOne(r => r.url.includes('/auth/me'));
             req.flush(adminUser);
@@ -341,17 +344,44 @@ describe('AuthService', () => {
             expect(service.isAdmin).toBeTrue();
         });
 
-        it('should return false for non-admin user', () => {
+        it('should return false for non-admin user', async () => {
             setup(false);
             localStorage.setItem('current_user', JSON.stringify(mockUser));
 
             const api = TestBed.inject(ApiService);
             service = new AuthService(api, apiAvailability);
+            await Promise.resolve();
 
             const req = httpMock.expectOne(r => r.url.includes('/auth/me'));
             req.flush(mockUser);
 
             expect(service.isAdmin).toBeFalse();
+        });
+    });
+
+    describe('Restore session on reload (Bearer)', () => {
+        it('should keep the tokens and send them to /auth/me', async () => {
+            localStorage.setItem('current_user', JSON.stringify(mockUser));
+            sessionStorage.setItem('access_token', 'mock_access_token');
+            const availability = jasmine.createSpyObj('ApiAvailabilityService', ['isCrossOriginApi']);
+            availability.isCrossOriginApi.and.returnValue(true);
+            TestBed.configureTestingModule({
+                providers: [
+                    provideHttpClient(withInterceptors([authInterceptor])),
+                    provideHttpClientTesting(),
+                    { provide: ApiAvailabilityService, useValue: availability }
+                ]
+            });
+            httpMock = TestBed.inject(HttpTestingController);
+            service = TestBed.inject(AuthService);
+            await Promise.resolve();
+
+            const req = httpMock.expectOne(r => r.url.includes('/auth/me'));
+            expect(req.request.headers.get('Authorization')).toBe('Bearer mock_access_token');
+            req.flush(mockUser);
+
+            expect(service.isAuthenticated).toBeTrue();
+            expect(sessionStorage.getItem('access_token')).toBe('mock_access_token');
         });
     });
 });

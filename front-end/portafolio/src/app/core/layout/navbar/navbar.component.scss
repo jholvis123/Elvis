@@ -10,3 +10,11 @@
          focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
          focus-visible:ring-offset-slate-900;
 }
+
+// El fondo no se desplaza con el menú abierto: en pantallas bajas se desplaza el propio menú.
+.mobile-menu {
+  max-height: calc(100vh - 5.5rem);
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

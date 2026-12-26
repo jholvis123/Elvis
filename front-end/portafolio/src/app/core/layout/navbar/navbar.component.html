@@ -1,5 +1,5 @@
 <nav class="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-slate-800/50">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+  <div class="site-container px-4 sm:px-6 py-3 sm:py-4">
     <div class="flex items-center justify-between gap-3">
       <a routerLink="/" class="flex items-center gap-3 group min-w-0">
         <div
@@ -12,7 +12,8 @@
         </span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+      <div class="hidden items-center"
+        [ngClass]="authService.isAdmin ? 'xl:flex gap-3 2xl:gap-6' : 'lg:flex gap-3 xl:gap-8'">
         <a routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{exact: true}"
           class="nav-link">Inicio</a>
         <a routerLink="/" fragment="about" class="nav-link">Sobre Mí</a>
@@ -41,7 +42,7 @@
         </ng-container>
       </div>
 
-      <div class="hidden lg:block shrink-0">
+      <div *ngIf="!authService.isAdmin" class="hidden lg:block shrink-0">
         <a routerLink="/" fragment="contact" class="btn-primary text-sm">
           Contáctame
         </a>
@@ -50,7 +51,8 @@
       <button
         type="button"
         (click)="toggleMenu()"
-        class="lg:hidden text-textPrimary hover:text-primary transition-colors p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
+        [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+        class="text-textPrimary hover:text-primary transition-colors p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
         [attr.aria-expanded]="isMenuOpen"
         aria-controls="mobile-menu"
         [attr.aria-label]="isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'">
@@ -59,7 +61,9 @@
       </button>
     </div>
 
-    <div *ngIf="isMenuOpen" id="mobile-menu" class="lg:hidden mt-4 pb-4 border-t border-slate-800 pt-4">
+    <div *ngIf="isMenuOpen" id="mobile-menu"
+      [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+      class="mobile-menu mt-4 pb-4 border-t border-slate-800 pt-4">
       <div class="flex flex-col">
         <a routerLink="/" (click)="closeMenu()" class="nav-link-mobile">Inicio</a>
         <a routerLink="/" fragment="about" (click)="closeMenu()" class="nav-link-mobile">Sobre Mí</a>
@@ -91,6 +95,7 @@
   </div>
 </nav>
 
-<div *ngIf="isMenuOpen" class="fixed inset-0 top-[64px] sm:top-[72px] bg-black/50 lg:hidden z-40" (click)="closeMenu()" aria-hidden="true"></div>
+<div *ngIf="isMenuOpen" [ngClass]="authService.isAdmin ? 'xl:hidden' : 'lg:hidden'"
+  class="fixed inset-0 top-16 sm:top-[4.5rem] bg-black/50 z-40" (click)="closeMenu()" aria-hidden="true"></div>
 
-<div class="h-[64px] sm:h-[72px]"></div>
+<div class="h-16 sm:h-[4.5rem]"></div>

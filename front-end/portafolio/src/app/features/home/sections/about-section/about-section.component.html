@@ -1,54 +1,28 @@
 <section class="section about-section" aria-labelledby="about">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid md:grid-cols-2 gap-10 items-start">
-      <div class="space-y-4 reveal-left">
-        <div class="about-avatar">
-          <img
-            *ngIf="avatarUrl && !avatarBroken"
-            [src]="avatarUrl"
-            alt="Avatar"
-            class="about-avatar__img"
-            (error)="onAvatarError()" />
-          <div *ngIf="!avatarUrl || avatarBroken" class="about-avatar__placeholder" role="img" aria-label="Sin avatar">
-            <app-icon name="user" cssClass="w-10 h-10 text-primary"></app-icon>
-          </div>
-        </div>
-        <p class="eyebrow">Sobre mí</p>
-        <h2 id="about" class="section-heading">Desarrollo con mentalidad de seguridad</h2>
-        <p class="muted-text">
-          Combino ingeniería de software con prácticas de ciberseguridad ofensiva y defensiva para entregar soluciones robustas.
-          Me enfoco en arquitectura limpia, automatización y observabilidad para que cada entrega sea confiable.
-        </p>
-        <ul class="space-y-3" role="list">
-          <li *ngFor="let point of aboutPoints" class="flex gap-3 text-textSecondary">
-            <span class="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
-            <span>{{ point }}</span>
-          </li>
-        </ul>
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
-          <a href="#contact" class="btn-primary">Hablemos</a>
-          <a *ngIf="showCtfLink" routerLink="/ctf" class="text-primary hover:text-primaryHover transition-all duration-300 flex items-center gap-1 group">
-            Ver laboratorio
-            <app-icon name="arrow-right" cssClass="w-4 h-4 group-hover:translate-x-1 transition-transform" ariaLabel=""></app-icon>
-          </a>
-        </div>
-      </div>
+  <div class="site-container px-4 sm:px-6 grid lg:grid-cols-2 gap-4 lg:gap-14 items-start">
+    <div class="reveal">
+      <p class="eyebrow">Sobre mí</p>
+      <h2 id="about" class="section-heading">Desarrollo con mentalidad de seguridad</h2>
+    </div>
 
-      <div class="bg-surface border border-slate-800 rounded-2xl p-6 shadow-lg space-y-4 reveal-right hover:border-primary/30 transition-all duration-500">
-        <div>
-          <p class="text-sm text-textSecondary">Stack principal</p>
-          <p *ngIf="stackLine" class="text-xl font-semibold text-textPrimary">{{ stackLine }}</p>
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-sm" role="list" aria-label="Stack tecnológico">
-          <app-tech-badge 
-            *ngFor="let item of stackItems" 
-            [name]="item"
-            variant="outline">
-          </app-tech-badge>
-        </div>
-        <div class="rounded-xl bg-card/80 border border-slate-800 p-4">
-          <p class="text-sm text-textSecondary">Mentorizo equipos en prácticas seguras, threat modeling y respuesta a incidentes.</p>
-        </div>
+    <div class="reveal min-w-0">
+      <p class="muted-text">
+        Combino ingeniería de software con prácticas de ciberseguridad ofensiva y defensiva para entregar soluciones robustas.
+        Me enfoco en arquitectura limpia, automatización y observabilidad para que cada entrega sea confiable.
+      </p>
+      <ul *ngIf="aboutPoints.length" class="space-y-3 mt-4" role="list">
+        <li *ngFor="let point of aboutPoints" class="flex gap-3 text-textPrimary">
+          <app-icon name="check-circle" cssClass="w-5 h-5 text-primary mt-0.5 shrink-0" ariaLabel=""></app-icon>
+          <span class="min-w-0">{{ point }}</span>
+        </li>
+      </ul>
+      <div *ngIf="highlights.length" class="grid grid-cols-3 gap-2 sm:gap-4 mt-6" role="list" aria-label="Evidencia destacada">
+        <app-stat-card
+          *ngFor="let item of highlights; let i = index"
+          [value]="item.value"
+          [label]="item.label"
+          [delay]="i * 100">
+        </app-stat-card>
       </div>
     </div>
   </div>

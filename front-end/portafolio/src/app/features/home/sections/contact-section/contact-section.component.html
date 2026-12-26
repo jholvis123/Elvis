@@ -1,11 +1,11 @@
 <section class="section" aria-labelledby="contact">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start min-w-0">
+  <div class="site-container px-4 sm:px-6 grid lg:grid-cols-2 gap-6 lg:gap-14 items-start min-w-0">
     <div class="space-y-4 reveal-left">
       <p class="eyebrow">Contacto</p>
       <h2 id="contact" class="section-heading">Construyamos algo seguro</h2>
       <p class="muted-text">Cuéntame sobre tu reto y te responderé con una propuesta concreta.</p>
 
-      <div *ngIf="contactInfo.length; else noContactLinks" class="space-y-4 text-sm text-textSecondary">
+      <div *ngIf="contactInfo.length; else noContactLinks" class="grid sm:grid-cols-2 gap-4 text-sm text-textSecondary">
         <app-contact-link
           *ngFor="let contact of contactInfo"
           [contact]="contact">

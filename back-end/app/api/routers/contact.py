@@ -103,12 +103,12 @@ async def list_contact_messages(
                 detail=f"Estado inválido: {status_filter}",
             )
     
-    contacts = contact_service.contact_repo.get_all(
+    contacts = contact_service.contact_repository.get_all(
         status=contact_status,
         skip=skip,
         limit=limit,
     )
-    total = contact_service.contact_repo.count(status=contact_status)
+    total = contact_service.contact_repository.count(status=contact_status)
     
     return ContactListResponseDTO(
         items=[
@@ -158,7 +158,7 @@ async def get_contact_message(
     """
     Obtiene un mensaje de contacto por su ID (solo admin).
     """
-    contact = contact_service.contact_repo.get_by_id(contact_id)
+    contact = contact_service.contact_repository.get_by_id(contact_id)
     if not contact:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -257,7 +257,7 @@ async def delete_contact_message(
     """
     Elimina un mensaje de contacto (solo admin).
     """
-    deleted = contact_service.contact_repo.delete(contact_id)
+    deleted = contact_service.contact_repository.delete(contact_id)
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

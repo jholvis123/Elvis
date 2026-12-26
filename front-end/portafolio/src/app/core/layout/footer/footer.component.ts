@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ContactService } from '../../services/contact.service';
+import { ContactService } from '@core/services/contact.service';
 
 @Component({
   selector: 'app-footer',

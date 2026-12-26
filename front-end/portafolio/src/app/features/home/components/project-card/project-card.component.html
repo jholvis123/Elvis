@@ -1,0 +1,16 @@
+<article class="card h-full flex flex-col gap-3">
+  <h3 class="text-lg font-semibold text-textPrimary break-words">{{ project.title }}</h3>
+  <p class="text-textSecondary break-words">{{ project.short_description }}</p>
+
+  <div *ngIf="tags.length" class="flex flex-wrap gap-1.5" role="list" aria-label="Tecnologías usadas">
+    <app-tech-badge *ngFor="let tag of tags" [name]="tag" variant="outline" size="sm"></app-tech-badge>
+  </div>
+
+  <a
+    [routerLink]="['/projects', project.id]"
+    class="mt-auto self-start text-primary hover:text-primaryHover text-sm font-semibold inline-flex items-center gap-1 group transition-colors duration-300 min-h-[44px]"
+    [attr.aria-label]="'Ver proyecto ' + project.title">
+    Ver proyecto
+    <app-icon name="arrow-right" cssClass="w-4 h-4 group-hover:translate-x-1 transition-transform" ariaLabel=""></app-icon>
+  </a>
+</article>

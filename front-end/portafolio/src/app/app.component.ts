@@ -1,8 +1,8 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { NavigationEnd, NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ToastContainerComponent } from './shared/components/toast-container/toast-container.component';
+import { ToastContainerComponent } from './shared/ui/toast-container/toast-container.component';
 
 /** Fixed navbar ~77px; matches CSS scroll-margin 5.5rem. Used only as a fallback. */
 const HASH_SCROLL_OFFSET_Y = 88;
@@ -66,6 +66,20 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.cancelAnchorFollow();
     this.routerSub?.unsubscribe();
+  }
+
+  /**
+   * Si el visitante ya interactúa con la página, deja de recolocar la sección:
+   * abrir un desplegable cambia el alto y le movería la pantalla.
+   */
+  @HostListener('window:wheel')
+  @HostListener('window:touchmove')
+  @HostListener('window:pointerdown')
+  @HostListener('window:keydown')
+  onUserInteraction(): void {
+    if (this.resizeObserver) {
+      this.cancelAnchorFollow();
+    }
   }
 
   private fragmentFrom(url: string, anchor: string | null | undefined, allowLiveHash: boolean): string | null {
@@ -220,7 +234,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const navRect = nav.getBoundingClientRect();
     // Open mobile drawer makes <nav> hundreds of px tall; use the top bar instead.
     if (navRect.height > 100) {
-      const bar = nav.querySelector('.max-w-6xl');
+      const bar = nav.querySelector('.site-container');
       if (bar) {
         return bar.getBoundingClientRect().bottom;
       }

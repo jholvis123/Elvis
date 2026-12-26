@@ -7,8 +7,8 @@ import { CtfService } from '@core/services/ctf.service';
 import { AuthService } from '@core/services/auth.service';
 import { ApiAvailabilityService } from '@core/services/api-availability.service';
 import { CTFChallenge, CTFFilter, CTFStats, CTF_CATEGORIES, CTF_DIFFICULTIES } from '@core/models/ctf.model';
-import { CtfCardComponent } from '@shared/components';
-import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
+import { CtfCardComponent } from '../../components/ctf-card/ctf-card.component';
+import { SkeletonLoaderComponent } from '@shared/ui/skeleton-loader/skeleton-loader.component';
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({

@@ -22,10 +22,10 @@ import {
 import { CtfValidators } from '@core/validators/ctf.validators';
 
 // Shared Components
-import { FileUploadComponent } from '@shared/components/file-upload/file-upload.component';
-import { UrlInputComponent } from '@shared/components/url-input/url-input.component';
-import { CategorySelectorComponent } from '@shared/components/category-selector/category-selector.component';
-import { DynamicListComponent } from '@shared/components/dynamic-list/dynamic-list.component';
+import { FileUploadComponent } from '@shared/forms/file-upload/file-upload.component';
+import { UrlInputComponent } from '@shared/forms/url-input/url-input.component';
+import { CategorySelectorComponent } from '../../components/category-selector/category-selector.component';
+import { DynamicListComponent } from '@shared/forms/dynamic-list/dynamic-list.component';
 import { IconComponent } from '@shared/icons/icon.component';
 import { SectionVisibilityService } from '@core/services/section-visibility.service';
 

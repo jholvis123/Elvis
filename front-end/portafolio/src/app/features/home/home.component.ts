@@ -1,16 +1,18 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, HostListener, ElementRef, inject, DestroyRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, HostListener, ElementRef, inject, DestroyRef, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { PortfolioService, ContactService, ApiAvailabilityService, SectionVisibilityService } from '@core/services';
-import { ProjectsService } from '../projects/services/projects.service';
+import { ProjectsService } from '@features/projects/services/projects.service';
 import { ProjectSummary, Highlight, ContactInfo, ExperienceItem, CapabilityChip } from '@core/models';
-import { ScrollToTopComponent } from '@shared/components';
+import { ScrollToTopComponent } from './components/scroll-to-top/scroll-to-top.component';
+import { SectionTab, SectionTabsComponent } from './components/section-tabs/section-tabs.component';
 import {
   HeroSectionComponent,
   AboutSectionComponent,
   ExperienceSectionComponent,
   ProjectsSectionComponent,
+  LabSectionComponent,
   ContactSectionComponent
 } from './sections';
 
@@ -24,6 +26,8 @@ import {
     AboutSectionComponent,
     ExperienceSectionComponent,
     ProjectsSectionComponent,
+    LabSectionComponent,
+    SectionTabsComponent,
     ContactSectionComponent
   ],
   templateUrl: './home.component.html',
@@ -44,7 +48,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   projects: ProjectSummary[] = [];
   contactInfo: ContactInfo[] = [];
   projectTypes: { value: string; label: string }[] = [];
-  stackItems: string[] = [];
   roles: string[] = [];
   avatarUrl: string | null = null;
 
@@ -52,6 +55,21 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   capabilities: CapabilityChip[] = [];
 
   showScrollTop = false;
+
+  /** Pestañas de la barra inferior: solo las secciones que se muestran. */
+  readonly tabs = computed<SectionTab[]>(() => [
+    { id: 'hero', label: 'Inicio', icon: 'home' },
+    ...(this.sections.showExperienceSection()
+      ? [{ id: 'experience', label: 'Trayectoria', icon: 'briefcase' } as const] : []),
+    ...(this.sections.showProjectsSection()
+      ? [{ id: 'projects', label: 'Proyectos', icon: 'folder' } as const] : []),
+    ...(this.showLabSection ? [{ id: 'lab', label: 'Lab', icon: 'puzzle-piece' } as const] : []),
+    { id: 'contact', label: 'Contacto', icon: 'envelope' },
+  ]);
+
+  get showLabSection(): boolean {
+    return this.sections.showCtfNav() || this.sections.showWriteupsNav();
+  }
 
   /** Single live region for home skeletons (experience, capabilities, projects). */
   get homeLoadingStatus(): string {
@@ -141,7 +159,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         this.avatarUrl = this.portfolioService.resolveAvatarUrl(profile.avatar_url);
         if (profile.roles?.length) this.roles = profile.roles;
         if (profile.stack_items?.length) {
-          this.stackItems = profile.stack_items;
           this.technologies = profile.stack_items;
         }
         if (profile.about_points?.length) this.aboutPoints = profile.about_points;
@@ -255,7 +272,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   /** Vaciar datos de portafolio — no usar stats inventados. */
   private clearPortfolioData(): void {
     this.roles = [];
-    this.stackItems = [];
     this.technologies = [];
     this.aboutPoints = [];
     this.highlights = [];

@@ -1,10 +1,10 @@
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../../core/services/auth.service';
-import { ApiAvailabilityService } from '../../../core/services/api-availability.service';
-import { SectionVisibilityService } from '../../../core/services/section-visibility.service';
-import { IconComponent } from '../../../shared/icons/icon.component';
+import { AuthService } from '@core/services/auth.service';
+import { ApiAvailabilityService } from '@core/services/api-availability.service';
+import { SectionVisibilityService } from '@core/services/section-visibility.service';
+import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-navbar',
@@ -31,6 +31,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
     if (this.avatarSrc !== this.avatarFallback) {
       this.avatarSrc = this.avatarFallback;
     }
+  }
+
+  /** El menú de administrador tiene más enlaces y necesita más ancho (xl en vez de lg). */
+  private get desktopMenuWidth(): number {
+    return this.authService.isAdmin ? 1280 : 1024;
   }
 
   /** Mostrar login/salir solo si la API está disponible. */
@@ -70,7 +75,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize(): void {
-    if (this.isMenuOpen && window.innerWidth >= 1024) {
+    if (this.isMenuOpen && window.innerWidth >= this.desktopMenuWidth) {
       this.closeMenu();
     }
   }

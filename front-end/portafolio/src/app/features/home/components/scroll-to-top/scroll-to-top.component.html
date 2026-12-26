@@ -1,0 +1,8 @@
+<button 
+  *ngIf="show"
+  (click)="onClick()"
+  class="scroll-to-top fixed right-4 lg:right-8 w-12 h-12 bg-primary text-black rounded-full shadow-lg hover:bg-primaryHover transition-all duration-300 flex items-center justify-center z-30 animate-fade-in hover:scale-110"
+  aria-label="Volver al inicio de la página"
+  title="Volver arriba">
+  <app-icon name="arrow-up" cssClass="w-6 h-6"></app-icon>
+</button>

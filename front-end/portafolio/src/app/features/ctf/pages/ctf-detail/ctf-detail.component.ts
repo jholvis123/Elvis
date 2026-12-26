@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { IconComponent, IconName } from '@shared/icons/icon.component';
-import { MarkdownViewerComponent } from '../../../../shared/components/markdown-viewer/markdown-viewer.component';
+import { MarkdownViewerComponent } from '@shared/markdown/markdown-viewer/markdown-viewer.component';
 
 import { CtfService, FlagSubmitResult } from '@core/services/ctf.service';
 import { ApiAvailabilityService } from '@core/services/api-availability.service';

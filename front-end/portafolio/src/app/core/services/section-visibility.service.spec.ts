@@ -7,7 +7,7 @@ import {
   SECTION_VISIBILITY_LOAD_TIMEOUT_MS,
   SectionVisibilityService,
 } from './section-visibility.service';
-import { environment } from '../../../environments/environment';
+import { environment } from '@env/environment';
 
 describe('SectionVisibilityService', () => {
   let service: SectionVisibilityService;

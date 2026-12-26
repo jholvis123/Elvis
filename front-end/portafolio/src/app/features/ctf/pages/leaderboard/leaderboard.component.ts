@@ -7,10 +7,10 @@ import {
   LeaderboardResponse, 
   UserStats, 
   SolvedCTF 
-} from '../../../../core/services/ctf.service';
-import { AuthService } from '../../../../core/services/auth.service';
+} from '@core/services/ctf.service';
+import { AuthService } from '@core/services/auth.service';
 import { IconComponent } from '@shared/icons/icon.component';
-import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
 
 @Component({
   selector: 'app-leaderboard',

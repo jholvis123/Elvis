@@ -1,12 +1,12 @@
 <section class="section" aria-labelledby="projects">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8 reveal">
+  <div class="site-container px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-4 mb-5 lg:mb-8 reveal">
       <div>
         <p class="eyebrow">Proyectos</p>
         <h2 id="projects" class="section-heading">Casos destacados</h2>
       </div>
-      <a href="#contact" class="text-primary hover:text-primaryHover transition-all duration-300 text-sm inline-flex items-center gap-1 group min-h-[44px]">
-        Solicitar demo
+      <a routerLink="/projects" class="text-primary hover:text-primaryHover transition-all duration-300 text-sm inline-flex items-center gap-1 group min-h-[44px]">
+        Ver todos
         <app-icon name="arrow-right" cssClass="w-4 h-4 group-hover:translate-x-1 transition-transform" ariaLabel=""></app-icon>
       </a>
     </div>
@@ -40,11 +40,13 @@
     </div>
 
     <!-- Projects Grid -->
-    <div *ngIf="!loading && !apiUnavailable && projects.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Lista de proyectos">
+    <div *ngIf="!loading && !apiUnavailable && projects.length > 0" class="projects-track reveal"
+      [class.projects-track--even]="projects.length % 4 === 0"
+      role="list" aria-label="Lista de proyectos">
       <app-project-card
-        *ngFor="let project of projects; let i = index"
+        *ngFor="let project of projects"
         [project]="project"
-        [index]="i">
+        role="listitem">
       </app-project-card>
     </div>
   </div>

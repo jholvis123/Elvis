@@ -1,87 +1,55 @@
 <section id="hero" class="relative overflow-hidden bg-slate-950" aria-label="Sección principal">
-  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-transparent to-primary/5 blur-3xl" aria-hidden="true"></div>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 md:pb-24 relative z-10">
-    <div class="grid md:grid-cols-2 gap-10 md:gap-12 items-center">
-      <div class="space-y-6 animate-fade-in-up min-w-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold border border-primary/20">
-          <span class="sr-only">Estado:</span>
-          Disponible para proyectos
-          <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent" aria-hidden="true"></div>
+  <div class="site-container px-4 sm:px-6 py-7 sm:py-12 lg:py-20 relative z-10">
+    <div class="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14 items-center">
+      <div class="animate-fade-in-up min-w-0">
+        <div class="flex items-center gap-4 sm:gap-6">
+          <div class="hero-avatar">
+            <img [src]="avatarSrc" alt="Avatar del perfil" class="hero-avatar__img" (error)="onAvatarError()" />
+          </div>
+          <div class="min-w-0">
+            <p class="inline-flex items-center gap-2 text-primary text-[0.8125rem] font-semibold mb-1">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+              <span><span class="sr-only">Estado: </span>Disponible para proyectos</span>
+            </p>
+            <h1 class="text-[1.6875rem] sm:text-4xl lg:text-[2.9rem] font-bold text-textPrimary leading-[1.15] sm:leading-[1.15] lg:leading-[1.15]">
+              Yhon Elvis Siñani Pocoata
+            </h1>
+          </div>
         </div>
 
-        <div class="space-y-3">
-          <p class="eyebrow">Quién soy</p>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-textPrimary leading-tight">
-            Yhon Elvis Siñani Pocoata
-          </h1>
-          <p class="text-lg sm:text-xl text-primary min-h-8 flex items-center" aria-live="polite">
-            <span class="typing-text">{{ currentRole }}</span>
-            <span class="typing-cursor" *ngIf="!prefersReducedMotion" aria-hidden="true">|</span>
-          </p>
-          <p class="text-base sm:text-lg text-textSecondary max-w-xl">
-            Ingeniero de Sistemas con conocimientos en ciberseguridad. Construyo productos digitales seguros,
-            escalables y centrados en la experiencia.
-          </p>
-          <p *ngIf="evidenceLine" class="text-sm text-textSecondary/80 max-w-xl">{{ evidenceLine }}</p>
-        </div>
+        <p class="text-lg sm:text-xl text-primary min-h-8 flex items-center mt-4" aria-live="polite">
+          <span class="typing-text">{{ currentRole }}</span>
+          <span class="typing-cursor" *ngIf="!prefersReducedMotion" aria-hidden="true">|</span>
+        </p>
+        <p class="text-base sm:text-lg text-textSecondary max-w-xl mt-1">
+          Ingeniero de Sistemas con conocimientos en ciberseguridad. Construyo productos digitales seguros,
+          escalables y centrados en la experiencia.
+        </p>
 
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3" role="group" aria-label="Acciones principales">
-          <a *ngIf="showProjectsCta" href="#projects" class="btn-primary" aria-label="Ver proyectos">
-            <span class="flex items-center justify-center gap-2">
-              <app-icon name="folder" cssClass="w-5 h-5"></app-icon>
-              Ver proyectos
-            </span>
+        <div class="grid gap-3 my-5 sm:flex" [ngClass]="showProjectsCta ? 'grid-cols-2' : 'grid-cols-1'"
+          role="group" aria-label="Acciones principales">
+          <a *ngIf="showProjectsCta" routerLink="/" fragment="projects" class="btn-primary !px-4 sm:!px-6 gap-2">
+            <app-icon name="folder" cssClass="w-5 h-5"></app-icon>
+            Proyectos
           </a>
-          <a *ngIf="showCtfCta" routerLink="/ctf" class="btn-outline" aria-label="Explorar CTF">
-            <span class="flex items-center justify-center gap-2">
-              <app-icon name="puzzle-piece" cssClass="w-5 h-5"></app-icon>
-              Explorar CTF
-            </span>
-          </a>
-          <a *ngIf="showWriteupsCta" routerLink="/writeups" class="btn-outline" aria-label="Ver writeups">
-            <span class="flex items-center justify-center gap-2">
-              <app-icon name="document-text" cssClass="w-5 h-5"></app-icon>
-              Ver writeups
-            </span>
-          </a>
-          <a href="#contact" class="border border-slate-700 text-textSecondary px-6 py-2 rounded hover:border-primary hover:text-primary transition-all duration-300 inline-flex items-center justify-center gap-2 min-h-[44px]" aria-label="Ir a contacto">
+          <a routerLink="/" fragment="contact" class="btn-outline !px-4 sm:!px-6 gap-2">
             <app-icon name="envelope" cssClass="w-5 h-5"></app-icon>
             Contacto
           </a>
         </div>
 
-        <div *ngIf="highlights.length" class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md" role="list" aria-label="Evidencia destacada">
-          <app-stat-card
-            *ngFor="let item of highlights; let i = index"
-            [value]="item.value"
-            [label]="item.label"
-            [delay]="i * 100">
-          </app-stat-card>
-        </div>
-
-        <div *ngIf="technologies.length" class="flex flex-wrap gap-2 text-sm" role="list" aria-label="Tecnologías">
+        <div *ngIf="technologies.length" class="hero-tech" role="list" aria-label="Tecnologías">
           <app-tech-badge
             *ngFor="let tech of technologies"
-            [name]="tech">
+            [name]="tech"
+            variant="outline">
           </app-tech-badge>
         </div>
       </div>
 
-      <div class="flex flex-col items-center gap-6" role="group" aria-label="Panel de perfil">
-        <div class="hero-avatar">
-          <img
-            *ngIf="avatarUrl && !avatarBroken"
-            [src]="avatarUrl"
-            alt="Avatar del perfil"
-            class="hero-avatar__img"
-            (error)="onAvatarError()" />
-          <div *ngIf="!avatarUrl || avatarBroken" class="hero-avatar__placeholder" role="img" aria-label="Sin avatar">
-            <app-icon name="user" cssClass="w-16 h-16 text-primary"></app-icon>
-          </div>
-        </div>
-        <div class="hidden md:block w-full" role="group" aria-label="Panel de perfil tipado">
-          <app-code-block></app-code-block>
-        </div>
+      <div class="hidden lg:block min-w-0" role="group" aria-label="Panel de perfil tipado">
+        <app-code-block></app-code-block>
       </div>
     </div>
   </div>

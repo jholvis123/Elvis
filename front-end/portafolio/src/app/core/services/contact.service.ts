@@ -7,7 +7,7 @@ import {
   ContactInfoApi,
   ContactListResponse,
   ContactMessage
-} from '../models';
+} from '@core/models';
 import { ApiService } from './api.service';
 
 interface ProjectTypeResponse {

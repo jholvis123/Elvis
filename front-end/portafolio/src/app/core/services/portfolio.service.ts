@@ -13,11 +13,11 @@ import {
   CapabilityChip,
   CapabilitiesResponse,
   CapabilitySkill
-} from '../models';
+} from '@core/models';
 import { ApiService, ApiError } from './api.service';
 import { ApiAvailabilityService } from './api-availability.service';
-import { environment } from '../../../environments/environment';
-import { resolveApiMediaUrl } from '../utils/media-url';
+import { environment } from '@env/environment';
+import { resolveApiMediaUrl } from '@core/utils/media-url';
 
 /** Client-side avatar upload constraints (aligned with BE). */
 export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;

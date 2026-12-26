@@ -1,0 +1,8 @@
+// En celular y tablet queda por encima de la barra inferior de la portada
+.scroll-to-top {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+
+  @media (min-width: 1024px) {
+    bottom: 2rem;
+  }
+}

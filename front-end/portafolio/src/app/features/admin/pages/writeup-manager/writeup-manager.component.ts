@@ -2,12 +2,12 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { WriteupsService, Writeup } from '../../../writeups/services/writeups.service';
-import { NotificationService } from '../../../../core/services/notification.service';
-import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
-import { IconComponent } from '../../../../shared/icons/icon.component';
-import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component';
-import { ApiError } from '../../../../core/services/api.service';
+import { WriteupsService, Writeup } from '@features/writeups/services/writeups.service';
+import { NotificationService } from '@core/services/notification.service';
+import { ConfirmDialogComponent } from '@shared/ui/confirm-dialog/confirm-dialog.component';
+import { IconComponent } from '@shared/icons/icon.component';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
+import { ApiError } from '@core/services/api.service';
 import { SectionVisibilityService } from '@core/services/section-visibility.service';
 
 @Component({

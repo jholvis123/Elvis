@@ -64,7 +64,9 @@ export class AuthService {
     ) {
         // Verificar autenticación al iniciar SOLO si hay sesión previa (user y/o Bearer tokens)
         if (this.getUserFromStorage() || (this.usesBearerAuth() && this.getAccessToken())) {
-            this.checkAuthStatus().subscribe();
+            // Fuera del constructor: el interceptor inyecta AuthService y, si aún se está
+            // construyendo, falla por dependencia circular y se borraba la sesión al recargar.
+            queueMicrotask(() => this.checkAuthStatus().subscribe());
         }
     }
 
