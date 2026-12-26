@@ -7,6 +7,8 @@ from typing import Optional, List
 from uuid import UUID
 from pydantic import BaseModel, Field
 
+from .safe_url import SafeLink
+
 
 class AttachmentCreateDTO(BaseModel):
     """DTO para crear un adjunto."""
@@ -14,7 +16,7 @@ class AttachmentCreateDTO(BaseModel):
     filename: Optional[str] = Field(None, min_length=1, max_length=255)
     attachment_type: str = Field(..., description="file, url, docker")
     ctf_id: UUID
-    url: Optional[str] = None
+    url: Optional[SafeLink] = None
     
     class Config:
         json_schema_extra = {

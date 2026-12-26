@@ -68,6 +68,14 @@
                   "maximumError": "32kb"
                 }
               ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
               "outputHashing": "all",
               "fileReplacements": [
                 {
@@ -89,6 +97,14 @@
                   "maximumError": "32kb"
                 }
               ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
               "outputHashing": "all",
               "outputPath": "dist/cloudflare",
               "fileReplacements": [
@@ -119,6 +135,14 @@
                   "maximumError": "32kb"
                 }
               ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
               "outputHashing": "all",
               "baseHref": "/Elvis/",
               "fileReplacements": [

@@ -4,7 +4,6 @@ Proveedor de JWT para autenticación.
 
 from datetime import datetime, timedelta
 from typing import Optional
-from uuid import uuid4
 import jwt
 from jwt import InvalidTokenError
 from pydantic import BaseModel
@@ -17,6 +16,8 @@ class TokenData(BaseModel):
     user_id: str
     token_type: str
     exp: datetime
+    session_id: Optional[str] = None
+    jti: Optional[str] = None
 
 
 class JWTProvider:
@@ -33,6 +34,7 @@ class JWTProvider:
     def create_access_token(
         self,
         user_id: str,
+        session_id: str,
         expires_delta: Optional[timedelta] = None,
     ) -> str:
         """
@@ -40,6 +42,7 @@ class JWTProvider:
         
         Args:
             user_id: ID del usuario.
+            session_id: Sesión a la que pertenece.
             expires_delta: Tiempo de expiración personalizado.
             
         Returns:
@@ -57,6 +60,7 @@ class JWTProvider:
             "exp": expire,
             "iat": datetime.utcnow(),
             "type": "access",
+            "sid": session_id,
         }
         
         return jwt.encode(to_encode, self.secret_key, algorithm=self.algorithm)
@@ -64,6 +68,8 @@ class JWTProvider:
     def create_refresh_token(
         self,
         user_id: str,
+        session_id: str,
+        jti: str,
         expires_delta: Optional[timedelta] = None,
     ) -> str:
         """
@@ -71,6 +77,7 @@ class JWTProvider:
         
         Args:
             user_id: ID del usuario.
+            session_id: Sesión a la que pertenece.
             expires_delta: Tiempo de expiración personalizado.
             
         Returns:
@@ -88,17 +95,19 @@ class JWTProvider:
             "exp": expire,
             "iat": datetime.utcnow(),
             "type": "refresh",
-            "jti": str(uuid4()),  # cada rotación emite un JWT distinto
+            "sid": session_id,
+            "jti": jti,  # solo vale el último emitido para la sesión
         }
         
         return jwt.encode(to_encode, self.secret_key, algorithm=self.algorithm)
     
-    def verify_token(self, token: str) -> Optional[TokenData]:
+    def verify_token(self, token: str, allow_expired: bool = False) -> Optional[TokenData]:
         """
         Verifica y decodifica un token.
         
         Args:
             token: Token JWT a verificar.
+            allow_expired: Acepta tokens caducados (solo para cerrar sesión).
             
         Returns:
             Datos del token o None si es inválido.
@@ -108,6 +117,7 @@ class JWTProvider:
                 token,
                 self.secret_key,
                 algorithms=[self.algorithm],
+                options={"verify_exp": not allow_expired},
             )
             
             user_id = payload.get("sub")
@@ -121,6 +131,8 @@ class JWTProvider:
                 user_id=user_id,
                 token_type=token_type or "access",
                 exp=datetime.fromtimestamp(exp) if exp else datetime.utcnow(),
+                session_id=payload.get("sid"),
+                jti=payload.get("jti"),
             )
             
         except InvalidTokenError:

@@ -16,7 +16,7 @@ permissions:
   actions: read
 
 env:
-  PYTHON_VERSION: '3.10'
+  PYTHON_VERSION: '3.12'
   NODE_VERSION: '18'
 
 jobs:
@@ -46,13 +46,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install bandit safety pip-audit
+          pip install bandit pip-audit
 
+      # Falla si hay un problema medio o alto
       - name: 🔍 Bandit - Linter de Seguridad
         run: |
-          bandit -r app/ -f json -o bandit-report.json --severity-level medium || true
-          bandit -r app/ -f txt --severity-level medium
-        continue-on-error: true
+          bandit -r app/ -x app/tests -f json -o bandit-report.json --severity-level medium --exit-zero
+          bandit -r app/ -x app/tests -f txt --severity-level medium
 
       - name: 📊 Subir Reporte Bandit
         uses: actions/upload-artifact@v4
@@ -62,16 +62,11 @@ jobs:
           path: back-end/bandit-report.json
           retention-days: 30
 
-      - name: 🛡️ Safety - Vulnerabilidades en Dependencias
-        run: |
-          safety check --full-report -r requirements.txt || true
-        continue-on-error: true
-
+      # Falla si una dependencia tiene una vulnerabilidad conocida
       - name: 🔐 Pip-audit - Escáner de CVEs
         run: |
-          pip-audit --desc --format json --output pip-audit-report.json || true
-          pip-audit --desc || true
-        continue-on-error: true
+          pip-audit -r requirements.txt --desc --format json --output pip-audit-report.json || true
+          pip-audit -r requirements.txt
 
       - name: 📊 Subir Reporte Pip-audit
         uses: actions/upload-artifact@v4
@@ -128,7 +123,9 @@ jobs:
         run: |
           npm audit --json > npm-audit-report.json || true
           npm audit --audit-level=moderate || true
-        continue-on-error: true
+          # Falla con una crítica en lo que llega al navegador.
+          # Subir a "high" cuando se actualice Angular 16.
+          npm audit --omit=dev --audit-level=critical
 
       - name: 📊 Subir Reporte NPM Audit
         uses: actions/upload-artifact@v4
@@ -177,7 +174,7 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: true
 
       - name: 🔐 TruffleHog - Escaneo Profundo de Secretos
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47  # v3.101.0
         with:
           path: ./
           base: ${{ github.event.repository.default_branch }}
@@ -216,7 +213,7 @@ jobs:
           docker build -t portfolio-backend:scan ./back-end
 
       - name: 🛡️ Trivy - Escaneo Vulnerabilidades Contenedor (Backend)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8  # v0.36.0
         with:
           image-ref: 'portfolio-backend:scan'
           format: 'sarif'
@@ -237,7 +234,7 @@ jobs:
         run: docker build -t portfolio-frontend:scan ./front-end
 
       - name: 🛡️ Trivy - Escaneo Vulnerabilidades Contenedor (Frontend)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8  # v0.36.0
         with:
           image-ref: 'portfolio-frontend:scan'
           format: 'sarif'

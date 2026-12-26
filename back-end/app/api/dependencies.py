@@ -28,6 +28,7 @@ from ..domain.services.flag_service import FlagService
 from ..domain.services.contact_service import ContactService
 from ..domain.services.attachment_service import AttachmentService
 from ..domain.services.portfolio_service import PortfolioService
+from ..domain.services.session_service import SessionService
 from ..infrastructure.persistence.repositories import (
     CTFSqlRepository,
     WriteupSqlRepository,
@@ -37,6 +38,7 @@ from ..infrastructure.persistence.repositories import (
     ContactSqlRepository,
     FlagSubmissionSqlRepository,
     PortfolioSqlRepository,
+    AuthSessionSqlRepository,
 )
 from ..infrastructure.storage.local_storage import FileSystemStorage
 from ..domain.services.storage_service import StorageService
@@ -184,12 +186,22 @@ def get_avatar_storage_service() -> StorageService:
     return FileSystemStorage()
 
 
+def get_session_service(db: Session = Depends(get_db)) -> SessionService:
+    """Obtiene el servicio de sesiones."""
+    from ..core.config import settings
+
+    return SessionService(
+        AuthSessionSqlRepository(db), refresh_days=settings.REFRESH_TOKEN_EXPIRE_DAYS
+    )
+
+
 # Auth dependencies
 async def get_current_user(
     request: Request,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
     jwt_provider: JWTProvider = Depends(get_jwt_provider),
     user_repo: UserRepository = Depends(get_user_repository),
+    session_service: SessionService = Depends(get_session_service),
 ) -> User:
     """
     Obtiene el usuario actual desde el token JWT.
@@ -232,7 +244,10 @@ async def get_current_user(
     
     token_data = jwt_provider.verify_access_token(token)
     
-    if not token_data:
+    # La firma no basta: la sesión tiene que seguir abierta en el servidor.
+    if not token_data or not session_service.get_active(
+        token_data.session_id, token_data.user_id
+    ):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
@@ -262,6 +277,7 @@ async def get_current_user_optional(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
     jwt_provider: JWTProvider = Depends(get_jwt_provider),
     user_repo: UserRepository = Depends(get_user_repository),
+    session_service: SessionService = Depends(get_session_service),
 ) -> Optional[User]:
     """
     Obtiene el usuario actual si está autenticado, None si no.
@@ -272,13 +288,17 @@ async def get_current_user_optional(
     if bearer_attempted:
         # Delegate to get_current_user (no cookie fallback; may 401 → None)
         try:
-            return await get_current_user(request, credentials, jwt_provider, user_repo)
+            return await get_current_user(
+                request, credentials, jwt_provider, user_repo, session_service
+            )
         except HTTPException:
             return None
     if not request.cookies.get("access_token"):
         return None
     try:
-        return await get_current_user(request, credentials, jwt_provider, user_repo)
+        return await get_current_user(
+            request, credentials, jwt_provider, user_repo, session_service
+        )
     except HTTPException:
         return None
 

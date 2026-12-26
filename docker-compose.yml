@@ -41,13 +41,13 @@ services:
     image: redis:7-alpine
     container_name: portfolio_redis
     restart: unless-stopped
-    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis_secret}
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
     volumes:
       - redis_data:/data
     networks:
       - portfolio_network
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_secret}", "ping"]
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?REDIS_PASSWORD is required}", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -90,10 +90,12 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       COOKIE_SAMESITE: ${COOKIE_SAMESITE:-strict}
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      # Real visitor IP, always overwritten by nginx (front-end/nginx.conf)
+      CLIENT_IP_HEADER: X-Real-IP
       # CORS
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
       # Redis (optional)
-      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/0
+      REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD is required}@redis:6379/0
       # Timezone
       TZ: ${TZ:-America/Mexico_City}
     depends_on:

@@ -14,7 +14,7 @@ Backend para portafolio personal con arquitectura Clean Architecture + Hexagonal
 
 ## 📋 Requisitos
 
-- Python 3.10+
+- Python 3.12+
 - MySQL 8.0+ (o PostgreSQL)
 - pip y virtualenv
 

@@ -6,41 +6,25 @@ import hmac
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
 from slowapi import Limiter
-from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-import hashlib
+
+from .client_ip import get_rate_limit_key
+from .config import settings
 
 
-def get_rate_limit_key(request: Request) -> str:
-    """
-    Genera una clave única para rate limiting.
-    Combina IP + User-Agent para evitar algunos bypasses.
-    """
-    ip = get_remote_address(request)
-    user_agent = request.headers.get("User-Agent", "")
-    
-    # Crear hash para no exponer datos sensibles
-    combined = f"{ip}:{user_agent}"
-    return hashlib.md5(combined.encode()).hexdigest()[:16]
-
-
-# Configurar rate limiter con límites por defecto
+# Límites por ruta. El límite general por IP está en request_guard.py.
 limiter = Limiter(
     key_func=get_rate_limit_key, 
-    default_limits=["100/minute", "1000/hour"],
     storage_uri="memory://",  # En producción usar Redis
     strategy="fixed-window",
 )
 
 # Rate limits específicos por tipo de endpoint
 RATE_LIMITS = {
-    "login": "5/minute",        # Login muy limitado
-    "register": "3/minute",     # Registro muy limitado
-    "password_reset": "3/hour", # Reset de password
+    "login": "10/minute;50/hour",
+    "refresh": "30/minute",
+    "register": "5/hour",
     "flag_submit": "20/minute",  # Envío de flags (~20/minuto por IP)
-    "upload": "10/minute",      # Subida de archivos
-    "api_write": "30/minute",   # Operaciones de escritura
-    "api_read": "100/minute",   # Operaciones de lectura
     "contact": "5/hour",        # Formulario de contacto por IP
 }
 
@@ -101,7 +85,9 @@ async def csrf_protect_middleware(request: Request, call_next):
         return await call_next(request)
 
     header_token = request.headers.get(CSRF_HEADER_NAME)
-    if not header_token or not hmac.compare_digest(cookie_token, header_token):
+    if not header_token or not hmac.compare_digest(
+        cookie_token.encode("utf-8"), header_token.encode("utf-8")
+    ):
         return JSONResponse(
             status_code=403,
             content={"detail": "CSRF token mismatch"},
@@ -123,20 +109,17 @@ async def security_headers_middleware(request: Request, call_next):
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
     
-    # HSTS solo en producción (HTTPS)
-    # response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    # HSTS solo cuando se sirve por HTTPS
+    if settings.COOKIE_SECURE:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     
-    # CSP más permisivo para desarrollo, más estricto en producción
-    # En desarrollo permitimos 'unsafe-inline' para facilitar debugging
-    response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline'; "
-        "style-src 'self' 'unsafe-inline'; "
-        "img-src 'self' data: https:; "
-        "font-src 'self' https:; "
-        "connect-src 'self'; "
-        "frame-ancestors 'none';"
-    )
+    # La API solo devuelve JSON y archivos: no necesita cargar nada.
+    # En DEBUG no se envía para que /docs funcione.
+    if not settings.DEBUG:
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'none'; frame-ancestors 'none'; "
+            "base-uri 'none'; form-action 'none'"
+        )
     
     # Prevenir caching de respuestas sensibles
     if request.url.path.startswith("/api/v1/auth"):

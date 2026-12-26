@@ -28,7 +28,7 @@ class CTFModel(Base):
     # Campos alineados con frontend
     skills = Column(Text)  # JSON string - antes: tags
     hints = Column(Text)   # JSON string
-    flag_hash = Column(String(64))  # SHA256 hash de la flag (o patrón regex si is_flag_regex=True)
+    flag_hash = Column(String(500))  # SHA256 hash de la flag (o patrón regex si is_flag_regex=True)
     is_flag_regex = Column(Boolean, default=False)
     author = Column(String(100))
     solved_count = Column(Integer, default=0)

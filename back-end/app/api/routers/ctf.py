@@ -30,6 +30,7 @@ from ...application.use_cases import (
     UpdateCTFUseCase,
     DeleteCTFUseCase,
 )
+from ...core.client_ip import get_client_ip
 from ...core.security_middleware import limiter, RATE_LIMITS
 from ...domain.entities.user import User
 from ...domain.entities.ctf import CTF, CTFStatus
@@ -177,7 +178,13 @@ async def update_ctf(
     """Actualiza un CTF existente (requiere admin)."""
     use_case = UpdateCTFUseCase(ctf_repo, writeup_repo, ctf_service)
     
-    result = use_case.execute(ctf_id, data, user_id=current_user.id)
+    try:
+        result = use_case.execute(ctf_id, data, user_id=current_user.id)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e),
+        )
     
     if not result:
         raise HTTPException(
@@ -250,10 +257,10 @@ async def submit_flag(
             detail="This challenge is not active",
         )
     
-    # Sin request.client no hay IP. solved_count no se incrementa en ese caso,
+    # Sin IP conocida, solved_count no se incrementa en ese caso,
     # ni para anónimos ni para un no-admin autenticado. Un admin marca solved
     # y solved_at y tampoco incrementa el contador.
-    ip_address = request.client.host if request.client else None
+    ip_address = get_client_ip(request)
     user_id = current_user.id if current_user else None
     is_admin = current_user is not None and current_user.is_admin
     

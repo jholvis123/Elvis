@@ -6,7 +6,8 @@ from typing import List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 
-from ...core.security_middleware import limiter
+from ...core.client_ip import get_client_ip
+from ...core.security_middleware import RATE_LIMITS, limiter
 from ...application.dto.contact_dto import (
     ContactCreateDTO,
     ContactResponseDTO,
@@ -26,7 +27,7 @@ router = APIRouter(prefix="/contact", tags=["Contact"])
     status_code=status.HTTP_201_CREATED,
     summary="Enviar mensaje de contacto",
 )
-@limiter.limit("5/hour")
+@limiter.limit(RATE_LIMITS["contact"])
 async def send_contact_message(
     request: Request,
     contact_data: ContactCreateDTO,
@@ -41,7 +42,7 @@ async def send_contact_message(
     - **message**: Mensaje del formulario
     """
     # Obtener metadatos de la petición
-    ip_address = request.client.host if request.client else None
+    ip_address = get_client_ip(request)
     user_agent = request.headers.get("user-agent")
     
     try:

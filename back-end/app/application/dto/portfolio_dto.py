@@ -5,6 +5,8 @@ DTOs para Portfolio.
 from typing import List, Dict, Optional
 from pydantic import BaseModel
 
+from .safe_url import SafeLink
+
 
 class HighlightDTO(BaseModel):
     """DTO para highlight/estadística."""
@@ -35,6 +37,12 @@ class PortfolioProfileDTO(BaseModel):
     about_points: List[str]
     highlights: List[HighlightDTO]
     social_links: Dict[str, str]
+
+
+class PortfolioProfileUpdateDTO(PortfolioProfileDTO):
+    """DTO de entrada para editar el perfil: valida los enlaces."""
+    avatar_url: Optional[SafeLink] = None
+    social_links: Dict[str, SafeLink]
 
 
 class ProfileResponseDTO(BaseModel):

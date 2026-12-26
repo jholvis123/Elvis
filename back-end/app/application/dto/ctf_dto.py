@@ -7,6 +7,8 @@ from typing import List, Optional
 from uuid import UUID
 from pydantic import BaseModel, Field, field_validator
 
+from .safe_url import SafeLink
+
 
 class AttachmentDTO(BaseModel):
     """DTO para adjuntos de CTF."""
@@ -16,6 +18,11 @@ class AttachmentDTO(BaseModel):
     url: str
     size: Optional[int] = None
     mime_type: Optional[str] = None
+
+
+class AttachmentInputDTO(AttachmentDTO):
+    """Adjunto recibido al crear un CTF."""
+    url: SafeLink
 
 
 class CTFCreateDTO(BaseModel):
@@ -35,7 +42,7 @@ class CTFCreateDTO(BaseModel):
     is_flag_regex: bool = Field(False, description="Si True, flag es un patrón Regex")
     author: Optional[str] = None
     is_active: bool = True
-    attachments: List[AttachmentDTO] = Field(default_factory=list)
+    attachments: List[AttachmentInputDTO] = Field(default_factory=list)
     
     @field_validator('skills', 'hints')
     @classmethod

@@ -2,7 +2,6 @@
 Entidad CTF - Capture The Flag challenges.
 """
 
-import concurrent.futures
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import List, Optional
@@ -10,14 +9,18 @@ from uuid import UUID, uuid4
 from enum import Enum
 import hashlib
 import hmac
-import re
+
+import regex
 
 
 # Timeout para evaluación de regex (en segundos)
-REGEX_TIMEOUT_SECONDS = 1.0
+REGEX_TIMEOUT_SECONDS = 0.25
 
 # Longitud máxima de input de flag
 MAX_FLAG_LENGTH = 256
+
+# Longitud máxima de un patrón (columna ctfs.flag_hash)
+MAX_PATTERN_LENGTH = 500
 
 
 class CTFLevel(str, Enum):
@@ -108,10 +111,14 @@ class CTF:
         """
         self.is_flag_regex = is_regex
         if is_regex:
+            if len(flag) > MAX_PATTERN_LENGTH:
+                raise ValueError(
+                    f"Flag pattern is too long (max {MAX_PATTERN_LENGTH})"
+                )
             # Validar que el regex es válido antes de guardarlo
             try:
-                re.compile(flag)
-            except re.error as e:
+                regex.compile(flag)
+            except regex.error as e:
                 raise ValueError(f"Invalid regex pattern: {e}")
             # Guardamos el patrón tal cual
             self.flag_hash = flag
@@ -122,27 +129,17 @@ class CTF:
     
     def _match_regex_with_timeout(self, pattern: str, text: str) -> bool:
         """
-        Ejecuta match de regex con timeout para prevenir ReDoS.
-        
-        Args:
-            pattern: Patrón regex a evaluar.
-            text: Texto contra el que evaluar.
-            
-        Returns:
-            True si hay match, False si no o si hay timeout/error.
+        Compara la flag completa con el patrón, con un tope de tiempo real.
+
+        `re` no se puede interrumpir; `regex` sí. Sin esto, un patrón lento
+        dejaría la API bloqueada (ReDoS).
         """
-        def do_match():
-            return bool(re.match(pattern, text))
-        
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-            future = executor.submit(do_match)
-            try:
-                return future.result(timeout=REGEX_TIMEOUT_SECONDS)
-            except concurrent.futures.TimeoutError:
-                # Regex tomó demasiado tiempo - posible ReDoS
-                return False
-            except Exception:
-                return False
+        try:
+            return bool(
+                regex.fullmatch(pattern, text, timeout=REGEX_TIMEOUT_SECONDS)
+            )
+        except (TimeoutError, regex.error):
+            return False
     
     def verify_flag(self, flag: str) -> bool:
         """
@@ -163,10 +160,7 @@ class CTF:
             
         if self.is_flag_regex:
             # Verificación mediante Regex con timeout
-            try:
-                return self._match_regex_with_timeout(self.flag_hash, flag)
-            except re.error:
-                return False
+            return self._match_regex_with_timeout(self.flag_hash, flag)
         else:
             # Verificación mediante Hash (comparación constante para no filtrar)
             submitted = hashlib.sha256(flag.encode()).hexdigest()

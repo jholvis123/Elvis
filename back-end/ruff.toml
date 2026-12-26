@@ -1,6 +1,6 @@
 # Backend lint hygiene: keep useful bug/security checks; silence known CI noise
 # (~900 UP/B008/I001 style findings). Aligns with CI `ruff check app/`.
-target-version = "py310"
+target-version = "py312"
 line-length = 88
 
 [lint]

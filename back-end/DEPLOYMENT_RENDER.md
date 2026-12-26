@@ -27,7 +27,9 @@ Repo root `render.yaml`:
 
 | Variable | Example / notes |
 |----------|-----------------|
-| `SECRET_KEY` | Generate in Render (never commit) |
+| `SECRET_KEY` | Generate in Render (never commit). Minimum 32 characters or the API will not start |
+| `CLIENT_IP_HEADER` | `CF-Connecting-IP` (real visitor IP, needed by the rate limits) |
+| `PYTHON_VERSION` | `3.12.13` |
 | `DATABASE_URL` | From Render Postgres (`sslmode=require` recommended) |
 | `CORS_ORIGINS` | `["https://jholvis123.github.io"]` (explicit list; credentials enabled) |
 | `COOKIE_SECURE` | `true` on HTTPS |

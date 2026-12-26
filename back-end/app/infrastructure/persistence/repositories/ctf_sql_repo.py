@@ -37,6 +37,7 @@ class CTFSqlRepository(CTFRepository):
             existing.skills = json.dumps(ctf.skills)
             existing.hints = json.dumps(ctf.hints)
             existing.flag_hash = ctf.flag_hash
+            existing.is_flag_regex = ctf.is_flag_regex
             existing.author = ctf.author
             existing.solved_count = ctf.solved_count
             existing.is_active = ctf.is_active
@@ -84,6 +85,7 @@ class CTFSqlRepository(CTFRepository):
                 skills=json.dumps(ctf.skills),
                 hints=json.dumps(ctf.hints),
                 flag_hash=ctf.flag_hash,
+                is_flag_regex=ctf.is_flag_regex,
                 author=ctf.author,
                 solved_count=ctf.solved_count,
                 is_active=ctf.is_active,
@@ -263,6 +265,7 @@ class CTFSqlRepository(CTFRepository):
             skills=json.loads(model.skills) if model.skills else [],
             hints=json.loads(model.hints) if model.hints else [],
             flag_hash=model.flag_hash,
+            is_flag_regex=bool(model.is_flag_regex),
             author=model.author,
             solved_count=model.solved_count or 0,
             is_active=model.is_active if model.is_active is not None else True,

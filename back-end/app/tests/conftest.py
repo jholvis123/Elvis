@@ -4,7 +4,7 @@ Configuración compartida para tests.
 
 import pytest
 from typing import Generator
-from uuid import uuid4
+from uuid import UUID, uuid4
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 
@@ -19,6 +19,7 @@ from ..infrastructure.persistence.models import (  # noqa: F401 - register metad
     FlagSubmissionModel,
     PortfolioProfileModel,
     ExperienceModel,
+    AuthSessionModel,
 )
 
 
@@ -89,6 +90,8 @@ def _auth_headers(db: Session, *, email: str, username: str, is_admin: bool) -> 
     # Password corta (<=72 bytes). Hash con bcrypt directo: passlib 1.7.4 +
     # bcrypt>=4.1 dispara ValueError en su detect_wrap_bug incluso con passwords cortas.
     import bcrypt
+    from ..domain.services.session_service import SessionService
+    from ..infrastructure.persistence.repositories import AuthSessionSqlRepository
     from ..infrastructure.security.jwt_provider import JWTProvider
 
     uid = str(uuid4())
@@ -104,7 +107,8 @@ def _auth_headers(db: Session, *, email: str, username: str, is_admin: bool) -> 
     )
     db.add(user)
     db.commit()
-    token = JWTProvider().create_access_token(uid)
+    session = SessionService(AuthSessionSqlRepository(db), refresh_days=7).open(UUID(uid))
+    token = JWTProvider().create_access_token(uid, str(session.id))
     return {"Authorization": f"Bearer {token}"}
 
 

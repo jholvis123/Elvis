@@ -5,7 +5,9 @@ DTOs para Proyectos.
 from datetime import datetime
 from typing import List, Optional
 from uuid import UUID
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field
+
+from .safe_url import HttpLink, SafeLink
 
 
 class ProjectCreateDTO(BaseModel):
@@ -14,9 +16,9 @@ class ProjectCreateDTO(BaseModel):
     title: str = Field(..., min_length=3, max_length=200)
     description: str = Field(..., min_length=10, max_length=5000)
     short_description: Optional[str] = Field(None, max_length=300)
-    image_url: Optional[str] = None
-    github_url: Optional[str] = None
-    demo_url: Optional[str] = None
+    image_url: Optional[SafeLink] = None
+    github_url: HttpLink = None
+    demo_url: HttpLink = None
     technologies: List[str] = Field(default_factory=list)
     highlights: List[str] = Field(default_factory=list)
     
@@ -39,9 +41,9 @@ class ProjectUpdateDTO(BaseModel):
     title: Optional[str] = Field(None, min_length=3, max_length=200)
     description: Optional[str] = Field(None, min_length=10, max_length=5000)
     short_description: Optional[str] = Field(None, max_length=300)
-    image_url: Optional[str] = None
-    github_url: Optional[str] = None
-    demo_url: Optional[str] = None
+    image_url: Optional[SafeLink] = None
+    github_url: HttpLink = None
+    demo_url: HttpLink = None
     technologies: Optional[List[str]] = None
     highlights: Optional[List[str]] = None
     featured: Optional[bool] = None

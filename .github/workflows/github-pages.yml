@@ -61,6 +61,10 @@ jobs:
           ESCAPED=$(printf '%s\n' "$TARGET" | sed -e 's/[&|\\]/\\&/g')
           sed -i "s|${PLACEHOLDER}|${ESCAPED}|g" src/environments/environment.github-pages.ts
           grep -n "apiUrl" src/environments/environment.github-pages.ts
+          # La CSP solo deja conectar con la API: necesita su origen (sin /api/v1)
+          ORIGIN=$(printf '%s\n' "$TARGET" | sed -E 's#^(https?://[^/]+).*#\1#')
+          sed -i "s|https://YOUR-API-HOST|${ORIGIN}|g" src/index.html
+          grep -q "connect-src 'self' ${ORIGIN} " src/index.html
 
       - name: Build (configuration=github-pages, base-href=/Elvis/)
         run: |

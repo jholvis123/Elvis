@@ -171,7 +171,7 @@ async def upload_writeup_image(
         
         # Generar nombre único
         timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-        file_hash = hashlib.md5(file.file.read()[:1024]).hexdigest()[:8]
+        file_hash = hashlib.md5(file.file.read()[:1024], usedforsecurity=False).hexdigest()[:8]
         file.file.seek(0)
         
         safe_filename = f"writeup_{timestamp}_{file_hash}{extension}"

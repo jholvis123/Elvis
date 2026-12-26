@@ -26,6 +26,7 @@ from .core.security_middleware import (
     csrf_protect_middleware,
     rate_limit_exceeded_handler,
 )
+from .core.request_guard import RequestGuardMiddleware
 from .api.routers import (
     auth_router,
     ctf_router,
@@ -48,6 +49,7 @@ from .infrastructure.persistence.models import (
     FlagSubmissionModel,
     PortfolioProfileModel,
     ExperienceModel,
+    AuthSessionModel,
 )
 
 
@@ -100,7 +102,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configurar CORS
+# Límite general por IP y tamaño máximo del cuerpo
+app.add_middleware(RequestGuardMiddleware)
+
+# Middleware de seguridad (headers HTTP)
+app.middleware("http")(security_headers_middleware)
+
+# CSRF: Angular interceptor envía el header X-CSRF-Token
+app.middleware("http")(csrf_protect_middleware)
+
+# CORS va el último para ser el más externo: así los errores 403, 413 y 429
+# también llevan sus cabeceras y el navegador puede leerlos.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -109,15 +121,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Middleware de seguridad (headers HTTP)
-app.middleware("http")(security_headers_middleware)
-
-# CSRF: Angular interceptor envía el header X-CSRF-Token
-app.middleware("http")(csrf_protect_middleware)
-
 # Configurar rate limiter
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
+
+
+def _validation_response(exc: RequestValidationError) -> JSONResponse:
+    """422 sin devolver lo que envió el cliente (`input`/`ctx`)."""
+    detail = [
+        {"type": e["type"], "loc": e["loc"], "msg": e["msg"]} for e in exc.errors()[:20]
+    ]
+    return JSONResponse(status_code=422, content={"detail": detail})
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    return _validation_response(exc)
+
+
+@app.exception_handler(ValueError)
+async def value_error_handler(request: Request, exc: ValueError):
+    """PostgreSQL no admite el carácter NUL en textos: es un dato inválido, no un 500."""
+    if "NUL (0x00)" in str(exc):
+        return JSONResponse(status_code=400, content={"detail": "Texto no válido."})
+    raise exc
 
 
 @app.exception_handler(Exception)
@@ -126,7 +153,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     if isinstance(exc, StarletteHTTPException):
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
     if isinstance(exc, RequestValidationError):
-        return JSONResponse(status_code=422, content={"detail": exc.errors()})
+        return _validation_response(exc)
     if isinstance(exc, RateLimitExceeded):
         return rate_limit_exceeded_handler(request, exc)
 
@@ -198,7 +225,7 @@ if __name__ == "__main__":
 
     uvicorn.run(
         "app.main:app",
-        host="0.0.0.0",
+        host="0.0.0.0",  # nosec B104 - dentro del contenedor
         port=8000,
         reload=settings.DEBUG,
     )

@@ -6,7 +6,7 @@ Usa Pydantic Settings para manejar variables de entorno.
 from functools import lru_cache
 from typing import List, Optional
 
-from pydantic import SecretStr, field_validator
+from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     
+    # Cabecera con la IP real del visitante, puesta por el proxy de confianza.
+    # Render: CF-Connecting-IP. nginx (Docker): X-Real-IP. Vacía: conexión directa.
+    CLIENT_IP_HEADER: Optional[str] = None
+
     # Cookie Security Settings
     # Render+Pages cross-origin admin is limited with SameSite=lax; do not force None until FE ready.
     COOKIE_SECURE: bool = False  # True on Render (HTTPS)
@@ -55,7 +59,8 @@ class Settings(BaseSettings):
     # Storage
     STORAGE_TYPE: str = "local"  # local, s3
     UPLOAD_DIR: str = "uploads"
-    MAX_FILE_SIZE: int = 1024 * 1024 * 1024  # 1GB (para ISOs, VMs)
+    MAX_FILE_SIZE: int = 100 * 1024 * 1024  # 100 MB por archivo adjunto
+    MAX_BODY_SIZE: int = 1024 * 1024  # 1 MB para todo lo que no sea una subida
     ALLOWED_EXTENSIONS: List[str] = [
         ".md", ".pdf", ".png", ".jpg", ".jpeg", ".gif", 
         ".pcap", ".pcapng", 
@@ -72,6 +77,17 @@ class Settings(BaseSettings):
     S3_ACCESS_KEY: Optional[SecretStr] = None
     S3_SECRET_KEY: Optional[SecretStr] = None
     
+    @model_validator(mode="after")
+    def check_secret_key(self) -> "Settings":
+        """Fuera de DEBUG no se arranca con una clave corta o de ejemplo."""
+        weak = len(self.SECRET_KEY) < 32 or self.SECRET_KEY.startswith("your-super-secret")
+        if weak and not self.DEBUG:
+            raise ValueError(
+                "SECRET_KEY debe ser aleatoria y tener al menos 32 caracteres "
+                "(genera una con: openssl rand -hex 32)"
+            )
+        return self
+
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:

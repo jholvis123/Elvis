@@ -21,6 +21,7 @@ from ...application.dto.portfolio_dto import (
     ExperienceLinksDTO,
     CapabilitySkillDTO,
     CapabilitiesDTO,
+    PortfolioProfileUpdateDTO,
     AvatarUploadResponseDTO,
     AvatarDeleteResponseDTO,
 )
@@ -106,7 +107,7 @@ async def get_profile(
     summary="Actualizar perfil (admin)",
 )
 async def update_profile(
-    data: PortfolioProfileDTO,
+    data: PortfolioProfileUpdateDTO,
     current_user: User = Depends(get_current_admin),
     portfolio_service: PortfolioService = Depends(get_portfolio_service),
 ) -> PortfolioProfileDTO:

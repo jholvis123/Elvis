@@ -177,7 +177,7 @@ class MarkdownService:
         def replace_block(match):
             lang = match.group(1).lower() if match.group(1) else ''
             code = match.group(2)
-            placeholder = f"<!--codeblock-{hashlib.md5((lang + code).encode()).hexdigest()}-->"
+            placeholder = f"<!--codeblock-{hashlib.md5((lang + code).encode(), usedforsecurity=False).hexdigest()}-->"
             blocks[placeholder] = (lang, code)
             return placeholder
         

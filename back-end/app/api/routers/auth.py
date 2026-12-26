@@ -15,7 +15,7 @@ from ...application.dto.user_dto import (
     RefreshRequestDTO,
 )
 from ...core.database import get_db
-from ...core.security import get_password_hash, verify_password
+from ...core.security import get_password_hash, verify_login
 from ...core.config import settings
 from ...domain.entities.user import User
 from ...domain.repositories.user_repo import UserRepository
@@ -27,11 +27,13 @@ from ..dependencies import (
     get_current_user,
     get_cookie_service,
     get_csrf_service,
+    get_session_service,
 )
 from ...infrastructure.security.jwt_provider import JWTProvider
 from ...infrastructure.security.cookie_service import CookieService
 from ...infrastructure.security.csrf_service import CSRFService
-from ...core.security_middleware import limiter
+from ...core.security_middleware import RATE_LIMITS, limiter
+from ...domain.services.session_service import SessionService
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -40,7 +42,7 @@ _TOKEN_TYPE_BEARER = "bearer"  # noqa: S105
 
 
 @router.post("/register", response_model=UserResponseDTO, status_code=status.HTTP_201_CREATED)
-@limiter.limit("5/hour")  # Limitar registros a 5 por hora por IP
+@limiter.limit(RATE_LIMITS["register"])
 async def register(
     request: Request,
     data: UserCreateDTO,
@@ -82,7 +84,7 @@ async def register(
 
 
 @router.post("/login", response_model=AuthStatusDTO, response_model_exclude_none=True)
-@limiter.limit("10/minute")  # Limitar intentos de login a 10 por minuto por IP
+@limiter.limit(RATE_LIMITS["login"])
 async def login(
     request: Request,
     response: Response,
@@ -92,6 +94,7 @@ async def login(
     jwt_provider: JWTProvider = Depends(get_jwt_provider),
     cookie_service: CookieService = Depends(get_cookie_service),
     csrf_service: CSRFService = Depends(get_csrf_service),
+    session_service: SessionService = Depends(get_session_service),
 ):
     """
     Inicia sesión.
@@ -103,7 +106,8 @@ async def login(
     # Buscar usuario
     user = user_repo.get_by_email(data.email)
     
-    if not user or not verify_password(data.password, user.hashed_password):
+    password_ok = verify_login(data.password, user.hashed_password if user else None)
+    if not user or not password_ok:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
@@ -116,8 +120,11 @@ async def login(
         )
     
     # Generar tokens
-    access_token = jwt_provider.create_access_token(str(user.id))
-    refresh_token = jwt_provider.create_refresh_token(str(user.id))
+    session = session_service.open(user.id)
+    access_token = jwt_provider.create_access_token(str(user.id), str(session.id))
+    refresh_token = jwt_provider.create_refresh_token(
+        str(user.id), str(session.id), session.refresh_jti
+    )
     csrf_token = csrf_service.generate_token(str(user.id))
     
     # Cookies para same-origin (local/docker). Cross-origin puede ignorarlas.
@@ -145,6 +152,7 @@ async def login(
 
 
 @router.post("/refresh", response_model=AuthStatusDTO, response_model_exclude_none=True)
+@limiter.limit(RATE_LIMITS["refresh"])
 async def refresh_token(
     request: Request,
     response: Response,
@@ -153,6 +161,7 @@ async def refresh_token(
     user_repo: UserRepository = Depends(get_user_repository),
     cookie_service: CookieService = Depends(get_cookie_service),
     csrf_service: CSRFService = Depends(get_csrf_service),
+    session_service: SessionService = Depends(get_session_service),
 ):
     """
     Refresca tokens.
@@ -193,8 +202,19 @@ async def refresh_token(
         )
     
     # Rotar access, refresh y CSRF. Tokens solo en cookies HttpOnly.
-    access_token = jwt_provider.create_access_token(str(user.id))
-    new_refresh_token = jwt_provider.create_refresh_token(str(user.id))
+    session = session_service.renew(
+        token_data.session_id, token_data.user_id, token_data.jti
+    )
+    if session is None:
+        cookie_service.clear_auth_cookies(response)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid refresh token",
+        )
+    access_token = jwt_provider.create_access_token(str(user.id), str(session.id))
+    new_refresh_token = jwt_provider.create_refresh_token(
+        str(user.id), str(session.id), session.refresh_jti
+    )
     csrf_token = csrf_service.generate_token(str(user.id))
     
     cookie_service.set_access_token_cookie(response, access_token)
@@ -222,12 +242,28 @@ async def refresh_token(
 
 @router.post("/logout")
 async def logout(
+    request: Request,
     response: Response,
+    jwt_provider: JWTProvider = Depends(get_jwt_provider),
     cookie_service: CookieService = Depends(get_cookie_service),
+    session_service: SessionService = Depends(get_session_service),
 ):
     """
-    Cierra sesión: limpia cookies. Clientes Bearer deben descartar el token en el cliente.
+    Cierra sesión: la anula en el servidor y limpia las cookies.
+
+    Acepta tokens caducados: salir tiene que funcionar siempre.
     """
+    scheme, _, bearer = (request.headers.get("Authorization") or "").partition(" ")
+    candidates = (
+        bearer.strip() if scheme.lower() == "bearer" else None,
+        cookie_service.get_access_token_from_cookie(request),
+        cookie_service.get_refresh_token_from_cookie(request),
+    )
+    for token in filter(None, candidates):
+        token_data = jwt_provider.verify_token(token, allow_expired=True)
+        if token_data:
+            session_service.close(token_data.session_id)
+
     cookie_service.clear_auth_cookies(response)
     return {"message": "Logged out successfully"}
 

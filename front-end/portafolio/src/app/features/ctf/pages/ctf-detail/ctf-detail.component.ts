@@ -163,7 +163,8 @@ export class CtfDetailComponent implements OnInit {
 
   onAttachmentClick(attachment: CTFAttachment): void {
     if (attachment.type === 'url') {
-      // Abrir URL en nueva pestaña
+      // window.open no pasa por el saneado de Angular: solo se abren enlaces http(s)
+      if (!/^https?:\/\//i.test(attachment.url)) return;
       window.open(attachment.url, '_blank', 'noopener,noreferrer');
     } else if (attachment.type === 'file') {
       // Descargar archivo
