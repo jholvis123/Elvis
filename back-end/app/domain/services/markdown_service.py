@@ -71,23 +71,23 @@ class MarkdownService:
         'href', 'xlink:href', 'src', 'data', 'dynsrc', 'lowsrc',
     ]
     
-    # Callout types con iconos y clases
+    # Clases de cada callout (el icono lo pone el frontend)
     CALLOUT_TYPES = {
-        'info': {'icon': 'ℹ️', 'class': 'callout-info'},
-        'warning': {'icon': '⚠️', 'class': 'callout-warning'},
-        'danger': {'icon': '🚨', 'class': 'callout-danger'},
-        'tip': {'icon': '💡', 'class': 'callout-tip'},
-        'note': {'icon': '📝', 'class': 'callout-note'},
-        'success': {'icon': '✅', 'class': 'callout-success'},
-        'question': {'icon': '❓', 'class': 'callout-question'},
-        'quote': {'icon': '💬', 'class': 'callout-quote'},
-        'example': {'icon': '📋', 'class': 'callout-example'},
-        'bug': {'icon': '🐛', 'class': 'callout-bug'},
-        'abstract': {'icon': '📄', 'class': 'callout-abstract'},
-        'todo': {'icon': '📌', 'class': 'callout-todo'},
-        'flag': {'icon': '🚩', 'class': 'callout-flag'},
-        'shell': {'icon': '💻', 'class': 'callout-shell'},
-        'exploit': {'icon': '🔓', 'class': 'callout-exploit'},
+        'info': {'class': 'callout-info'},
+        'warning': {'class': 'callout-warning'},
+        'danger': {'class': 'callout-danger'},
+        'tip': {'class': 'callout-tip'},
+        'note': {'class': 'callout-note'},
+        'success': {'class': 'callout-success'},
+        'question': {'class': 'callout-question'},
+        'quote': {'class': 'callout-quote'},
+        'example': {'class': 'callout-example'},
+        'bug': {'class': 'callout-bug'},
+        'abstract': {'class': 'callout-abstract'},
+        'todo': {'class': 'callout-todo'},
+        'flag': {'class': 'callout-flag'},
+        'shell': {'class': 'callout-shell'},
+        'exploit': {'class': 'callout-exploit'},
     }
     
     # Lenguajes soportados para syntax highlighting
@@ -177,7 +177,7 @@ class MarkdownService:
         def replace_block(match):
             lang = match.group(1).lower() if match.group(1) else ''
             code = match.group(2)
-            placeholder = f"__CODE_BLOCK_{hashlib.md5(code.encode()).hexdigest()}__"
+            placeholder = f"<!--codeblock-{hashlib.md5((lang + code).encode()).hexdigest()}-->"
             blocks[placeholder] = (lang, code)
             return placeholder
         
@@ -194,15 +194,12 @@ class MarkdownService:
             # Determinar clase de lenguaje
             lang_class = f"language-{lang}" if lang else "language-plaintext"
             
-            # Crear botón de copiar
-            copy_button = '<button class="code-copy-btn" title="Copiar código">📋</button>'
-            
             # Header con lenguaje si está especificado
-            lang_label = f'<span class="code-lang-label">{lang}</span>' if lang else ''
+            lang_label = f'<span class="code-language">{lang}</span>' if lang else ''
             
             # Crear bloque de código HTML
             code_html = f'''<div class="code-block">
-                <div class="code-header">{lang_label}{copy_button}</div>
+                <div class="code-header">{lang_label}</div>
                 <pre><code class="{lang_class}">{escaped_code}</code></pre>
             </div>'''
             
@@ -220,7 +217,6 @@ class MarkdownService:
             
             # Obtener configuración del callout
             config = self.CALLOUT_TYPES.get(callout_type, {
-                'icon': '📌',
                 'class': 'callout-note'
             })
             
@@ -229,7 +225,7 @@ class MarkdownService:
             
             return f'''<div class="callout {config['class']}">
                 <div class="callout-header">
-                    <span class="callout-icon">{config['icon']}</span>
+                    <span class="callout-icon"></span>
                     <span class="callout-title">{html.escape(display_title)}</span>
                 </div>
                 <div class="callout-body">{body}</div>
@@ -243,14 +239,14 @@ class MarkdownService:
         # Links a CTFs: [[ctf:uuid]]
         def ctf_link(match):
             ctf_id = match.group(1)
-            return f'<a href="{base_url}/ctf/{ctf_id}" class="autolink autolink-ctf">🎯 CTF</a>'
+            return f'<a href="{base_url}/ctf/{ctf_id}" class="autolink autolink-ctf">CTF</a>'
         
         content = self.CTF_LINK_PATTERN.sub(ctf_link, content)
         
         # Links a writeups: [[writeup:uuid]]
         def writeup_link(match):
             writeup_id = match.group(1)
-            return f'<a href="{base_url}/writeups/{writeup_id}" class="autolink autolink-writeup">📝 Writeup</a>'
+            return f'<a href="{base_url}/writeups/{writeup_id}" class="autolink autolink-writeup">Writeup</a>'
         
         content = self.WRITEUP_LINK_PATTERN.sub(writeup_link, content)
         

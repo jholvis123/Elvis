@@ -1,0 +1,26 @@
+<section class="section" aria-labelledby="lab">
+  <div class="site-container px-4 sm:px-6">
+    <div class="mb-5 lg:mb-8 reveal">
+      <p class="eyebrow">Laboratorio</p>
+      <h2 id="lab" class="section-heading">Seguridad en práctica</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3 lg:gap-4 reveal">
+      <a *ngIf="showCtf" routerLink="/ctf" class="lab-link">
+        <app-icon name="puzzle-piece" cssClass="w-7 h-7 text-primary shrink-0" ariaLabel=""></app-icon>
+        <span class="flex-1 min-w-0">
+          <span class="block text-lg font-semibold text-textPrimary">Retos CTF</span>
+          <span class="block text-sm text-textSecondary">Practica por categoría y dificultad</span>
+        </span>
+        <app-icon name="chevron-right" cssClass="w-5 h-5 text-primary shrink-0" ariaLabel=""></app-icon>
+      </a>
+      <a *ngIf="showWriteups" routerLink="/writeups" class="lab-link">
+        <app-icon name="document-text" cssClass="w-7 h-7 text-primary shrink-0" ariaLabel=""></app-icon>
+        <span class="flex-1 min-w-0">
+          <span class="block text-lg font-semibold text-textPrimary">Writeups</span>
+          <span class="block text-sm text-textSecondary">Soluciones explicadas paso a paso</span>
+        </span>
+        <app-icon name="chevron-right" cssClass="w-5 h-5 text-primary shrink-0" ariaLabel=""></app-icon>
+      </a>
+    </div>
+  </div>
+</section>

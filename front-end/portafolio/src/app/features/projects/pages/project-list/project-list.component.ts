@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ProjectsService, Project } from '../../services/projects.service';
-import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
-import { ErrorMessageComponent } from '@shared/components/error-message/error-message.component';
+import { SkeletonLoaderComponent } from '@shared/ui/skeleton-loader/skeleton-loader.component';
+import { ErrorMessageComponent } from '@shared/ui/error-message/error-message.component';
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({

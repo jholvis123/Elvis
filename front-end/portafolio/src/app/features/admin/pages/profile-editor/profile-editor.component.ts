@@ -13,20 +13,20 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
     AVATAR_ACCEPT_ATTR,
     PortfolioService
-} from '../../../../core/services/portfolio.service';
-import { NotificationService } from '../../../../core/services/notification.service';
-import { ApiError } from '../../../../core/services/api.service';
+} from '@core/services/portfolio.service';
+import { NotificationService } from '@core/services/notification.service';
+import { ApiError } from '@core/services/api.service';
 import {
     AvatarDeleteResponse,
     AvatarUploadResponse,
     PortfolioHighlight,
     PortfolioProfile,
     PortfolioSocialLinks
-} from '../../../../core/models/portfolio.model';
+} from '@core/models/portfolio.model';
 import { IconComponent, IconName, HIGHLIGHT_ICON_NAMES } from '@shared/icons/icon.component';
-import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
-import { DynamicListComponent } from '@shared/components/dynamic-list/dynamic-list.component';
-import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component';
+import { ConfirmDialogComponent } from '@shared/ui/confirm-dialog/confirm-dialog.component';
+import { DynamicListComponent } from '@shared/forms/dynamic-list/dynamic-list.component';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
 
 @Component({
     selector: 'app-profile-editor',

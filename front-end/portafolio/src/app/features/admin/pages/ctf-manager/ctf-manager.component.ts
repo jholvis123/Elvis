@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '@shared/icons/icon.component';
-import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component';
-import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
-import { CtfService, CTFChallengeAdmin } from '../../../../core/services/ctf.service';
-import { NotificationService } from '../../../../core/services/notification.service';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
+import { ConfirmDialogComponent } from '@shared/ui/confirm-dialog/confirm-dialog.component';
+import { CtfService, CTFChallengeAdmin } from '@core/services/ctf.service';
+import { NotificationService } from '@core/services/notification.service';
 import { SectionVisibilityService } from '@core/services/section-visibility.service';
 
 @Component({

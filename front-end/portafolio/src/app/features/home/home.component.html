@@ -3,22 +3,16 @@
 <div class="home-sections">
 <!-- Hero Section -->
 <app-hero-section
-  [highlights]="highlights"
   [technologies]="technologies"
   [roles]="roles"
   [avatarUrl]="avatarUrl"
-  [showProjectsCta]="sections.showProjectsNav()"
-  [showCtfCta]="sections.showCtfNav()"
-  [showWriteupsCta]="sections.showWriteupsNav()">
+  [showProjectsCta]="sections.showProjectsNav()">
 </app-hero-section>
 
 <!-- About Section -->
 <app-about-section
   [aboutPoints]="aboutPoints"
-  [stackItems]="stackItems"
-  [avatarUrl]="avatarUrl"
-  [stackLine]="roles.length ? roles.join(' · ') : null"
-  [showCtfLink]="sections.showCtfNav()">
+  [highlights]="highlights">
 </app-about-section>
 
 <!-- Experience / Capabilities — hidden when API returns empty (skeletons while loading) -->
@@ -41,6 +35,13 @@
   [apiUnavailable]="apiUnavailable">
 </app-projects-section>
 
+<!-- Lab: solo si hay retos o writeups publicados -->
+<app-lab-section
+  *ngIf="showLabSection"
+  [showCtf]="sections.showCtfNav()"
+  [showWriteups]="sections.showWriteupsNav()">
+</app-lab-section>
+
 <!-- Contact Section -->
 <app-contact-section
   [contactInfo]="contactInfo"
@@ -49,6 +50,9 @@
 </app-contact-section>
 
 </div>
+
+<!-- Barra inferior (celular y tablet) -->
+<app-section-tabs [tabs]="tabs()"></app-section-tabs>
 
 <!-- Scroll to Top Button -->
 <app-scroll-to-top

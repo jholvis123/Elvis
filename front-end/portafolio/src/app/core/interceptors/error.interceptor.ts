@@ -2,10 +2,10 @@ import { HttpInterceptorFn, HttpErrorResponse, HttpRequest } from '@angular/comm
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-import { AuthService } from '../services/auth.service';
-import { NotificationService } from '../services/notification.service';
-import { ApiError } from '../services/api.service';
-import { ApiAvailabilityService } from '../services/api-availability.service';
+import { AuthService } from '@core/services/auth.service';
+import { NotificationService } from '@core/services/notification.service';
+import { ApiError } from '@core/services/api.service';
+import { ApiAvailabilityService } from '@core/services/api-availability.service';
 
 function humanMessage(error: HttpErrorResponse, url: string): string {
     if (error.status === 0) {

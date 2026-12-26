@@ -2,10 +2,8 @@ import { Component, Input, OnInit, OnDestroy, OnChanges, SimpleChanges } from '@
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-import { Highlight } from '@core/models';
-import { TechBadgeComponent } from '@shared/components';
-import { StatCardComponent } from '@shared/components/stat-card/stat-card.component';
-import { CodeBlockComponent } from '@shared/components/code-block/code-block.component';
+import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
+import { CodeBlockComponent } from '../../components/code-block/code-block.component';
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
@@ -15,7 +13,6 @@ import { IconComponent } from '@shared/icons/icon.component';
     CommonModule,
     RouterLink,
     TechBadgeComponent,
-    StatCardComponent,
     CodeBlockComponent,
     IconComponent
   ],
@@ -23,15 +20,12 @@ import { IconComponent } from '@shared/icons/icon.component';
   styleUrls: ['./hero-section.component.scss']
 })
 export class HeroSectionComponent implements OnInit, OnDestroy, OnChanges {
-  @Input() highlights: Highlight[] = [];
   @Input() technologies: string[] = [];
   @Input() roles: string[] = [];
   /** Absolute resolved avatar URL (or null). */
   @Input() avatarUrl: string | null = null;
-  /** Gate hero CTAs / copy by live section counts. */
+  /** Hide the projects CTA when nothing is published. */
   @Input() showProjectsCta = false;
-  @Input() showCtfCta = false;
-  @Input() showWriteupsCta = false;
 
   currentRole = '';
   prefersReducedMotion = false;
@@ -65,28 +59,9 @@ export class HeroSectionComponent implements OnInit, OnDestroy, OnChanges {
     this.clearTyping();
   }
 
-  /** Honest one-liner listing which labs currently have published items. */
-  get evidenceLine(): string | null {
-    const parts: string[] = [];
-    if (this.showProjectsCta) {
-      parts.push('proyectos');
-    }
-    if (this.showWriteupsCta) {
-      parts.push('writeups');
-    }
-    if (this.showCtfCta) {
-      parts.push('retos CTF');
-    }
-    if (!parts.length) {
-      return null;
-    }
-    if (parts.length === 1) {
-      return `Evidencia publicada: ${parts[0]}.`;
-    }
-    if (parts.length === 2) {
-      return `Evidencia publicada: ${parts[0]} y ${parts[1]}.`;
-    }
-    return `Evidencia publicada: ${parts[0]}, ${parts[1]} y ${parts[2]}.`;
+  /** Avatar del perfil; si falta o falla, el logo del sitio. */
+  get avatarSrc(): string {
+    return this.avatarUrl && !this.avatarBroken ? this.avatarUrl : 'assets/imagen.jpg';
   }
 
   onAvatarError(): void {

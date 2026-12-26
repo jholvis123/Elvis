@@ -1,0 +1,38 @@
+// Ancho común de la web: menú, secciones y pie quedan alineados en cualquier pantalla.
+.site-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+// Monitores grandes: crece el contenido y también el texto, en proporción.
+@media (min-width: 1536px) {
+  .site-container {
+    max-width: 80rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 137.5%;
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 200%;
+  }
+}
+
+// Hueco para la barra inferior de la portada (ver SectionTabsComponent)
+@media (max-width: 1023px) {
+  .has-section-tabs {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}

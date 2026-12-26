@@ -2,7 +2,7 @@
   <div class="max-w-4xl mx-auto">
     <!-- Header -->
     <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 inline-flex items-center justify-center gap-3">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 inline-flex items-center justify-center gap-3">
         <app-icon name="trophy" cssClass="w-10 h-10 text-primary" ariaLabel="Leaderboard"></app-icon>
         Leaderboard
       </h1>
@@ -40,8 +40,8 @@
     <!-- Leaderboard Table -->
     <div *ngIf="!loading" class="bg-white/5 backdrop-blur-lg rounded-xl border border-white/10 overflow-hidden">
       <!-- Top 3 Podium -->
-      <div *ngIf="leaderboard.length >= 3" class="p-8 bg-gradient-to-b from-primary/10 to-transparent">
-        <div class="flex justify-center items-end gap-4">
+      <div *ngIf="leaderboard.length >= 3" class="p-4 sm:p-8 bg-gradient-to-b from-primary/10 to-transparent">
+        <div class="flex justify-center items-end gap-2 sm:gap-4">
           <!-- 2nd Place -->
           <ng-container *ngIf="leaderboard[1] as second">
             <div class="text-center transform hover:scale-105 transition">
@@ -84,10 +84,10 @@
       <table class="w-full">
         <thead class="bg-white/10">
           <tr>
-            <th class="text-center px-6 py-4 text-white font-semibold w-20">Rank</th>
-            <th class="text-left px-6 py-4 text-white font-semibold">Usuario</th>
-            <th class="text-center px-6 py-4 text-white font-semibold">Puntos</th>
-            <th class="text-center px-6 py-4 text-white font-semibold">CTFs Resueltos</th>
+            <th class="text-center px-2 sm:px-6 py-4 text-white font-semibold w-14 sm:w-20">Rank</th>
+            <th class="text-left px-2 sm:px-6 py-4 text-white font-semibold">Usuario</th>
+            <th class="text-center px-2 sm:px-6 py-4 text-white font-semibold">Puntos</th>
+            <th class="text-center px-2 sm:px-6 py-4 text-white font-semibold">CTFs<span class="hidden sm:inline"> Resueltos</span></th>
           </tr>
         </thead>
         <tbody>
@@ -100,7 +100,7 @@
               'bg-amber-600/10': entry.rank === 3,
               'bg-blue-500/10': myStats && entry.user_id === myStats.user_id
             }">
-            <td class="px-6 py-4 text-center">
+            <td class="px-2 sm:px-6 py-4 text-center">
               <span 
                 class="inline-flex items-center justify-center w-10 h-10 rounded-full font-bold"
                 [ngClass]="{
@@ -112,7 +112,7 @@
                 {{ entry.rank }}
               </span>
             </td>
-            <td class="px-6 py-4">
+            <td class="px-2 sm:px-6 py-4">
               <a 
                 [routerLink]="['/ctf/leaderboard/user', entry.user_id]"
                 class="text-white font-medium hover:text-primary transition flex items-center gap-2"
@@ -124,18 +124,18 @@
                 <span *ngIf="myStats && entry.user_id === myStats.user_id" class="text-primary text-sm">(Tú)</span>
               </a>
             </td>
-            <td class="px-6 py-4 text-center">
+            <td class="px-2 sm:px-6 py-4 text-center">
               <span class="text-primary font-bold text-lg">{{ entry.total_points }}</span>
             </td>
-            <td class="px-6 py-4 text-center">
+            <td class="px-2 sm:px-6 py-4 text-center">
               <span class="text-primary/80">{{ entry.solved_count }}</span>
             </td>
           </tr>
           <tr *ngIf="leaderboard.length === 0">
-            <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+            <td colspan="4" class="px-4 py-12 text-center text-gray-500">
               <div class="flex flex-col items-center gap-4">
                 <p>No hay jugadores en el ranking todavía</p>
-                <a routerLink="/ctf" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                <a routerLink="/ctf" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
                   Resolver tu primer CTF
                 </a>
               </div>
@@ -148,7 +148,7 @@
     <!-- Legend / Info -->
     <div class="mt-8 text-center text-gray-500 text-sm">
       <p class="inline-flex items-center justify-center gap-2">
-        <app-icon name="light-bulb" cssClass="w-4 h-4 text-primary"></app-icon>
+        <app-icon name="light-bulb" cssClass="w-4 h-4 text-primary shrink-0"></app-icon>
         Los puntos se otorgan al resolver CTFs correctamente. ¡Resuelve más para subir en el ranking!
       </p>
     </div>

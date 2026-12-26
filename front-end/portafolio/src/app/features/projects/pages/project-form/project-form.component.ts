@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProjectsService, ProjectForm } from '../../services/projects.service';
-import { NotificationService } from '../../../../core/services/notification.service';
+import { NotificationService } from '@core/services/notification.service';
 import { IconComponent } from '@shared/icons/icon.component';
 import { SectionVisibilityService } from '@core/services/section-visibility.service';
 

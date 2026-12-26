@@ -14,7 +14,7 @@ import {
 } from '@core/models/ctf.model';
 import { FileValidators } from '@core/validators/file.validators';
 import { ApiService } from './api.service';
-import { environment } from '../../../environments/environment';
+import { environment } from '@env/environment';
 import { Observable } from 'rxjs';
 import { firstValueFrom } from 'rxjs'; // For toPromise replacement if strictly angular 16+ (using toPromise for now as it's common)
 

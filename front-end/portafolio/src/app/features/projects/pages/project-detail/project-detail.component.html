@@ -1,4 +1,4 @@
-<div class="page-section container mx-auto px-4 py-12" *ngIf="!loading && project">
+<div class="page-section site-container px-4 sm:px-6 py-12" *ngIf="!loading && project">
   <!-- Back -->
   <a
     routerLink="/projects"
@@ -115,12 +115,12 @@
 </div>
 
 <!-- Loading State -->
-<div *ngIf="loading" class="container mx-auto px-4 py-20">
+<div *ngIf="loading" class="site-container px-4 sm:px-6 py-20">
   <app-loading-spinner label="Cargando proyecto"></app-loading-spinner>
 </div>
 
 <!-- Error State -->
-<div *ngIf="error && !loading" class="container mx-auto px-4 py-20">
+<div *ngIf="error && !loading" class="site-container px-4 sm:px-6 py-20">
   <div class="card border-red-500/40 text-center max-w-md mx-auto space-y-4 hover:translate-y-0" role="alert">
     <app-icon name="exclamation-triangle" cssClass="w-10 h-10 text-warning mx-auto" ariaLabel=""></app-icon>
     <p class="muted-text m-0">{{ error }}</p>

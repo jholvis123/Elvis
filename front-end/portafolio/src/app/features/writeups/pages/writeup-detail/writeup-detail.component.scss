@@ -1,6 +1,6 @@
 // Variables
-$toc-width: 280px;
-$toc-collapsed-width: 48px;
+$toc-width: 17.5rem;
+$toc-collapsed-width: 3rem;
 $primary-color: #22d3ee; // design-system primary (cyan)
 $primary-light: #67e8f9; // cyan-300
 $bg-dark: #0a0a0a;
@@ -39,8 +39,22 @@ $breakpoint-lg: 1200px;
     }
 }
 
-.writeup-header {
+app-markdown-viewer {
+    display: block;
     padding: 24px 32px;
+
+    @media (max-width: 1200px) {
+        padding-bottom: 96px; // deja libre el botón flotante del índice
+    }
+
+    @media (max-width: 767px) {
+        padding-inline: 16px;
+    }
+}
+
+.writeup-header {
+    // Mismo borde izquierdo que el texto del writeup
+    padding: 24px max(32px, calc((100% - 53.125rem) / 2));
     background: linear-gradient(180deg, rgba(34, 211, 238, 0.1) 0%, transparent 100%);
     border-bottom: 1px solid $border-color;
     margin-bottom: 0;
@@ -79,7 +93,7 @@ $breakpoint-lg: 1200px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     background: rgba(255, 255, 255, 0.05);
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1rem;
     transition: all 0.2s;
     text-decoration: none;
     display: flex;
@@ -118,7 +132,7 @@ $breakpoint-lg: 1200px;
     gap: 6px;
     padding: 6px 12px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
     
@@ -166,10 +180,10 @@ $breakpoint-lg: 1200px;
         align-items: center;
         gap: 6px;
         color: #6b7280;
-        font-size: 14px;
+        font-size: 0.875rem;
         
         .stat-icon {
-            font-size: 16px;
+            font-size: 1rem;
         }
     }
 }
@@ -183,7 +197,7 @@ $breakpoint-lg: 1200px;
     .tag {
         padding: 6px 12px;
         border-radius: 6px;
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 500;
         
         &.tag-tool {
@@ -207,7 +221,7 @@ $breakpoint-lg: 1200px;
     flex-wrap: wrap;
     
     .languages-label {
-        font-size: 13px;
+        font-size: 0.8125rem;
         color: #6b7280;
     }
     
@@ -216,7 +230,7 @@ $breakpoint-lg: 1200px;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 4px;
-        font-size: 12px;
+        font-size: 0.75rem;
         color: #d4d4d4;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -255,12 +269,12 @@ $breakpoint-lg: 1200px;
     gap: 16px;
     
     .error-icon {
-        font-size: 48px;
+        font-size: 3rem;
     }
     
     .error-message {
         color: #fca5a5;
-        font-size: 18px;
+        font-size: 1.125rem;
     }
     
     .error-link {

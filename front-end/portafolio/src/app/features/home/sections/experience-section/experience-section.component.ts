@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ExperienceItem, CapabilityChip, ExperienceKind } from '@core/models';
-import { TechBadgeComponent } from '@shared/components';
+import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
 import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
@@ -36,7 +36,7 @@ export class ExperienceSectionComponent {
     if (!start) {
       return item.current ? 'Actualidad' : end !== 'Actualidad' ? end : '';
     }
-    return `${start} — ${end}`;
+    return start === end ? start : `${start} — ${end}`;
   }
 
   kindLabel(kind: ExperienceKind): string {

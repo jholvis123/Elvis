@@ -8,7 +8,7 @@ import {
   CTFChallengeForm,
   CTFCategory,
   CTFDifficulty
-} from '../models/ctf.model';
+} from '@core/models/ctf.model';
 import { ApiService } from './api.service';
 
 // Interfaces para respuestas de la API

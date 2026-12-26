@@ -2,13 +2,13 @@ import { Component, OnInit, OnDestroy, signal, HostListener, computed } from '@a
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { WriteupsService, Writeup, TOCItem } from '../../services/writeups.service';
-import { AuthService } from '../../../../core/services/auth.service';
-import { NotificationService } from '../../../../core/services/notification.service';
-import { MarkdownViewerComponent } from '../../../../shared/components/markdown-viewer/markdown-viewer.component';
-import { TableOfContentsComponent, TOCItem as TOCComponentItem, TOCStats } from '../../../../shared/components/table-of-contents/table-of-contents.component';
-import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
+import { AuthService } from '@core/services/auth.service';
+import { NotificationService } from '@core/services/notification.service';
+import { MarkdownViewerComponent } from '@shared/markdown/markdown-viewer/markdown-viewer.component';
+import { TableOfContentsComponent, TOCItem as TOCComponentItem, TOCStats } from '@shared/markdown/table-of-contents/table-of-contents.component';
+import { ConfirmDialogComponent } from '@shared/ui/confirm-dialog/confirm-dialog.component';
 import { IconComponent } from '@shared/icons/icon.component';
-import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component';
+import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spinner.component';
 import { SectionVisibilityService } from '@core/services/section-visibility.service';
 
 @Component({

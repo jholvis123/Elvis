@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { ApiService } from '../../../core/services/api.service';
+import { ApiService } from '@core/services/api.service';
 import {
     Project,
     ProjectForm,
     ProjectListResponse,
     ProjectSummary,
     ProjectStatus
-} from '../../../core/models/project.model';
+} from '@core/models/project.model';
 
 export type { Project, ProjectForm, ProjectListResponse, ProjectSummary, ProjectStatus };
 

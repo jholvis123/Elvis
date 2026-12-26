@@ -1,0 +1,17 @@
+<a 
+  [href]="contact.url" 
+  [target]="contact.type !== 'email' ? '_blank' : '_self'"
+  [rel]="contact.type !== 'email' ? 'noopener noreferrer' : ''"
+  class="contact-link group">
+  
+  <!-- Icon -->
+  <span class="contact-link__icon" aria-hidden="true">
+    <app-icon [name]="iconName" cssClass="w-5 h-5" />
+  </span>
+  
+  <!-- Info -->
+  <div class="min-w-0">
+    <p class="text-textPrimary font-medium break-words">{{ contact.value }}</p>
+    <p class="text-textSecondary text-xs">{{ contact.label }}</p>
+  </div>
+</a>
