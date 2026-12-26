@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-project-manager',
     imports: [RouterLink, FormsModule, IconComponent, ConfirmDialogComponent, LoadingSpinnerComponent],
     templateUrl: './project-manager.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./project-manager.component.scss']
 })
 export class ProjectManagerComponent implements OnInit {

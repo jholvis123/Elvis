@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ContactInfo } from '@core/models';
 import { IconComponent, IconName } from '@shared/icons/icon.component';
@@ -14,6 +14,7 @@ const CONTACT_ICON_MAP: Record<ContactInfo['type'], IconName> = {
   selector: 'app-contact-link',
   imports: [IconComponent],
   templateUrl: './contact-link.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-link.component.scss']
 })
 export class ContactLinkComponent {

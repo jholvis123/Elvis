@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { ProjectsService, Project } from '../../services/projects.service';
@@ -15,6 +15,7 @@ import { IconComponent } from '@shared/icons/icon.component';
     IconComponent
 ],
     templateUrl: './project-list.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./project-list.component.scss']
 })
 export class ProjectListComponent implements OnInit {

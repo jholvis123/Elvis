@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
@@ -11,6 +11,7 @@ import { AuthService } from '@core/services/auth.service';
     selector: 'app-register',
     imports: [RouterLink],
     templateUrl: './register.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { WriteupsService, Writeup } from '../../services/writeups.service';
@@ -16,6 +16,7 @@ import { ApiAvailabilityService } from '@core/services/api-availability.service'
     IconComponent
 ],
     templateUrl: './writeup-list.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./writeup-list.component.scss']
 })
 export class WriteupListComponent implements OnInit {

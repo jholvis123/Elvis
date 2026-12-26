@@ -1,10 +1,11 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
   selector: 'app-code-block',
   imports: [],
   templateUrl: './code-block.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./code-block.component.scss']
 })
 export class CodeBlockComponent implements OnInit, OnDestroy {

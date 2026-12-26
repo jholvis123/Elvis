@@ -17,7 +17,7 @@ permissions:
 
 env:
   PYTHON_VERSION: '3.12'
-  NODE_VERSION: '18'
+  NODE_VERSION: '24'
 
 jobs:
   # ============================================
@@ -123,9 +123,8 @@ jobs:
         run: |
           npm audit --json > npm-audit-report.json || true
           npm audit --audit-level=moderate || true
-          # Falla con una crítica en lo que llega al navegador.
-          # Subir a "high" cuando se actualice Angular 16.
-          npm audit --omit=dev --audit-level=critical
+          # Falla con una alta o crítica en lo que llega al navegador.
+          npm audit --omit=dev --audit-level=high
 
       - name: 📊 Subir Reporte NPM Audit
         uses: actions/upload-artifact@v4

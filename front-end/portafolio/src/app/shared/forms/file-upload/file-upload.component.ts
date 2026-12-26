@@ -3,15 +3,16 @@
  * Componente reutilizable para subida de archivos con drag & drop
  */
 
-import { 
-  Component, 
-  Input, 
-  Output, 
-  EventEmitter, 
-  ElementRef, 
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  ElementRef,
   ViewChild,
   inject,
-  forwardRef 
+  forwardRef,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -25,6 +26,7 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
   imports: [IconComponent],
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

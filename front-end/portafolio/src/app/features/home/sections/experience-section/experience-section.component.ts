@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ExperienceItem, CapabilityChip, ExperienceKind } from '@core/models';
 import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
@@ -8,6 +8,7 @@ import { IconComponent } from '@shared/icons/icon.component';
   selector: 'app-experience-section',
   imports: [TechBadgeComponent, IconComponent],
   templateUrl: './experience-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./experience-section.component.scss']
 })
 export class ExperienceSectionComponent {

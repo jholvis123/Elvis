@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { CtfService } from '@core/services/ctf.service';
 import { CTFChallenge } from '@core/models/ctf.model';
@@ -16,6 +16,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-writeup-form',
     imports: [ReactiveFormsModule, RouterLink, MarkdownEditorComponent, IconComponent],
     templateUrl: './writeup-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./writeup-form.component.scss']
 })
 export class WriteupFormComponent implements OnInit {

@@ -3,13 +3,14 @@
  * Input de URL con validación y ControlValueAccessor
  */
 
-import { 
-  Component, 
-  Input, 
-  Output, 
+import {
+  Component,
+  Input,
+  Output,
   EventEmitter,
   forwardRef,
-  OnDestroy
+  OnDestroy,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { 
@@ -28,6 +29,7 @@ import { Subject, debounceTime, takeUntil } from 'rxjs';
   imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './url-input.component.html',
   styleUrls: ['./url-input.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

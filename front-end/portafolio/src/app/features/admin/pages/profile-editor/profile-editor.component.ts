@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import {
     AbstractControl,
@@ -39,6 +39,7 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
     LoadingSpinnerComponent
 ],
     templateUrl: './profile-editor.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./profile-editor.component.scss']
 })
 export class ProfileEditorComponent implements OnInit {

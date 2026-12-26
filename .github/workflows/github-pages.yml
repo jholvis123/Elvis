@@ -1,4 +1,4 @@
-# Deploy Angular 16 front-end (portafolio) to GitHub Pages
+# Deploy Angular front-end (portafolio) to GitHub Pages
 # Site: https://jholvis123.github.io/Elvis/
 #
 # REQUIRED once (repo Settings -> Pages):
@@ -41,7 +41,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: npm
           cache-dependency-path: front-end/portafolio/package-lock.json
 

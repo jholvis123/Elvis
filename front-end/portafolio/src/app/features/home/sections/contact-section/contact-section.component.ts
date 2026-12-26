@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 import { ContactInfo } from '@core/models';
@@ -9,6 +9,7 @@ import { ContactFormComponent } from '../../components/contact-form/contact-form
   selector: 'app-contact-section',
   imports: [ContactLinkComponent, ContactFormComponent],
   templateUrl: './contact-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-section.component.scss']
 })
 export class ContactSectionComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,6 +15,7 @@ import { IconComponent } from '@shared/icons/icon.component';
   selector: 'app-ctf-list',
   imports: [FormsModule, RouterLink, CtfCardComponent, SkeletonLoaderComponent, IconComponent],
   templateUrl: './ctf-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ctf-list.component.scss']
 })
 export class CtfListComponent implements OnInit {

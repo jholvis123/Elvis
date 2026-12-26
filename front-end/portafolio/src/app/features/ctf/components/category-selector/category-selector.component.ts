@@ -3,12 +3,13 @@
  * Selector visual de categorías con iconos y descripción
  */
 
-import { 
-  Component, 
-  Input, 
-  Output, 
+import {
+  Component,
+  Input,
+  Output,
   EventEmitter,
-  forwardRef
+  forwardRef,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -32,6 +33,7 @@ interface CategoryOption {
   imports: [IconComponent],
   templateUrl: './category-selector.component.html',
   styleUrls: ['./category-selector.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

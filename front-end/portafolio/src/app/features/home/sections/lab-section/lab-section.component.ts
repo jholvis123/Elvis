@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '@shared/icons/icon.component';
@@ -8,6 +8,7 @@ import { IconComponent } from '@shared/icons/icon.component';
   selector: 'app-lab-section',
   imports: [RouterLink, IconComponent],
   templateUrl: './lab-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./lab-section.component.scss']
 })
 export class LabSectionComponent {

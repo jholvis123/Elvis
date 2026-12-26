@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { WriteupsService } from './writeups.service';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('WriteupsService', () => {
     let service: WriteupsService;
@@ -9,7 +9,7 @@ describe('WriteupsService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [WriteupsService, provideHttpClient(), provideHttpClientTesting()]
+            providers: [WriteupsService, provideHttpClient(withXhr()), provideHttpClientTesting()]
         });
         service = TestBed.inject(WriteupsService);
         httpMock = TestBed.inject(HttpTestingController);

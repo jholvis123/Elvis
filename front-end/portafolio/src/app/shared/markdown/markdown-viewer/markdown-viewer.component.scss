@@ -125,6 +125,12 @@ $border-color: rgba(255, 255, 255, 0.1);
             display: inline-flex;
             flex-shrink: 0;
             font-size: 1.25rem;
+
+            // El SVG se inserta sin <ng-icon>, que es quien le daría tamaño.
+            svg {
+                width: 1em;
+                height: 1em;
+            }
         }
     }
 

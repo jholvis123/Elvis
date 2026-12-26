@@ -33,6 +33,8 @@ module.exports = defineConfig([
       '@angular-eslint/no-empty-lifecycle-method': 'warn',
       '@angular-eslint/use-lifecycle-interface': 'warn',
       '@angular-eslint/prefer-inject': 'warn',
+      // Los componentes declaran `Eager` a propósito: es el comportamiento que ya tenían.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       'prefer-const': 'warn',
       'no-constant-condition': 'warn',
     },

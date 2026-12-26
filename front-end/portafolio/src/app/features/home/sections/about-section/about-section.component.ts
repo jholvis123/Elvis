@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 import { Highlight } from '@core/models';
@@ -9,6 +9,7 @@ import { StatCardComponent } from '../../components/stat-card/stat-card.componen
   selector: 'app-about-section',
   imports: [IconComponent, StatCardComponent],
   templateUrl: './about-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./about-section.component.scss']
 })
 export class AboutSectionComponent {

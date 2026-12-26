@@ -1,5 +1,5 @@
 
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 import {
   FormBuilder,
@@ -41,6 +41,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     IconComponent
 ],
   templateUrl: './ctf-upload.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ctf-upload.component.scss']
 })
 export class CtfUploadComponent implements OnDestroy {

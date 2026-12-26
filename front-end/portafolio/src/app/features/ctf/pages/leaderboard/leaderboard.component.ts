@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { 
@@ -16,6 +16,7 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
   selector: 'app-leaderboard',
   imports: [CommonModule, RouterLink, IconComponent, LoadingSpinnerComponent],
   templateUrl: './leaderboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./leaderboard.component.scss']
 })
 export class LeaderboardComponent implements OnInit {

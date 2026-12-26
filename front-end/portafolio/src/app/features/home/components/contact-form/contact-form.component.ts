@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, inject } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -9,6 +9,7 @@ import { IconComponent } from '@shared/icons/icon.component';
   selector: 'app-contact-form',
   imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './contact-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-form.component.scss']
 })
 export class ContactFormComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import { CTFChallenge, CTF_CATEGORIES, CTF_DIFFICULTIES, CTFAttachment, Attachme
   selector: 'app-ctf-detail',
   imports: [CommonModule, RouterLink, FormsModule, IconComponent, MarkdownViewerComponent],
   templateUrl: './ctf-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ctf-detail.component.scss']
 })
 export class CtfDetailComponent implements OnInit {

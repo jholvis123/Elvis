@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -11,6 +11,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-project-form',
     imports: [ReactiveFormsModule, RouterLink, IconComponent],
     templateUrl: './project-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./project-form.component.scss']
 })
 export class ProjectFormComponent implements OnInit {

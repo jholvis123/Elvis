@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type LoadingSpinnerSize = 'md' | 'lg';
@@ -24,6 +24,7 @@ export type LoadingSpinnerSize = 'md' | 'lg';
       }
     </div>
     `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .motion-safe-spin {
       animation: spin 1s linear infinite;

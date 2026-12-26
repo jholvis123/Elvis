@@ -8,7 +8,7 @@ import {
   SectionVisibilityService,
 } from './section-visibility.service';
 import { environment } from '@env/environment';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('SectionVisibilityService', () => {
   let service: SectionVisibilityService;
@@ -43,7 +43,7 @@ describe('SectionVisibilityService', () => {
         SectionVisibilityService,
         ApiService,
         { provide: ApiAvailabilityService, useValue: apiAvailability },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ]
     });

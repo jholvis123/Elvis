@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
   selector: 'app-tech-badge',
   imports: [],
   templateUrl: './tech-badge.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tech-badge.component.scss']
 })
 export class TechBadgeComponent {

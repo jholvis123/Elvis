@@ -1,11 +1,11 @@
 # ============================================
 # Portfolio Frontend - Production Dockerfile
 # ============================================
-# Multi-stage build: Angular 16 + Nginx Alpine
+# Multi-stage build: Angular 22 + Nginx Alpine
 # ============================================
 
 # Stage 1: Build Angular application
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
 # Labels
 LABEL stage="builder"
@@ -16,7 +16,7 @@ WORKDIR /app
 COPY portafolio/package*.json ./
 
 # Install dependencies with clean install
-RUN npm ci --legacy-peer-deps
+RUN npm ci
 
 # Copy source code
 COPY portafolio/ .

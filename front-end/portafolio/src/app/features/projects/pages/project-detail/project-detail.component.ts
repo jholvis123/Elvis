@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProjectsService, Project } from '../../services/projects.service';
@@ -11,6 +11,7 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
     selector: 'app-project-detail',
     imports: [RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './project-detail.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./project-detail.component.scss']
 })
 export class ProjectDetailComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, signal, HostListener, computed } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, HostListener, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { WriteupsService, Writeup, TOCItem } from '../../services/writeups.service';
@@ -15,6 +15,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-writeup-detail',
     imports: [CommonModule, RouterLink, MarkdownViewerComponent, TableOfContentsComponent, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './writeup-detail.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./writeup-detail.component.scss']
 })
 export class WriteupDetailComponent implements OnInit, OnDestroy {

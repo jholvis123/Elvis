@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { ProjectSummary } from '@core/models';
@@ -9,6 +9,7 @@ import { IconComponent } from '@shared/icons/icon.component';
   selector: 'app-projects-section',
   imports: [RouterLink, ProjectCardComponent, IconComponent],
   templateUrl: './projects-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./projects-section.component.scss']
 })
 export class ProjectsSectionComponent {

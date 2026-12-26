@@ -7,7 +7,8 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { IconComponent } from '@shared/icons/icon.component';
@@ -15,6 +16,7 @@ import { IconComponent } from '@shared/icons/icon.component';
 @Component({
   selector: 'app-confirm-dialog',
   imports: [IconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (open) {
       <div

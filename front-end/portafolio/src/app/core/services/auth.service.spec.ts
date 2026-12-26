@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { authInterceptor } from '../interceptors/auth.interceptor';
 import { AuthService, LoginCredentials, RegisterData, AuthStatus, User } from './auth.service';
@@ -54,7 +54,7 @@ describe('AuthService', () => {
                 AuthService,
                 ApiService,
                 { provide: ApiAvailabilityService, useValue: apiAvailability },
-                provideHttpClient(),
+                provideHttpClient(withXhr()),
                 provideHttpClientTesting()
             ]
         });
@@ -368,7 +368,7 @@ describe('AuthService', () => {
             availability.isCrossOriginApi.and.returnValue(true);
             TestBed.configureTestingModule({
                 providers: [
-                    provideHttpClient(withInterceptors([authInterceptor])),
+                    provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
                     provideHttpClientTesting(),
                     { provide: ApiAvailabilityService, useValue: availability }
                 ]

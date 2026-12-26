@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { RouterLink } from '@angular/router';
@@ -14,6 +14,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-writeup-manager',
     imports: [RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './writeup-manager.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./writeup-manager.component.scss']
 })
 export class WriteupManagerComponent implements OnInit {

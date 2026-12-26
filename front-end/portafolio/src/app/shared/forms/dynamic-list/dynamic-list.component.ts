@@ -3,12 +3,13 @@
  * Componente reutilizable para listas dinámicas (skills, hints, tags, etc.)
  */
 
-import { 
-  Component, 
-  Input, 
-  Output, 
+import {
+  Component,
+  Input,
+  Output,
   EventEmitter,
-  forwardRef
+  forwardRef,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import {
@@ -23,6 +24,7 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
   imports: [FormsModule, IconComponent],
   templateUrl: './dynamic-list.component.html',
   styleUrls: ['./dynamic-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

@@ -1,6 +1,6 @@
 # Portfolio Frontend
 
-Frontend del portafolio personal construido con Angular 16 y Tailwind CSS.
+Frontend del portafolio personal construido con Angular 22 y Tailwind CSS.
 
 ## 🚀 Características
 
@@ -15,8 +15,8 @@ Frontend del portafolio personal construido con Angular 16 y Tailwind CSS.
 
 ## 📋 Requisitos
 
-- Node.js 18+ y npm
-- Angular CLI 16
+- Node.js 24 (24.15 o superior) y npm
+- Angular CLI 22
 
 ## 🔧 Instalación
 
@@ -121,7 +121,7 @@ src/app/
 
 ## 🎨 Tecnologías Utilizadas
 
-- **Angular 16** - Framework principal
+- **Angular 22** - Framework principal
 - **Tailwind CSS** - Estilos y diseño
 - **TypeScript** - Lenguaje de programación
 - **RxJS** - Programación reactiva

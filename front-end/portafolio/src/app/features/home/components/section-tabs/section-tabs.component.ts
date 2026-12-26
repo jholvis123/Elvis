@@ -1,5 +1,5 @@
 
-import { Component, HostListener, Input, OnDestroy, OnInit, inject, DOCUMENT } from '@angular/core';
+import { Component, HostListener, Input, OnDestroy, OnInit, inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { IconComponent } from '@shared/icons/icon.component';
@@ -19,6 +19,7 @@ const BODY_CLASS = 'has-section-tabs';
   selector: 'app-section-tabs',
   imports: [RouterLink, IconComponent],
   templateUrl: './section-tabs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./section-tabs.component.scss']
 })
 export class SectionTabsComponent implements OnInit, OnDestroy {

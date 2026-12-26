@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '@shared/icons/icon.component';
@@ -6,6 +6,7 @@ import { IconComponent } from '@shared/icons/icon.component';
 @Component({
   selector: 'app-not-found',
   imports: [RouterLink, IconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="section min-h-[60vh] flex items-center">
       <div class="max-w-xl mx-auto px-6 text-center space-y-6">

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { ProjectSummary } from '@core/models';
@@ -9,6 +9,7 @@ import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
   selector: 'app-project-card',
   imports: [RouterLink, IconComponent, TechBadgeComponent],
   templateUrl: './project-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./project-card.component.scss']
 })
 export class ProjectCardComponent {

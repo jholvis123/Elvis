@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
     selector: 'app-ctf-manager',
     imports: [CommonModule, RouterLink, FormsModule, IconComponent, ConfirmDialogComponent, LoadingSpinnerComponent],
     templateUrl: './ctf-manager.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./ctf-manager.component.scss']
 })
 export class CtfManagerComponent implements OnInit {

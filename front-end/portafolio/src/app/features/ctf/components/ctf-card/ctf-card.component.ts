@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
   selector: 'app-ctf-card',
   imports: [CommonModule, RouterLink, IconComponent],
   templateUrl: './ctf-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ctf-card.component.scss']
 })
 export class CtfCardComponent {
