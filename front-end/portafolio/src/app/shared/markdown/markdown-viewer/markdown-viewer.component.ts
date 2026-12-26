@@ -19,7 +19,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MarkdownService } from 'ngx-markdown';
 import { IconComponent } from '@shared/icons/icon.component';
 import { ICONS, IconName } from '@shared/icons/icon.registry';
-import { Subject, takeUntil, catchError, of } from 'rxjs';
+import { Subscription, catchError, from, map, of } from 'rxjs';
 import { WriteupsService } from '@features/writeups/services/writeups.service';
 
 /** Icono de cada aviso, según la clase que genera el backend (callout-xxx). */
@@ -55,7 +55,8 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
     private readonly sanitizer = inject(DomSanitizer);
     private readonly renderer = inject(Renderer2);
     private readonly cdr = inject(ChangeDetectorRef);
-    private readonly destroy$ = new Subject<void>();
+    /** Renderizado de markdown en curso; se cancela al cambiar el contenido o destruir. */
+    private renderSub: Subscription | null = null;
     private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
     private copyUnlisteners: Array<() => void> = [];
     /** Pending decorate timer; cleared on re-render or component destroy. */
@@ -75,6 +76,9 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
     copyStatus = signal<string>('');
 
     ngOnChanges(changes: SimpleChanges): void {
+        if (changes['html'] || changes['content']) {
+            this.cancelPendingRender();
+        }
         if (changes['html'] && this.html) {
             this.setSanitizedHtml(this.html);
             this.isLoading.set(false);
@@ -82,6 +86,7 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
         } else if (changes['content'] && this.content && !this.html) {
             this.renderContent();
         } else if ((changes['content'] || changes['html']) && !this.content && !this.html) {
+            this.isLoading.set(false);
             this.cancelPendingDecorate();
             this.clearCopyListeners();
             this.renderedHtml.set('');
@@ -89,8 +94,7 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        this.destroy$.next();
-        this.destroy$.complete();
+        this.cancelPendingRender();
         this.cancelPendingDecorate();
         this.clearCopyListeners();
         if (this.copyResetTimer) {
@@ -112,30 +116,30 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
             return;
         }
 
+        const content = this.content;
         this.isLoading.set(true);
         this.error.set('');
 
-        try {
-            const parsed = this.markdownService.parse(this.content);
-            this.setSanitizedHtml(parsed);
-            this.isLoading.set(false);
-            return;
-        } catch {
-            // fall through to API
-        }
-
-        this.writeupsService.renderMarkdown(this.content).pipe(
-            takeUntil(this.destroy$),
+        // parse() es asíncrono: un contenido nuevo cancela el renderizado anterior.
+        this.renderSub = from(Promise.resolve(this.markdownService.parse(content))).pipe(
+            catchError(() => this.writeupsService.renderMarkdown(content).pipe(
+                map(result => result?.html ?? '')
+            )),
             catchError(() => {
                 this.error.set('Error al renderizar el contenido');
-                return of(null);
+                return of('');
             })
-        ).subscribe(result => {
+        ).subscribe(html => {
             this.isLoading.set(false);
-            if (result?.html) {
-                this.setSanitizedHtml(result.html);
+            if (html) {
+                this.setSanitizedHtml(html);
             }
         });
+    }
+
+    private cancelPendingRender(): void {
+        this.renderSub?.unsubscribe();
+        this.renderSub = null;
     }
 
     /**
@@ -156,9 +160,8 @@ export class MarkdownViewerComponent implements OnChanges, OnDestroy {
 
     /**
      * Decorate exactly once after [innerHTML] updates.
-     * Angular 16.2 exposes afterNextRender (dev preview) but it is awkward outside
-     * constructor injection context and flaky under TestBed; setTimeout(0) +
-     * detectChanges reliably runs after the binding paints.
+     * afterNextRender is awkward outside constructor injection context and
+     * flaky under TestBed; setTimeout(0) + detectChanges reliably runs after the binding paints.
      */
     private scheduleDecorateAfterRender(): void {
         this.decorateTimer = setTimeout(() => {
