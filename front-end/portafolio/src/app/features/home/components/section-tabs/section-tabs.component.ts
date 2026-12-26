@@ -1,5 +1,5 @@
-import { DOCUMENT, CommonModule } from '@angular/common';
-import { Component, HostListener, Input, OnDestroy, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, HostListener, Input, OnDestroy, OnInit, inject, DOCUMENT } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { IconComponent } from '@shared/icons/icon.component';

@@ -45,6 +45,7 @@
         "@typescript-eslint/no-extra-semi": "warn",
         "@angular-eslint/no-empty-lifecycle-method": "warn",
         "@angular-eslint/use-lifecycle-interface": "warn",
+        "@angular-eslint/prefer-inject": "warn",
         "prefer-const": "warn",
         "no-constant-condition": "warn"
       }
