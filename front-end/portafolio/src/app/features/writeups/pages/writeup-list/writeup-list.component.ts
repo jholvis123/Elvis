@@ -9,7 +9,6 @@ import { ApiAvailabilityService } from '@core/services/api-availability.service'
 
 @Component({
     selector: 'app-writeup-list',
-    standalone: true,
     imports: [
         CommonModule,
         RouterLink,

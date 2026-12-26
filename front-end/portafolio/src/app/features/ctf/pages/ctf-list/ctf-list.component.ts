@@ -13,7 +13,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-ctf-list',
-  standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, CtfCardComponent, SkeletonLoaderComponent, IconComponent],
   templateUrl: './ctf-list.component.html',
   styleUrls: ['./ctf-list.component.scss']

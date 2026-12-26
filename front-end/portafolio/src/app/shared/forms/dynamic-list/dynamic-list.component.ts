@@ -20,7 +20,6 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-dynamic-list',
-  standalone: true,
   imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './dynamic-list.component.html',
   styleUrls: ['./dynamic-list.component.scss'],

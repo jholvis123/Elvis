@@ -11,7 +11,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-project-manager',
-    standalone: true,
     imports: [CommonModule, RouterLink, FormsModule, IconComponent, ConfirmDialogComponent, LoadingSpinnerComponent],
     templateUrl: './project-manager.component.html',
     styleUrls: ['./project-manager.component.scss']

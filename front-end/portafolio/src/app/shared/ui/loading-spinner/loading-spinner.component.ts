@@ -5,7 +5,6 @@ export type LoadingSpinnerSize = 'md' | 'lg';
 
 @Component({
     selector: 'app-loading-spinner',
-    standalone: true,
     imports: [CommonModule],
     template: `
     <div

@@ -43,7 +43,6 @@ const CALLOUT_ICONS: Record<string, IconName> = {
 
 @Component({
     selector: 'app-markdown-viewer',
-    standalone: true,
     imports: [CommonModule, IconComponent],
     templateUrl: './markdown-viewer.component.html',
     styleUrls: ['./markdown-viewer.component.scss'],

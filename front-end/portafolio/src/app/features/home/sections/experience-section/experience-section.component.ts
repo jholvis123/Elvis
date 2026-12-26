@@ -6,7 +6,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-experience-section',
-  standalone: true,
   imports: [CommonModule, TechBadgeComponent, IconComponent],
   templateUrl: './experience-section.component.html',
   styleUrls: ['./experience-section.component.scss']

@@ -7,7 +7,6 @@ import { TechBadgeComponent } from '@shared/ui/tech-badge/tech-badge.component';
 
 @Component({
   selector: 'app-project-card',
-  standalone: true,
   imports: [CommonModule, RouterLink, IconComponent, TechBadgeComponent],
   templateUrl: './project-card.component.html',
   styleUrls: ['./project-card.component.scss']

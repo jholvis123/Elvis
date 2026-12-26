@@ -14,7 +14,6 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
 
 @Component({
   selector: 'app-leaderboard',
-  standalone: true,
   imports: [CommonModule, RouterLink, IconComponent, LoadingSpinnerComponent],
   templateUrl: './leaderboard.component.html',
   styleUrls: ['./leaderboard.component.scss']

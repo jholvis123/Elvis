@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-pagination',
-    standalone: true,
     imports: [CommonModule],
     template: `
     <nav class="flex flex-wrap justify-center gap-2" aria-label="Paginación">

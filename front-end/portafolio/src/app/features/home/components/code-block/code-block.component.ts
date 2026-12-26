@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-code-block',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './code-block.component.html',
   styleUrls: ['./code-block.component.scss']

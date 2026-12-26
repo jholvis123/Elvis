@@ -7,7 +7,6 @@ import { ContactFormComponent } from '../../components/contact-form/contact-form
 
 @Component({
   selector: 'app-contact-section',
-  standalone: true,
   imports: [CommonModule, ContactLinkComponent, ContactFormComponent],
   templateUrl: './contact-section.component.html',
   styleUrls: ['./contact-section.component.scss']

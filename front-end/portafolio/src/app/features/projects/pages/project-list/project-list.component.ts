@@ -8,7 +8,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
     selector: 'app-project-list',
-    standalone: true,
     imports: [
         CommonModule,
         RouterLink,

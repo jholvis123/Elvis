@@ -11,7 +11,6 @@ import { CTFChallenge, CTF_CATEGORIES, CTF_DIFFICULTIES, CTFAttachment, Attachme
 
 @Component({
   selector: 'app-ctf-detail',
-  standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, IconComponent, MarkdownViewerComponent],
   templateUrl: './ctf-detail.component.html',
   styleUrls: ['./ctf-detail.component.scss']

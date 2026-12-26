@@ -7,7 +7,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-projects-section',
-  standalone: true,
   imports: [CommonModule, RouterLink, ProjectCardComponent, IconComponent],
   templateUrl: './projects-section.component.html',
   styleUrls: ['./projects-section.component.scss']

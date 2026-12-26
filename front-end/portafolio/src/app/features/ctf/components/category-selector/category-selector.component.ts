@@ -29,7 +29,6 @@ interface CategoryOption {
 
 @Component({
   selector: 'app-category-selector',
-  standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './category-selector.component.html',
   styleUrls: ['./category-selector.component.scss'],

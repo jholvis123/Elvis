@@ -37,7 +37,6 @@ export interface ImageUploadEvent {
 
 @Component({
     selector: 'app-markdown-editor',
-    standalone: true,
     imports: [CommonModule, FormsModule, IconComponent, MarkdownViewerComponent],
     templateUrl: './markdown-editor.component.html',
     styleUrls: ['./markdown-editor.component.scss'],

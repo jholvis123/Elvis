@@ -14,7 +14,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-confirm-dialog',
-  standalone: true,
   imports: [CommonModule, IconComponent],
   template: `
     <div

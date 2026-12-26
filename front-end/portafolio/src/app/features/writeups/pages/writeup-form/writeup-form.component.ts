@@ -14,7 +14,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-writeup-form',
-    standalone: true,
     imports: [CommonModule, ReactiveFormsModule, RouterLink, MarkdownEditorComponent, IconComponent],
     templateUrl: './writeup-form.component.html',
     styleUrls: ['./writeup-form.component.scss']

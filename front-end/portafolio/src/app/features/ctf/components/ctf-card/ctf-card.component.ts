@@ -7,7 +7,6 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-ctf-card',
-  standalone: true,
   imports: [CommonModule, RouterLink, IconComponent],
   templateUrl: './ctf-card.component.html',
   styleUrls: ['./ctf-card.component.scss']

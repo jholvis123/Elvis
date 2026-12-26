@@ -9,7 +9,6 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
 
 @Component({
     selector: 'app-project-detail',
-    standalone: true,
     imports: [CommonModule, RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './project-detail.component.html',
     styleUrls: ['./project-detail.component.scss']

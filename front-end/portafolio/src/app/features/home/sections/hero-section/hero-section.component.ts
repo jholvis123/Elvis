@@ -8,7 +8,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-hero-section',
-  standalone: true,
   imports: [
     CommonModule,
     RouterLink,

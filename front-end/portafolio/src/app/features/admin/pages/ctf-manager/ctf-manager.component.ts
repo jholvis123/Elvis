@@ -11,7 +11,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-ctf-manager',
-    standalone: true,
     imports: [CommonModule, RouterLink, FormsModule, IconComponent, ConfirmDialogComponent, LoadingSpinnerComponent],
     templateUrl: './ctf-manager.component.html',
     styleUrls: ['./ctf-manager.component.scss']

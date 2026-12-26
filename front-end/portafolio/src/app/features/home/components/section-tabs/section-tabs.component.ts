@@ -17,7 +17,6 @@ const BODY_CLASS = 'has-section-tabs';
 /** Barra inferior de la portada en celular y tablet. */
 @Component({
   selector: 'app-section-tabs',
-  standalone: true,
   imports: [CommonModule, RouterLink, IconComponent],
   templateUrl: './section-tabs.component.html',
   styleUrls: ['./section-tabs.component.scss']

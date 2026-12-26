@@ -9,7 +9,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-project-form',
-    standalone: true,
     imports: [CommonModule, ReactiveFormsModule, RouterLink, IconComponent],
     templateUrl: './project-form.component.html',
     styleUrls: ['./project-form.component.scss']

@@ -5,7 +5,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-not-found',
-  standalone: true,
   imports: [CommonModule, RouterLink, IconComponent],
   template: `
     <section class="section min-h-[60vh] flex items-center">

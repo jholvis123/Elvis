@@ -12,7 +12,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-writeup-manager',
-    standalone: true,
     imports: [CommonModule, RouterLink, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './writeup-manager.component.html',
     styleUrls: ['./writeup-manager.component.scss']

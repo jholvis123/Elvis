@@ -16,7 +16,6 @@ const REGISTERED_ICONS = Object.fromEntries(
 
 @Component({
   selector: 'app-icon',
-  standalone: true,
   imports: [NgClass, NgIcon],
   viewProviders: [provideIcons(REGISTERED_ICONS)],
   changeDetection: ChangeDetectionStrategy.OnPush,

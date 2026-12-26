@@ -18,7 +18,6 @@ import {
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [
     CommonModule,
     ScrollToTopComponent,

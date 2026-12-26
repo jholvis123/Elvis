@@ -7,7 +7,6 @@ import { NotificationService } from '@core/services/notification.service';
 
 @Component({
     selector: 'app-login',
-    standalone: true,
     imports: [CommonModule, ReactiveFormsModule, RouterLink],
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss']

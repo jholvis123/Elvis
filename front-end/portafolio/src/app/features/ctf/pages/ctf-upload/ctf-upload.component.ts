@@ -31,7 +31,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
   selector: 'app-ctf-upload',
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

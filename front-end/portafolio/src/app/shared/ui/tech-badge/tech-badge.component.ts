@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-tech-badge',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './tech-badge.component.html',
   styleUrls: ['./tech-badge.component.scss']

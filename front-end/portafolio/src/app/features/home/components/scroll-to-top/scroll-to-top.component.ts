@@ -4,7 +4,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-scroll-to-top',
-  standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './scroll-to-top.component.html',
   styleUrls: ['./scroll-to-top.component.scss']

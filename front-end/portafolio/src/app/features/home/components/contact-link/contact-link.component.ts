@@ -12,7 +12,6 @@ const CONTACT_ICON_MAP: Record<ContactInfo['type'], IconName> = {
 
 @Component({
   selector: 'app-contact-link',
-  standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './contact-link.component.html',
   styleUrls: ['./contact-link.component.scss']

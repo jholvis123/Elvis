@@ -30,7 +30,6 @@ import { LoadingSpinnerComponent } from '@shared/ui/loading-spinner/loading-spin
 
 @Component({
     selector: 'app-profile-editor',
-    standalone: true,
     imports: [
         CommonModule,
         ReactiveFormsModule,

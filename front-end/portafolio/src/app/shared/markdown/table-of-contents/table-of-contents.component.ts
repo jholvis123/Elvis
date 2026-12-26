@@ -29,7 +29,6 @@ const TOC_STORAGE_KEY = 'writeup-toc-open';
 
 @Component({
     selector: 'app-table-of-contents',
-    standalone: true,
     imports: [CommonModule, IconComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `

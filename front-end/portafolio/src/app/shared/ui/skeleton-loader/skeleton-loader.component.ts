@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-skeleton-loader',
-    standalone: true,
     imports: [CommonModule],
     template: `
     <div class="skeleton-loader" [ngClass]="getSkeletonClass()">

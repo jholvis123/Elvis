@@ -9,7 +9,6 @@ import { AuthService } from '@core/services/auth.service';
  */
 @Component({
     selector: 'app-register',
-    standalone: true,
     imports: [CommonModule, RouterLink],
     templateUrl: './register.component.html',
     styleUrls: ['./register.component.scss']

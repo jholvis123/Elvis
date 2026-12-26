@@ -12,7 +12,6 @@ import { ApiError } from '@core/services/api.service';
 
 @Component({
     selector: 'app-dashboard',
-    standalone: true,
     imports: [CommonModule, RouterLink, IconComponent, LoadingSpinnerComponent],
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss']

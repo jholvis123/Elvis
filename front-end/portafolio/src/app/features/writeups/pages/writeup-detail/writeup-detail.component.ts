@@ -13,7 +13,6 @@ import { SectionVisibilityService } from '@core/services/section-visibility.serv
 
 @Component({
     selector: 'app-writeup-detail',
-    standalone: true,
     imports: [CommonModule, RouterLink, MarkdownViewerComponent, TableOfContentsComponent, ConfirmDialogComponent, IconComponent, LoadingSpinnerComponent],
     templateUrl: './writeup-detail.component.html',
     styleUrls: ['./writeup-detail.component.scss']

@@ -8,7 +8,6 @@ import { IconComponent } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, IconComponent],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']

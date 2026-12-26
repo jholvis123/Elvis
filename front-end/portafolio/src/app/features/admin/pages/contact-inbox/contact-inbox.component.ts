@@ -14,7 +14,6 @@ import { ApiError } from '@core/services/api.service';
 
 @Component({
   selector: 'app-contact-inbox',
-  standalone: true,
   imports: [
     CommonModule,
     RouterLink,

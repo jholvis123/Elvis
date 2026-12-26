@@ -7,7 +7,6 @@ import { StatCardComponent } from '../../components/stat-card/stat-card.componen
 
 @Component({
   selector: 'app-about-section',
-  standalone: true,
   imports: [CommonModule, IconComponent, StatCardComponent],
   templateUrl: './about-section.component.html',
   styleUrls: ['./about-section.component.scss']

@@ -22,7 +22,6 @@ import { IconComponent, IconName } from '@shared/icons/icon.component';
 
 @Component({
   selector: 'app-file-upload',
-  standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],

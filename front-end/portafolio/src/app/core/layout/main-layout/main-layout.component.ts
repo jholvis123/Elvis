@@ -5,7 +5,6 @@ import { FooterComponent } from "../footer/footer.component";
 
 @Component({
   selector: 'app-main-layout',
-  standalone: true,
   template: `
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
     <app-navbar></app-navbar>
